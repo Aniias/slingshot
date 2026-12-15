@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Dani's Slingshot Defenders</title>
+  <link rel="icon" href="assets/logo.jpg" type="image/jpeg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
@@ -597,6 +598,210 @@
     }
 
     .toast.show { opacity: 1; }
+
+    /* =========================================================
+       CUSTOM ILLUSTRATED ICON BUTTONS, HYBRID BANNER & HERO FRAME
+       ========================================================= */
+    .ui-img-btn {
+      pointer-events: auto;
+      background: transparent;
+      border: none;
+      padding: 0;
+      width: 40px;
+      height: 46px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+    .ui-img-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 3px 2px rgba(15, 23, 42, 0.55));
+    }
+    .ui-img-btn:active { transform: scale(0.9) translateY(2px); }
+    .ui-img-btn.muted img { filter: grayscale(1) brightness(0.75) drop-shadow(0 2px 2px rgba(0,0,0,0.5)); }
+
+    .hybrid-banner {
+      margin: 2px auto 0;
+      background: linear-gradient(180deg, #1e3a5f 0%, #0f172a 100%);
+      border: 2.5px solid #93c5fd;
+      border-radius: 12px;
+      padding: 4px 12px;
+      color: #fff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-align: center;
+      box-shadow: 0 3px 0 #0f172a;
+      letter-spacing: 0.3px;
+      max-width: 92%;
+    }
+    .hybrid-banner.hidden { display: none; }
+
+    /* Bold Framed Hero Dani & Dina Portrait Card */
+    .hero-frame-card {
+      pointer-events: auto;
+      position: relative;
+      width: 78px;
+      padding: 5px 5px 6px;
+      border-radius: 18px;
+      border: 3.5px solid #facc15;
+      outline: 2.5px solid #0f172a;
+      background: radial-gradient(circle at 50% 35%, #38bdf8 0%, #1e3a8a 75%, #0f172a 100%);
+      box-shadow: 0 5px 0 #0f172a, 0 8px 18px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    .hero-frame-card:active { transform: scale(0.94) translateY(2px); }
+    .hero-frame-card.ready-glow {
+      border-color: #fde047;
+      animation: pulseGlow 0.7s infinite alternate;
+    }
+    .hero-frame-img {
+      width: 60px;
+      height: 60px;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.6));
+    }
+    .hero-frame-name {
+      margin-top: -3px;
+      background: linear-gradient(180deg, #f59e0b 0%, #b45309 100%);
+      border: 2px solid #0f172a;
+      border-radius: 8px;
+      padding: 1px 6px;
+      color: #fff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 9px;
+      font-weight: 700;
+      text-shadow: 0 1px 1px #0f172a;
+      white-space: nowrap;
+    }
+    .hero-frame-charge {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: linear-gradient(180deg, #fb923c, #dc2626);
+      color: #fff;
+      border: 2px solid #0f172a;
+      border-radius: 999px;
+      padding: 1px 6px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      box-shadow: 0 2px 0 #0f172a;
+    }
+    .hero-frame-card.ready-glow .hero-frame-charge {
+      background: linear-gradient(180deg, #fde047, #eab308);
+      color: #0f172a;
+    }
+
+    /* Full-Screen Main Menu */
+    #modalStart.main-menu-screen {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.32) 0%, rgba(15, 23, 42, 0.65) 100%);
+      backdrop-filter: blur(2px);
+      padding: 12px 14px;
+      align-items: stretch;
+      justify-content: space-between;
+      flex-direction: column;
+    }
+    .menu-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+    .menu-hero-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin: 4px 0;
+    }
+    .menu-logo-img {
+      width: 168px;
+      height: 168px;
+      object-fit: cover;
+      border-radius: 28px;
+      border: 4px solid #facc15;
+      outline: 3px solid #0f172a;
+      box-shadow: 0 8px 0 #0f172a, 0 14px 30px rgba(0,0,0,0.55);
+    }
+    .menu-hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 2.5px solid #facc15;
+      border-radius: 999px;
+      padding: 4px 12px 4px 6px;
+      color: #fff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 3px 0 #0f172a;
+    }
+    .menu-hero-pill img {
+      width: 30px;
+      height: 30px;
+      object-fit: contain;
+      border-radius: 50%;
+      background: #1e3a8a;
+      border: 1.5px solid #facc15;
+    }
+    .menu-icon-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px 8px;
+      width: 100%;
+      max-width: 380px;
+      margin: 0 auto 6px;
+    }
+    .menu-icon-btn {
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.14s ease;
+    }
+    .menu-icon-btn img {
+      width: 100%;
+      max-width: 108px;
+      height: auto;
+      filter: drop-shadow(0 5px 4px rgba(15, 23, 42, 0.65));
+    }
+    .menu-icon-btn:hover { transform: translateY(-3px) scale(1.04); }
+    .menu-icon-btn:active { transform: scale(0.93) translateY(2px); }
+
+    .bestiary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .bestiary-card {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 3px;
+    }
+    .bestiary-card img {
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+    }
   </style>
 </head>
 <body>
@@ -623,10 +828,10 @@
           <div class="highscore-val" id="hudHighScore">BEST: 0</div>
         </div>
 
-        <div style="display:flex; align-items:center; gap:5px;">
-          <button class="icon-btn" id="btnSound" title="Toggle Sound">🔊</button>
-          <button class="icon-btn" id="btnSettings" title="Settings & Assets">⚙️</button>
-          <button class="icon-btn" id="btnPause" title="Pause">⏸️</button>
+        <div style="display:flex; align-items:center; gap:2px;">
+          <button class="ui-img-btn" id="btnSound" title="Toggle Sound"><img src="assets/ui/icon_sound.png" alt="Sound" /></button>
+          <button class="ui-img-btn" id="btnSettings" title="Settings & Assets"><img src="assets/ui/icon_settings.png" alt="Settings" /></button>
+          <button class="ui-img-btn" id="btnPause" title="Pause"><img src="assets/ui/icon_pause.png" alt="Pause" /></button>
         </div>
       </div>
 
@@ -634,44 +839,47 @@
         <div class="dani-hud-hp" title="Hero Dani HP">
           <span>🐱</span>
           <div class="hp-track"><div class="hp-fill" id="daniHpFill"></div></div>
-          <span id="daniHpText">100/100</span>
+          <span id="daniHpText">120/120</span>
         </div>
         <div class="currency-group">
           <div class="currency-pill" id="pillCoins">🪙 <span id="hudCoins">200</span></div>
           <div class="currency-pill" id="pillGems">💎 <span id="hudGems">15</span></div>
         </div>
       </div>
+
+      <div class="hybrid-banner hidden" id="hybridBanner">
+        DUAL-COLOR MONSTERS: SHOOT WITH BOTH COLORS TO DEFEAT!
+      </div>
     </div>
 
-    <!-- Left Floating Controls: Dani Strike & Boost -->
-    <div class="side-controls side-left">
-      <button class="power-btn power-dani disabled" id="btnDaniSkill" title="Dani Strike Ultimate">
-        🐾
-        <span class="power-count" id="daniChargePct">0%</span>
-        <span class="power-label">DANI STRIKE</span>
-      </button>
+    <!-- Left Floating Controls: Boost + Bold Framed Hero Dani & Dina Card -->
+    <div class="side-controls side-left" style="bottom: 130px;">
       <button class="power-btn power-boost" id="btnBoost" title="2x Speed & Power (10s)">
         🚀
         <span class="power-count" id="countBoost">2</span>
         <span class="power-label">BOOST</span>
       </button>
+      <div class="hero-frame-card" id="btnDaniSkill" title="Hero Dani — Tap at 100% for DANI STRIKE!">
+        <span class="hero-frame-charge" id="daniChargePct">0%</span>
+        <img class="hero-frame-img" id="heroFrameImg" src="assets/dani_lv0.png" alt="Hero Dani" />
+        <span class="hero-frame-name" id="heroFrameName">Lv.0 DANI</span>
+      </div>
     </div>
 
-    <!-- Right Floating Controls: Explosion, Multi-Shot, Shop -->
-    <div class="side-controls side-right">
+    <!-- Right Floating Controls: Color Bomb, Multi-Shot, Custom Shop Icon -->
+    <div class="side-controls side-right" style="bottom: 148px;">
       <button class="power-btn power-explosion" id="btnExplosion" title="Screen-Wide Color Bomb">
         💥
         <span class="power-count" id="countExplosion">2</span>
-        <span class="power-label">EXPLOSION</span>
+        <span class="power-label">COLOR BOMB</span>
       </button>
       <button class="power-btn power-multi" id="btnMulti" title="Triple Shot (10s)">
         🏹
         <span class="power-count" id="countMulti">2</span>
         <span class="power-label">MULTI-SHOT</span>
       </button>
-      <button class="power-btn power-shop" id="btnShop" title="Shop & Upgrades">
-        🎁
-        <span class="power-label">SHOP</span>
+      <button class="ui-img-btn" id="btnShop" title="Shop & Upgrades" style="width:62px;height:68px;">
+        <img src="assets/ui/icon_shop.png" alt="Shop" />
       </button>
     </div>
 
@@ -691,27 +899,49 @@
       </div>
     </div>
 
-    <!-- START MODAL -->
-    <div id="modalStart" class="modal-backdrop">
-      <div class="modal-card">
-        <div class="modal-header" style="justify-content:center;">
-          <h1 class="modal-title">🐱 Dani's Slingshot Defenders</h1>
+    <!-- FULL-SCREEN CARTOON MAIN MENU -->
+    <div id="modalStart" class="modal-backdrop main-menu-screen">
+      <div class="menu-topbar">
+        <div class="currency-group">
+          <div class="currency-pill" id="menuPillCoins">🪙 <span id="menuCoins">200</span></div>
+          <div class="currency-pill" id="menuPillGems">💎 <span id="menuGems">15</span></div>
         </div>
-        <div class="modal-body" style="text-align:center;">
-          <div style="font-size:32px; letter-spacing:6px;">🔥❄️🌿⚡</div>
-          <p style="margin:0; font-size:13.5px; line-height:1.5; color:#334155;">
-            Defend the floating islands alongside brave <strong>Hero Cat Dani</strong>!
-            Drag and release the matching elemental slingshot to defeat incoming monsters.
-          </p>
-          <div class="notice-box" style="text-align:left;">
-            <strong>How to Play:</strong><br/>
-            • <strong>Drag & Release</strong> any slingshot to aim and shoot.<br/>
-            • Match colors for <strong>CRIT & Splash</strong> damage! Wrong colors deal only 20%.<br/>
-            • From <strong>Level 3 (Wave 2)</strong>, <strong>Dual-Color Hybrids</strong> appear — hit them with <strong>BOTH</strong> required colors for a massive <strong>COMBO x2!</strong><br/>
-            • Charge <strong>DANI STRIKE</strong> and upgrade Dani's Armor, Sword, Shield, Helmet & Warhorse!
+        <div style="display:flex; gap:4px;">
+          <button class="ui-img-btn" id="btnMenuSound" title="Sound"><img src="assets/ui/icon_sound.png" alt="Sound" /></button>
+          <button class="ui-img-btn" id="btnMenuInfo" title="How to Play"><img src="assets/ui/icon_info.png" alt="Info" /></button>
+        </div>
+      </div>
+
+      <div class="menu-hero-stage">
+        <img class="menu-logo-img" src="assets/logo.jpg" alt="Dani's Slingshot Defenders" />
+        <div class="menu-hero-pill">
+          <img id="menuHeroAvatar" src="assets/dani_lv0.png" alt="Dani" />
+          <span id="menuHeroRank">Lv.0 Bare-Paw Dani</span>
+        </div>
+      </div>
+
+      <div class="menu-icon-grid">
+        <button class="menu-icon-btn" id="btnStartPlay" title="Play Game"><img src="assets/ui/icon_play.png" alt="PLAY" /></button>
+        <button class="menu-icon-btn" id="btnMenuArmory" title="Hero Dani Armory"><img src="assets/ui/icon_armory.png" alt="ARMORY" /></button>
+        <button class="menu-icon-btn" id="btnMenuSlingshots" title="Upgrade Slingshots"><img src="assets/ui/icon_slingshots.png" alt="SLINGSHOTS" /></button>
+        <button class="menu-icon-btn" id="btnMenuMonsters" title="Monsters Bestiary"><img src="assets/ui/icon_monsters.png" alt="MONSTERS" /></button>
+        <button class="menu-icon-btn" id="btnStartShop" title="Shop & Packs"><img src="assets/ui/icon_shop.png" alt="SHOP" /></button>
+        <button class="menu-icon-btn" id="btnMenuSkills" title="Skills & Power-Ups"><img src="assets/ui/icon_skills.png" alt="SKILLS" /></button>
+      </div>
+    </div>
+
+    <!-- MONSTERS BESTIARY MODAL -->
+    <div id="modalBestiary" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <div class="modal-header" style="background:linear-gradient(180deg,#a855f7,#7e22ce);">
+          <h2 class="modal-title">👾 Monsters &amp; Rocks</h2>
+          <button class="icon-btn" id="btnCloseBestiary" style="width:30px;height:30px;background:#ef4444;">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="notice-box" style="margin:0;">
+            Match each monster's element! From <strong>Level 3 (Wave 2)</strong>, <strong>Dual-Color Hybrids</strong> require hits from <strong>BOTH</strong> colors!
           </div>
-          <button class="btn-primary" id="btnStartPlay">▶ PLAY NOW</button>
-          <button class="btn-secondary" id="btnStartShop">🎁 SHOP & HERO DANI</button>
+          <div class="bestiary-grid" id="bestiaryGrid"></div>
         </div>
       </div>
     </div>
@@ -879,7 +1109,7 @@
           </div>
 
           <div>
-            <strong style="font-size:12px;">Sprite Asset Status (16 files in <code>assets/</code>):</strong>
+            <strong style="font-size:12px;">Sprite Asset Status (36 files in <code>assets/</code>):</strong>
             <div class="asset-list" id="assetStatusList">Loading...</div>
           </div>
 
@@ -897,10 +1127,14 @@
     </div>
   </div>
 
-  <script>
+  <script type="module">
     /* =====================================================================
        DANI'S SLINGSHOT DEFENDERS - COMPLETE ENGLISH HTML5 ANDROID ENGINE
        ===================================================================== */
+    import { ROCK_TYPES, RockPlatform } from './rock_platforms.js';
+    import { MONSTER_TYPES, MonsterUnit } from './monsters.js';
+    import { HERO_LEVELS, HeroUnit } from './hero_progression.js';
+
     (() => {
       'use strict';
 
@@ -916,13 +1150,17 @@
         }
       };
 
-      // ----- 16-SPRITE ASSET PRELOADER + LOCAL FILE PICKER + CARTOON FALLBACK -----
+      // ----- 36-SPRITE ASSET PRELOADER + LOCAL FILE PICKER + CARTOON FALLBACK -----
       const ASSET_MANIFEST = {
         bg: 'assets/bg.jpg',
         slingshot_red: 'assets/slingshot_red.png',
         slingshot_blue: 'assets/slingshot_blue.png',
         slingshot_green: 'assets/slingshot_green.png',
         slingshot_yellow: 'assets/slingshot_yellow.png',
+        orb_red: 'assets/orb_red.png',
+        orb_blue: 'assets/orb_blue.png',
+        orb_green: 'assets/orb_green.png',
+        orb_yellow: 'assets/orb_yellow.png',
         monster_red: 'assets/monster_red.png',
         monster_blue: 'assets/monster_blue.png',
         monster_green: 'assets/monster_green.png',
@@ -931,9 +1169,25 @@
         monster_orange: 'assets/monster_orange.png',
         monster_cyan: 'assets/monster_cyan.png',
         monster_lime: 'assets/monster_lime.png',
+        rock_red: 'assets/rock_red.png',
+        rock_blue: 'assets/rock_blue.png',
+        rock_green: 'assets/rock_green.png',
+        rock_yellow: 'assets/rock_yellow.png',
+        rock_purple: 'assets/rock_purple.png',
+        rock_orange: 'assets/rock_orange.png',
+        rock_cyan: 'assets/rock_cyan.png',
+        rock_lime: 'assets/rock_lime.png',
+        dani_lv0: 'assets/dani_lv0.png',
         dani_lv1: 'assets/dani_lv1.png',
         dani_lv2: 'assets/dani_lv2.png',
-        dani_lv3: 'assets/dani_lv3.png'
+        dani_lv3: 'assets/dani_lv3.png',
+        dani_lv4: 'assets/dani_lv4.png',
+        dani_lv5: 'assets/dani_lv5.png',
+        dani_lv6: 'assets/dani_lv6.png',
+        dani_lv7: 'assets/dani_lv7.png',
+        dani_lv8: 'assets/dani_lv8.png',
+        dani_lv9: 'assets/dani_lv9.png',
+        dani_lv10: 'assets/dani_lv10.png'
       };
 
       const Assets = {
@@ -980,6 +1234,23 @@
         },
         get(key) {
           return this.status[key] === 'loaded' ? this.images[key] : null;
+        },
+        getLeveled(cacheKey, src, fallbackKey) {
+          const st = this.status[cacheKey];
+          if (st === 'loaded') return this.images[cacheKey];
+          if (!st) {
+            this.status[cacheKey] = 'loading';
+            const img = new Image();
+            img.onload = () => {
+              this.images[cacheKey] = img;
+              this.status[cacheKey] = 'loaded';
+            };
+            img.onerror = () => {
+              this.status[cacheKey] = 'failed';
+            };
+            img.src = src;
+          }
+          return this.get(fallbackKey);
         }
       };
 
@@ -1102,6 +1373,61 @@
         }
       };
 
+      // ----- BACKGROUND MUSIC (BGM) PLAYLIST ENGINE -----
+      const BgmPlayer = {
+        playlists: {
+          menu: ['audio/1.mp3', 'audio/1-1.mp3'],
+          gameplay: ['audio/2.mp3', 'audio/2-2.mp3'],
+          boss: ['audio/3-1.mp3', 'audio/3-2.mp3', 'audio/3-3.mp3']
+        },
+        mood: null,
+        trackIdx: 0,
+        audio: null,
+        unlocked: false,
+        ensureAudio() {
+          if (!this.audio) {
+            this.audio = new Audio();
+            this.audio.volume = 0.36;
+            this.audio.addEventListener('ended', () => this.nextTrack());
+          }
+          return this.audio;
+        },
+        unlock() {
+          this.unlocked = true;
+          if (!AudioSys.muted && this.mood && this.audio && this.audio.paused) {
+            this.audio.play().catch(() => {});
+          }
+        },
+        setMood(mood) {
+          if (!this.playlists[mood]) return;
+          if (this.mood === mood && this.audio && !this.audio.paused) return;
+          const changed = this.mood !== mood;
+          this.mood = mood;
+          if (changed) this.trackIdx = 0;
+          const a = this.ensureAudio();
+          const src = this.playlists[mood][this.trackIdx % this.playlists[mood].length];
+          if (!a.src.endsWith(src)) a.src = src;
+          if (this.unlocked && !AudioSys.muted) {
+            a.play().catch(() => {});
+          }
+        },
+        nextTrack() {
+          if (!this.mood) return;
+          const list = this.playlists[this.mood];
+          this.trackIdx = (this.trackIdx + 1) % list.length;
+          const a = this.ensureAudio();
+          a.src = list[this.trackIdx];
+          if (this.unlocked && !AudioSys.muted) {
+            a.play().catch(() => {});
+          }
+        },
+        setMuted(muted) {
+          const a = this.ensureAudio();
+          if (muted) a.pause();
+          else if (this.unlocked && this.mood) a.play().catch(() => {});
+        }
+      };
+
       // ----- SAVE DATA -----
       const SAVE_KEY = 'dani_slingshot_defenders_en_v2';
       const defaultSave = () => ({
@@ -1121,6 +1447,7 @@
           { power: 1, speed: 1, aim: 1, explosion: 1 }
         ],
         dani: {
+          heroLevel: 0,
           outfit: 1,
           sword: 1,
           shield: 1,
@@ -1130,6 +1457,26 @@
       });
 
       let saveData = defaultSave();
+      const hero = new HeroUnit(0);
+
+      function computeEffectiveHeroLevel() {
+        const d = saveData.dani;
+        const gearPoints = (d.outfit - 1) + (d.sword - 1) + (d.shield - 1) + (d.helmet - 1) + d.horse * 2;
+        const fromGear = Math.min(10, Math.floor(gearPoints / 2));
+        return Math.max(0, Math.min(10, Math.max(d.heroLevel || 0, fromGear)));
+      }
+
+      function syncHeroUnit(preserveHpRatio = true) {
+        const prevRatio = hero.maxHp > 0 ? (state.hp / hero.maxHp) : 1;
+        const lv = computeEffectiveHeroLevel();
+        hero.setLevel(lv);
+        const gearHpBonus = (saveData.dani.outfit - 1) * 35;
+        hero.maxHp += gearHpBonus;
+        hero.hp = preserveHpRatio ? Math.min(hero.maxHp, Math.max(1, Math.round(hero.maxHp * prevRatio))) : hero.maxHp;
+        state.maxHp = hero.maxHp;
+        state.hp = hero.hp;
+      }
+
       function loadSave() {
         try {
           const raw = localStorage.getItem(SAVE_KEY);
@@ -1143,6 +1490,7 @@
             }
           }
         } catch (_) { saveData = defaultSave(); }
+        syncHeroUnit(false);
       }
       function persistSave() {
         try { localStorage.setItem(SAVE_KEY, JSON.stringify(saveData)); } catch (_) {}
@@ -1156,8 +1504,8 @@
         score: 0,
         wave: 1,
         maxWaves: 5,
-        hp: 100,
-        maxHp: 100,
+        hp: 120,
+        maxHp: 120,
         daniCharge: 0,
         daniDashTimer: 0,
         daniDashX: 0,
@@ -1169,10 +1517,12 @@
         waveSpawned: 0,
         waveTotal: 6,
         spawnTimer: 0,
-        time: 0
+        time: 0,
+        hasShot: false,
+        slingRecoil: [0, 0, 0, 0]
       };
 
-      let clouds = [], islands = [], monsters = [], projectiles = [], particles = [], floatingTexts = [], shockwaves = [];
+      let clouds = [], islands = [], monsters = [], rockPlatforms = [], enemyHazards = [], projectiles = [], particles = [], explosionFlashes = [], floatingTexts = [], shockwaves = [];
       const drag = { active: false, slingIdx: -1, curX: 0, curY: 0, pointerId: null };
       let selectedShopSling = 0;
 
@@ -1186,15 +1536,19 @@
       }
 
       function getDaniMaxHp() {
-        return 100 + (saveData.dani.outfit - 1) * 35;
+        return hero.maxHp;
       }
 
+      const HERO_ICONS = ['🐾', '🐱', '🗡️', '🛡️', '⚔️', '🪖', '🐎', '👑', '✈️', '🚀', '🌌'];
       function getDaniTier() {
-        const d = saveData.dani;
-        const total = d.outfit + d.sword + d.shield + d.helmet + d.horse * 2;
-        if (d.horse >= 1 || total >= 12) return { lv: 3, name: 'Lv.3 Legendary Mounted Knight', icon: '🐎', key: 'dani_lv3' };
-        if (total >= 6) return { lv: 2, name: 'Lv.2 Knight Dani', icon: '⚔️', key: 'dani_lv2' };
-        return { lv: 1, name: 'Lv.1 Adventurer Dani', icon: '🐱', key: 'dani_lv1' };
+        const data = HERO_LEVELS[hero.level] || HERO_LEVELS[0];
+        return {
+          lv: data.level,
+          name: `Lv.${data.level} ${data.name}`,
+          icon: HERO_ICONS[data.level] || '🐱',
+          key: `dani_lv${data.level}`,
+          duoActive: data.duoActive
+        };
       }
 
       function getSlingPos(idx) {
@@ -1241,14 +1595,33 @@
         hudCoins.textContent = saveData.coins;
         hudGems.textContent = saveData.gems;
 
+        const mCoins = document.getElementById('menuCoins');
+        const mGems = document.getElementById('menuGems');
+        if (mCoins) mCoins.textContent = saveData.coins;
+        if (mGems) mGems.textContent = saveData.gems;
+
         const pct = Math.max(0, Math.min(100, (state.hp / state.maxHp) * 100));
         daniHpFill.style.width = `${pct}%`;
         daniHpText.textContent = `${Math.max(0, Math.round(state.hp))}/${state.maxHp}`;
 
         const ch = Math.min(100, Math.floor(state.daniCharge));
-        daniChargePct.textContent = `${ch}%`;
-        btnDaniSkill.classList.toggle('disabled', ch < 100);
-        btnDaniSkill.classList.toggle('active-glow', ch >= 100);
+        daniChargePct.textContent = ch >= 100 ? 'READY!' : `${ch}%`;
+        btnDaniSkill.classList.toggle('ready-glow', ch >= 100);
+
+        const tier = getDaniTier();
+        const heroSrc = ASSET_MANIFEST[tier.key] || `assets/${tier.key}.png`;
+        const hImg = document.getElementById('heroFrameImg');
+        const hName = document.getElementById('heroFrameName');
+        const mAv = document.getElementById('menuHeroAvatar');
+        const mRk = document.getElementById('menuHeroRank');
+        if (hImg && hImg.src !== heroSrc) hImg.src = heroSrc;
+        if (hName) hName.textContent = `Lv.${tier.lv} ${tier.duoActive ? 'DANI & DINA' : 'DANI'}`;
+        if (mAv && mAv.src !== heroSrc) mAv.src = heroSrc;
+        if (mRk) mRk.textContent = tier.name;
+
+        const hybridsActive = state.forceHybridWave || (saveData.level > 3) || (saveData.level === 3 && state.wave >= 2);
+        const hBanner = document.getElementById('hybridBanner');
+        if (hBanner) hBanner.classList.toggle('hidden', !hybridsActive || state.mode !== 'PLAYING');
 
         countBoost.textContent = state.boostTimer > 0 ? `${Math.ceil(state.boostTimer)}s` : saveData.powerups.boost;
         countExplosion.textContent = saveData.powerups.explosion;
@@ -1267,14 +1640,21 @@
       }
 
       // ----- LEVEL & WAVE MANAGEMENT -----
+      function spawnWaveRocks() {
+        rockPlatforms = [];
+        enemyHazards = [];
+      }
+
       function startLevel() {
         monsters = [];
+        rockPlatforms = [];
+        enemyHazards = [];
         projectiles = [];
         particles = [];
+        explosionFlashes = [];
         floatingTexts = [];
         shockwaves = [];
-        state.maxHp = getDaniMaxHp();
-        state.hp = state.maxHp;
+        syncHeroUnit(false);
         state.daniCharge = Math.min(100, saveData.dani.horse * 20);
         state.daniDashTimer = 0;
         state.boostTimer = 0;
@@ -1288,71 +1668,105 @@
 
       function setupWave(waveNum) {
         state.wave = waveNum;
-        state.waveSpawned = 0;
-        state.waveTotal = 5 + saveData.level * 2 + waveNum * 2;
-        state.spawnTimer = 0.45;
-        addFloatingText(W / 2, H * 0.34, `WAVE ${waveNum}/${state.maxWaves}`, '#fde047', 23);
+        monsters = [];
+        enemyHazards = [];
+        spawnWaveRocks();
+
+        // Spawn a stationary formation of floating rocks + monsters right at wave start (3 to 5 based on level)
+        const count = saveData.level >= 4 ? 5 : (saveData.level >= 2 ? 4 : 3);
+        state.waveTotal = count;
+        state.waveSpawned = count;
+        state.spawnTimer = 999;
+
+        const formations = {
+          3: [
+            { x: W * 0.26, y: H * 0.29 },
+            { x: W * 0.74, y: H * 0.29 },
+            { x: W * 0.50, y: H * 0.44 }
+          ],
+          4: [
+            { x: W * 0.23, y: H * 0.27 },
+            { x: W * 0.77, y: H * 0.29 },
+            { x: W * 0.36, y: H * 0.45 },
+            { x: W * 0.68, y: H * 0.49 }
+          ],
+          5: [
+            { x: W * 0.21, y: H * 0.26 },
+            { x: W * 0.50, y: H * 0.23 },
+            { x: W * 0.79, y: H * 0.27 },
+            { x: W * 0.32, y: H * 0.45 },
+            { x: W * 0.68, y: H * 0.47 }
+          ]
+        };
+        const slots = formations[count] || formations[3];
+        slots.forEach((slot, idx) => spawnMonster(slot.x, slot.y, idx));
+
+        addFloatingText(W / 2, H * 0.19, `WAVE ${waveNum}/${state.maxWaves}`, '#fde047', 23);
         const hybridsActive = state.forceHybridWave || (saveData.level > 3) || (saveData.level === 3 && waveNum >= 2);
+        BgmPlayer.setMood(hybridsActive ? 'boss' : 'gameplay');
         if (hybridsActive && (waveNum === 2 || state.forceHybridWave)) {
-          addFloatingText(W / 2, H * 0.40, 'DUAL-COLOR HYBRIDS INCOMING!', '#e9d5ff', 14);
+          addFloatingText(W / 2, H * 0.24, 'DUAL-COLOR HYBRIDS!', '#e9d5ff', 14);
         }
         updateHUD();
       }
 
-      function spawnMonster() {
+      function spawnMonster(fixedX = null, fixedY = null, slotIdx = 0) {
         const allowHybrid = state.forceHybridWave || (saveData.level > 3) || (saveData.level === 3 && state.wave >= 2);
-        const hybridChance = state.forceHybridWave ? 0.8 : (allowHybrid ? Math.min(0.65, 0.3 + (saveData.level - 3) * 0.06) : 0);
+        const hybridChance = state.forceHybridWave ? 0.85 : (allowHybrid ? Math.min(0.7, 0.35 + (saveData.level - 3) * 0.06) : 0);
         const isHybrid = Math.random() < hybridChance;
 
-        const lv = Math.max(1, saveData.level + Math.floor(state.wave / 2) + (Math.random() < 0.25 ? 1 : 0));
-        const scaleMult = 1 + (saveData.level - 1) * 0.2 + (state.wave - 1) * 0.1;
+        const lv = Math.max(1, Math.min(10, saveData.level + Math.floor(state.wave / 2) + (slotIdx % 2 === 1 ? 1 : 0)));
 
-        const x = 44 + Math.random() * (W - 88);
-        const y = 92 + Math.random() * 30;
+        const x = fixedX !== null ? fixedX : (76 + Math.random() * (W - 152));
+        const y = fixedY !== null ? fixedY : (H * 0.28 + Math.random() * (H * 0.20));
 
         if (isHybrid) {
-          const hyb = HYBRIDS[Math.floor(Math.random() * HYBRIDS.length)];
-          const hp = Math.round(75 * scaleMult);
-          const speed = 15 * (1 + (saveData.level - 1) * 0.045);
+          const hyb = HYBRIDS[(slotIdx + Math.floor(Math.random() * HYBRIDS.length)) % HYBRIDS.length];
+          const unit = new MonsterUnit(hyb.key, lv);
+          const rock = new RockPlatform(hyb.key, unit.level);
           monsters.push({
+            unit,
+            rock,
+            typeId: hyb.key,
+            rockSpriteKey: `rock_${hyb.key}`,
             isHybrid: true,
             hybridKey: hyb.key,
+            displayName: unit.displayName,
             reqColors: [...hyb.req],
-            primed: [false, false],
             color: hyb.color,
             light: hyb.light,
             spriteKey: `monster_${hyb.key}`,
-            lv, x, y, baseX: x,
+            lv: unit.level, x, y, baseX: x, baseY: y,
             radius: 30,
-            hp, maxHp: hp,
-            speed,
-            wobblePhase: Math.random() * Math.PI * 2,
-            wobbleAmp: 18,
+            hp: unit.hp, maxHp: unit.maxHp,
+            speed: 0,
+            wobblePhase: slotIdx * 1.4,
+            wobbleAmp: 0,
             hitFlash: 0
           });
         } else {
-          const elemIdx = Math.floor(Math.random() * 4);
+          const elemIdx = (slotIdx + Math.floor(Math.random() * 4)) % 4;
           const elem = ELEMENTS[elemIdx];
-          let baseSize = 24, baseSpeed = 20, baseHp = 36;
-          if (elemIdx === 0) { baseSize = 25; baseSpeed = 21; baseHp = 40; }
-          else if (elemIdx === 1) { baseSize = 24; baseSpeed = 19; baseHp = 44; }
-          else if (elemIdx === 2) { baseSize = 29; baseSpeed = 15; baseHp = 60; }
-          else { baseSize = 21; baseSpeed = 28; baseHp = 30; }
-
-          const hp = Math.round(baseHp * scaleMult);
-          const speed = baseSpeed * (1 + (saveData.level - 1) * 0.055 + (state.wave - 1) * 0.035);
+          const unit = new MonsterUnit(elem.key, lv);
+          const rock = new RockPlatform(elem.key, unit.level);
+          const baseSize = elemIdx === 2 ? 29 : (elemIdx === 3 ? 23 : 26);
           monsters.push({
+            unit,
+            rock,
+            typeId: elem.key,
+            rockSpriteKey: `rock_${elem.key}`,
             isHybrid: false,
             elemIdx,
+            displayName: unit.displayName,
             color: elem.color,
             light: elem.light,
             spriteKey: `monster_${elem.key}`,
-            lv, x, y, baseX: x,
+            lv: unit.level, x, y, baseX: x, baseY: y,
             radius: baseSize,
-            hp, maxHp: hp,
-            speed,
-            wobblePhase: Math.random() * Math.PI * 2,
-            wobbleAmp: elemIdx === 3 ? 32 : 16,
+            hp: unit.hp, maxHp: unit.maxHp,
+            speed: 0,
+            wobblePhase: slotIdx * 1.4,
+            wobbleAmp: 0,
             hitFlash: 0
           });
         }
@@ -1368,13 +1782,184 @@
           const ang = Math.random() * Math.PI * 2;
           const sp = 35 + Math.random() * speed;
           particles.push({
+            kind: 'spark',
             x, y,
             vx: Math.cos(ang) * sp,
             vy: Math.sin(ang) * sp,
-            r: 3 + Math.random() * 4.5,
+            r: 2.5 + Math.random() * 4,
+            grow: 0,
+            gravity: 190,
             color,
-            life: 0.45 + Math.random() * 0.35,
-            maxLife: 0.8
+            life: 0.42 + Math.random() * 0.32,
+            maxLife: 0.74
+          });
+        }
+      }
+
+      function spawnExplosion(x, y, elemIdx = 0, scale = 1.0) {
+        const palettes = [
+          { core: '#fef08a', mid: '#f97316', outer: '#dc2626', smoke: 'rgba(51, 65, 85, 0.72)' },   // Fire
+          { core: '#ffffff', mid: '#38bdf8', outer: '#2563eb', smoke: 'rgba(186, 230, 253, 0.65)' }, // Ice
+          { core: '#fef08a', mid: '#4ade80', outer: '#15803d', smoke: 'rgba(71, 85, 105, 0.55)' },   // Nature
+          { core: '#ffffff', mid: '#facc15', outer: '#ea580c', smoke: 'rgba(71, 85, 105, 0.60)' }    // Lightning
+        ];
+        const pal = palettes[elemIdx] || palettes[0];
+
+        // 1. Bright expanding radial flash core
+        explosionFlashes.push({
+          x, y,
+          r: 10 * scale,
+          maxR: 48 * scale,
+          core: pal.core,
+          mid: pal.mid,
+          outer: pal.outer,
+          life: 0.28,
+          maxLife: 0.28
+        });
+
+        // 2. Double cartoon shockwave ring
+        shockwaves.push({ x, y, r: 6 * scale, maxR: 54 * scale, color: pal.mid, life: 0.30 });
+        shockwaves.push({ x, y, r: 4 * scale, maxR: 36 * scale, color: pal.core, life: 0.22 });
+
+        // 3. Billowing rising smoke clouds
+        const smokeCount = Math.round(7 * scale);
+        for (let i = 0; i < smokeCount; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const sp = (18 + Math.random() * 48) * scale;
+          const life = 0.55 + Math.random() * 0.45;
+          particles.push({
+            kind: 'smoke',
+            x: x + (Math.random() - 0.5) * 14 * scale,
+            y: y + (Math.random() - 0.5) * 14 * scale,
+            vx: Math.cos(ang) * sp,
+            vy: Math.sin(ang) * sp - 28 * scale,
+            r: (8 + Math.random() * 9) * scale,
+            grow: 20 * scale,
+            gravity: -28,
+            color: pal.smoke,
+            life,
+            maxLife: life
+          });
+        }
+
+        // 4. Blazing fire / elemental puffs
+        const flameCount = Math.round(12 * scale);
+        for (let i = 0; i < flameCount; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const sp = (35 + Math.random() * 105) * scale;
+          const life = 0.28 + Math.random() * 0.26;
+          particles.push({
+            kind: 'flame',
+            x, y,
+            vx: Math.cos(ang) * sp,
+            vy: Math.sin(ang) * sp - 18,
+            r: (6 + Math.random() * 7) * scale,
+            grow: -10 * scale,
+            gravity: -40,
+            color: i % 3 === 0 ? pal.core : (i % 3 === 1 ? pal.mid : pal.outer),
+            life,
+            maxLife: life
+          });
+        }
+
+        // 5. High-speed glowing sparks / embers
+        const sparkCount = Math.round(14 * scale);
+        for (let i = 0; i < sparkCount; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const sp = (90 + Math.random() * 190) * scale;
+          const life = 0.32 + Math.random() * 0.30;
+          particles.push({
+            kind: 'streak',
+            x, y,
+            vx: Math.cos(ang) * sp,
+            vy: Math.sin(ang) * sp - 30,
+            r: 2.4 + Math.random() * 2.2,
+            grow: 0,
+            gravity: 340,
+            color: i % 2 === 0 ? pal.core : pal.mid,
+            life,
+            maxLife: life
+          });
+        }
+      }
+
+      function emitProjectileTrail(p) {
+        if (Math.random() > 0.65) return;
+        const elem = ELEMENTS[p.elemIdx];
+        if (p.elemIdx === 0) {
+          // Fireball: flickering flame + rising smoke puff
+          particles.push({
+            kind: 'flame',
+            x: p.x + (Math.random() - 0.5) * 6,
+            y: p.y + (Math.random() - 0.5) * 6,
+            vx: -p.vx * 0.08 + (Math.random() - 0.5) * 24,
+            vy: -p.vy * 0.08 - 18,
+            r: 5.5 + Math.random() * 3.5,
+            grow: -10,
+            gravity: -30,
+            color: Math.random() < 0.5 ? '#fde047' : '#f97316',
+            life: 0.24,
+            maxLife: 0.24
+          });
+          if (Math.random() < 0.45) {
+            particles.push({
+              kind: 'smoke',
+              x: p.x,
+              y: p.y,
+              vx: (Math.random() - 0.5) * 16,
+              vy: -22,
+              r: 5 + Math.random() * 3,
+              grow: 15,
+              gravity: -18,
+              color: 'rgba(71, 85, 105, 0.45)',
+              life: 0.36,
+              maxLife: 0.36
+            });
+          }
+        } else if (p.elemIdx === 1) {
+          // Ice orb: sparkling frost mist
+          particles.push({
+            kind: 'flame',
+            x: p.x + (Math.random() - 0.5) * 7,
+            y: p.y + (Math.random() - 0.5) * 7,
+            vx: (Math.random() - 0.5) * 28,
+            vy: (Math.random() - 0.5) * 28,
+            r: 4 + Math.random() * 3,
+            grow: 6,
+            gravity: 20,
+            color: Math.random() < 0.5 ? '#e0f2fe' : '#38bdf8',
+            life: 0.26,
+            maxLife: 0.26
+          });
+        } else if (p.elemIdx === 2) {
+          // Nature orb: bright emerald sparks
+          particles.push({
+            kind: 'spark',
+            x: p.x + (Math.random() - 0.5) * 8,
+            y: p.y + (Math.random() - 0.5) * 8,
+            vx: (Math.random() - 0.5) * 35,
+            vy: (Math.random() - 0.5) * 35,
+            r: 3 + Math.random() * 2.5,
+            grow: 0,
+            gravity: 90,
+            color: Math.random() < 0.5 ? '#86efac' : '#22c55e',
+            life: 0.25,
+            maxLife: 0.25
+          });
+        } else {
+          // Lightning orb: crackling yellow-white sparks
+          particles.push({
+            kind: 'streak',
+            x: p.x + (Math.random() - 0.5) * 8,
+            y: p.y + (Math.random() - 0.5) * 8,
+            vx: (Math.random() - 0.5) * 90,
+            vy: (Math.random() - 0.5) * 90,
+            r: 2.2,
+            grow: 0,
+            gravity: 0,
+            color: Math.random() < 0.5 ? '#ffffff' : '#facc15',
+            life: 0.16,
+            maxLife: 0.16
           });
         }
       }
@@ -1388,13 +1973,13 @@
       function fireSlingshot(slingIdx, pullDx, pullDy) {
         const sling = saveData.slings[slingIdx];
         const pos = getSlingPos(slingIdx);
-        const speedMult = (1 + (sling.speed - 1) * 0.14) * (state.boostTimer > 0 ? 1.5 : 1);
-        const powerVal = (28 + (sling.power - 1) * 14) * (state.boostTimer > 0 ? 2.0 : 1);
-        const splashRadius = 46 + (sling.explosion - 1) * 16;
+        const speedMult = (1 + (sling.speed - 1) * 0.14) * Math.min(1.45, hero.attackSpeed) * (state.boostTimer > 0 ? 1.4 : 1);
+        const powerVal = (42 + (sling.power - 1) * 18 + Math.round(hero.attackPower * 0.65)) * (state.boostTimer > 0 ? 2.0 : 1);
+        const splashRadius = 52 + (sling.explosion - 1) * 16;
 
-        const baseVx = -pullDx * 6.8 * speedMult;
-        const baseVy = -pullDy * 6.8 * speedMult;
-        if (baseVy > -115) return;
+        const baseVx = -pullDx * 13.5 * speedMult;
+        const baseVy = -pullDy * 13.5 * speedMult;
+        if (baseVy > -120) return;
 
         const isMulti = state.multiTimer > 0;
         const angles = isMulti ? [-0.16, 0, 0.16] : [0];
@@ -1410,13 +1995,18 @@
             y: pos.y - 16,
             vx: Math.cos(a) * mag,
             vy: Math.sin(a) * mag,
-            r: 11,
+            r: 13,
+            spin: 0,
             damage: powerVal,
             splash: splashRadius,
             trail: []
           });
         });
 
+        // Subtle launch puff at slingshot
+        spawnParticles(pos.x, pos.y - 18, ELEMENTS[slingIdx].glow, 6, 65);
+        state.hasShot = true;
+        state.slingRecoil[slingIdx] = 1;
         AudioSys.shoot();
       }
 
@@ -1429,16 +2019,22 @@
         AudioSys.meowSlash();
         triggerShake(10, 0.35);
 
-        const slashDmg = 65 + saveData.dani.sword * 32 + saveData.dani.horse * 40;
-        shockwaves.push({ x: W / 2, y: H * 0.45, r: 10, maxR: W * 0.9, color: '#facc15', life: 0.45 });
-        addFloatingText(W / 2, H * 0.38, saveData.dani.horse > 0 ? '🐎 ROYAL DANI CHARGE!' : '⚔️ DANI STRIKE!', '#fde047', 22);
+        const slashDmg = 65 + hero.attackPower + saveData.dani.sword * 32 + saveData.dani.horse * 40;
+        shockwaves.push({ x: W / 2, y: H * 0.45, r: 10, maxR: W * 0.9, color: hero.level >= 10 ? '#c084fc' : '#facc15', life: 0.45 });
+        const skillLabel = hero.level >= 10
+          ? '🌌 ETERNAL COSMIC NOVA!'
+          : (hero.duoActive ? '👑 DANI & DINA STRIKE!' : (saveData.dani.horse > 0 ? '🐎 ROYAL DANI CHARGE!' : '⚔️ DANI STRIKE!'));
+        addFloatingText(W / 2, H * 0.38, skillLabel, '#fde047', 22);
 
         for (let i = monsters.length - 1; i >= 0; i--) {
           const m = monsters[i];
-          if (m.isHybrid) {
-            m.primed[0] = true;
+          if (m.isHybrid && m.unit && m.unit.remainingColors.length > 1) {
+            m.unit.remainingColors.shift();
           }
           applyDamageToMonster(m, slashDmg, true, false);
+        }
+        for (let i = rockPlatforms.length - 1; i >= 0; i--) {
+          damageRockPlatform(rockPlatforms[i], slashDmg * 1.4, { damageType: 'physical', isDirectShot: false, isHeavy: true });
         }
         updateHUD();
       }
@@ -1461,8 +2057,14 @@
         triggerShake(12, 0.35);
         shockwaves.push({ x: W / 2, y: H * 0.45, r: 10, maxR: W * 0.95, color: '#fb923c', life: 0.5 });
         const dmg = 95 + saveData.level * 36;
+        spawnExplosion(W / 2, H * 0.45, 0, 2.0);
         for (let i = monsters.length - 1; i >= 0; i--) {
+          spawnExplosion(monsters[i].x, monsters[i].y, 0, 0.75);
           applyDamageToMonster(monsters[i], dmg, true, false);
+        }
+        for (let i = rockPlatforms.length - 1; i >= 0; i--) {
+          spawnExplosion(rockPlatforms[i].x, rockPlatforms[i].y, 0, 1.0);
+          damageRockPlatform(rockPlatforms[i], dmg * 1.5, { damageType: 'explosive', isDirectShot: false, isHeavy: true });
         }
         showToast('💥 COLOR BOMB detonated!');
       }
@@ -1476,94 +2078,194 @@
         showToast('🏹 Triple Shot active for 10s!');
       }
 
+      // ----- ROCK PLATFORM COMBAT HELPERS -----
+      function getMonsterRockCover(m) {
+        return (m.rock && m.rock.hp > 0) ? m.rock.getMonsterCoverReduction() : 0;
+      }
+
+      function dealDaniHazardDamage(rawDmg, x, y, label = '') {
+        if (state.mode !== 'PLAYING') return;
+        const blockChance = Math.min(0.45, (saveData.dani.shield - 1) * 0.08);
+        if (Math.random() < blockChance) {
+          addFloatingText(x, y, '🛡️ BLOCKED!', '#38bdf8', 14);
+          AudioSys.hit();
+        } else {
+          const shieldReduced = Math.max(1, rawDmg * (1 - (saveData.dani.shield - 1) * 0.06));
+          hero.hp = state.hp;
+          const res = hero.takeDamage(shieldReduced);
+          state.hp = hero.hp;
+          triggerShake(7, 0.2);
+          AudioSys.explosion();
+          spawnParticles(x, y, '#f97316', 14, 110);
+          addFloatingText(x, y, `${label ? label + ' ' : ''}-${res.damageTaken}`, '#ef4444', 15);
+        }
+        updateHUD();
+        if (state.hp <= 0) {
+          state.mode = 'GAME_OVER';
+          AudioSys.over();
+          document.getElementById('goStats').textContent =
+            `Score: ${state.score.toLocaleString()} • Best: ${saveData.highScore.toLocaleString()}`;
+          modalGameOver.classList.remove('hidden');
+        }
+      }
+
+      function damageRockPlatform(r, rawDmg, opts = {}) {
+        const res = r.platform.takeDamage(rawDmg, opts);
+        if (res.immune) {
+          AudioSys.resist();
+          addFloatingText(r.x, r.y - 34, 'IMMUNE!', '#cbd5e1', 13);
+          return res;
+        }
+        if (res.reflected) {
+          AudioSys.hit();
+          addFloatingText(r.x, r.y - 34, '✨ DEFLECTED!', '#38bdf8', 13);
+          return res;
+        }
+        r.hitFlash = 0.14;
+        spawnParticles(r.x, r.y, '#e2e8f0', 10, 120);
+        addFloatingText(r.x, r.y - 34, `-${res.damageDealt}`, '#fbbf24', 14);
+
+        if (res.destroyed) {
+          const idx = rockPlatforms.indexOf(r);
+          if (idx !== -1) rockPlatforms.splice(idx, 1);
+          const pts = 80 + r.platform.level * 30;
+          const coins = 18 + r.platform.level * 6;
+          state.score += pts;
+          if (state.score > saveData.highScore) saveData.highScore = state.score;
+          saveData.coins += coins;
+          state.daniCharge = Math.min(100, state.daniCharge + 15);
+          persistSave();
+          triggerShake(9, 0.25);
+          AudioSys.explosion();
+          spawnExplosion(r.x, r.y, 0, 1.55);
+          addFloatingText(r.x, r.y - 10, `💥 ${r.platform.name} SHATTERED!`, '#fde047', 13);
+          if (res.onBreakDamage > 0) {
+            dealDaniHazardDamage(res.onBreakDamage, r.x, getDangerLineY() - 12, '❄️ SHARDS');
+          }
+          updateHUD();
+        }
+        return res;
+      }
+
       // ----- DAMAGE & HYBRID COMBO LOGIC -----
+      function onMonsterDefeated(m, rewardCoinsOverride = null) {
+        const idx = monsters.indexOf(m);
+        if (idx !== -1) monsters.splice(idx, 1);
+
+        const pts = (m.isHybrid ? 110 : 50) + m.lv * 25;
+        const coinGain = rewardCoinsOverride !== null
+          ? rewardCoinsOverride
+          : (m.unit ? m.unit.rewardCoins : ((m.isHybrid ? 14 : 6) + Math.floor(m.lv * 2.5)));
+        state.score += pts;
+        if (state.score > saveData.highScore) saveData.highScore = state.score;
+        saveData.coins += coinGain;
+
+        const chargeGain = (m.isHybrid ? 18 : 11) + saveData.dani.horse * 4;
+        state.daniCharge = Math.min(100, state.daniCharge + chargeGain);
+
+        persistSave();
+        // Destroy monster AND shatter its rock platform underneath!
+        if (m.rock) {
+          m.rock.hp = 0;
+          spawnParticles(m.x, m.y + m.radius * 0.7, '#94a3b8', 16, 170);
+          spawnParticles(m.x, m.y + m.radius * 0.7, '#475569', 10, 140);
+          if (m.rock.effects && m.rock.effects.onBreakShardsDamage > 0) {
+            dealDaniHazardDamage(m.rock.effects.onBreakShardsDamage, m.x, getDangerLineY() - 12, '❄️ SHARDS');
+          }
+        }
+        spawnExplosion(m.x, m.y + 6, m.isHybrid ? 0 : m.elemIdx, m.isHybrid ? 1.45 : 1.15);
+        addFloatingText(m.x, m.y, `+${pts} (+${coinGain}🪙)`, '#fde047', 14);
+        AudioSys.coin();
+        updateHUD();
+      }
+
       function applyDamageToMonster(m, baseDmg, isEffective, allowCrit = true) {
         const critChance = 0.1 + (saveData.dani.helmet - 1) * 0.08;
         const isCrit = allowCrit && isEffective && Math.random() < critChance;
-        const dmg = isCrit ? baseDmg * 1.55 : baseDmg;
+        const cover = getMonsterRockCover(m);
+        const dmg = Math.max(1, Math.round((isCrit ? baseDmg * 1.55 : baseDmg) * (1 - cover)));
 
-        m.hp -= dmg;
+        if (m.unit) {
+          m.unit.hp = Math.max(0, m.unit.hp - dmg);
+          m.hp = m.unit.hp;
+        } else {
+          m.hp = Math.max(0, m.hp - dmg);
+        }
         m.hitFlash = 0.16;
 
         if (isEffective) {
-          addFloatingText(m.x, m.y - m.radius - 8, `-${Math.round(dmg)} HP`, '#ef4444', 15);
+          addFloatingText(m.x, m.y - m.radius - 8, `-${dmg} HP${cover > 0 ? ' 🛡️' : ''}`, '#ef4444', 15);
           if (isCrit) addFloatingText(m.x + 20, m.y - m.radius - 24, 'CRIT!', '#fde047', 14);
         }
 
         if (m.hp <= 0) {
-          const idx = monsters.indexOf(m);
-          if (idx !== -1) monsters.splice(idx, 1);
-
-          const pts = (m.isHybrid ? 110 : 50) + m.lv * 25;
-          const coinGain = (m.isHybrid ? 14 : 6) + Math.floor(m.lv * 2.5);
-          state.score += pts;
-          if (state.score > saveData.highScore) saveData.highScore = state.score;
-          saveData.coins += coinGain;
-
-          const chargeGain = (m.isHybrid ? 18 : 11) + saveData.dani.horse * 4;
-          state.daniCharge = Math.min(100, state.daniCharge + chargeGain);
-
-          persistSave();
-          spawnParticles(m.x, m.y, m.color, 20, 165);
-          addFloatingText(m.x, m.y, `+${pts}`, '#fde047', 15);
-          AudioSys.coin();
-          updateHUD();
+          onMonsterDefeated(m);
         }
       }
 
       function handleProjectileHit(p, m) {
-        const elemColor = ELEMENTS[p.elemIdx].color;
+        const elem = ELEMENTS[p.elemIdx];
+        const elemColor = elem.color;
+        const cover = getMonsterRockCover(m);
+        const isOmniColor = hero.abilities.includes('omni_color_break');
 
-        if (m.isHybrid) {
-          const slotIdx = m.reqColors.indexOf(p.elemIdx);
-          if (slotIdx === -1) {
-            AudioSys.resist();
-            spawnParticles(p.x, p.y, '#cbd5e1', 7, 80);
-            addFloatingText(m.x, m.y - m.radius - 8, 'WRONG COLOR!', '#cbd5e1', 12);
-            applyDamageToMonster(m, p.damage * 0.2, false, false);
-            return;
-          }
+        const critChance = Math.min(0.85, hero.critChance + (saveData.dani.helmet - 1) * 0.05);
+        const isCrit = Math.random() < critChance;
+        const shotDmg = isCrit ? p.damage * 1.75 : p.damage;
 
-          m.primed[slotIdx] = true;
-          if (m.primed[0] && m.primed[1]) {
-            AudioSys.combo();
-            triggerShake(9, 0.24);
-            shockwaves.push({ x: m.x, y: m.y, r: 8, maxR: p.splash * 1.4, color: m.color, life: 0.35 });
-            spawnParticles(m.x, m.y, m.color, 24, 180);
-            addFloatingText(m.x, m.y - m.radius - 26, 'COMBO x2!', '#fde047', 18);
-            m.primed = [false, false];
-            applyDamageToMonster(m, p.damage * 2.4, true, true);
-          } else {
-            const remIdx = slotIdx === 0 ? 1 : 0;
-            AudioSys.hit();
-            spawnParticles(p.x, p.y, elemColor, 12, 120);
-            addFloatingText(m.x, m.y - m.radius - 22, `PRIMED! Need ${ELEMENTS[m.reqColors[remIdx]].icon}`, elemColor, 12.5);
-            applyDamageToMonster(m, p.damage * 0.45, true, false);
-          }
+        const res = m.unit.receiveSlingshotHit(elem.key, shotDmg, {
+          rockCoverReduction: cover,
+          isOmniColor
+        });
+        m.hp = m.unit.hp;
+
+        if (res.wrongColor) {
+          AudioSys.resist();
+          spawnParticles(p.x, p.y, '#cbd5e1', 7, 80);
+          addFloatingText(m.x, m.y - m.radius - 8, 'WRONG COLOR!', '#cbd5e1', 12);
           return;
         }
 
-        // Primary Monster
-        const isMatch = p.elemIdx === m.elemIdx;
-        if (isMatch) {
+        if (!res.hit) return;
+
+        m.hitFlash = 0.16;
+        if (m.isHybrid) {
+          if (res.comboCompleted) {
+            AudioSys.combo();
+            triggerShake(9, 0.24);
+            spawnExplosion(m.x, m.y, p.elemIdx, 1.45);
+            addFloatingText(m.x, m.y - m.radius - 26, 'COMBO x1.5!', '#fde047', 18);
+          } else {
+            const needKey = res.remainingColors[0];
+            const needElem = ELEMENTS.find(e => e.key === needKey) || elem;
+            AudioSys.hit();
+            spawnExplosion(p.x, p.y, p.elemIdx, 0.72);
+            addFloatingText(m.x, m.y - m.radius - 22, `PRIMED! Need ${needElem.icon}`, elemColor, 12.5);
+          }
+        } else {
           AudioSys.hit();
           triggerShake(5, 0.14);
-          shockwaves.push({ x: p.x, y: p.y, r: 6, maxR: p.splash, color: elemColor, life: 0.28 });
-          spawnParticles(p.x, p.y, elemColor, 16, 150);
-          applyDamageToMonster(m, p.damage, true, true);
+          spawnExplosion(p.x, p.y, p.elemIdx, 0.92);
+        }
 
+        addFloatingText(m.x, m.y - m.radius - 8, `-${res.damageDealt} HP${cover > 0 ? ' 🛡️' : ''}`, '#ef4444', 15);
+        if (isCrit) addFloatingText(m.x + 20, m.y - m.radius - 24, 'CRIT!', '#fde047', 14);
+
+        if (res.defeated) {
+          onMonsterDefeated(m, res.rewardCoins);
+        }
+
+        // Splash damage to nearby primary monsters on matching hit
+        if (!m.isHybrid) {
           for (let k = monsters.length - 1; k >= 0; k--) {
             const other = monsters[k];
             if (other !== m && Math.hypot(other.x - p.x, other.y - p.y) <= p.splash) {
               const same = !other.isHybrid && other.elemIdx === p.elemIdx;
-              applyDamageToMonster(other, same ? p.damage * 0.6 : p.damage * 0.2, same, false);
+              if (same) {
+                applyDamageToMonster(other, p.damage * 0.55, true, false);
+              }
             }
           }
-        } else {
-          AudioSys.resist();
-          spawnParticles(p.x, p.y, '#cbd5e1', 7, 80);
-          addFloatingText(m.x, m.y - m.radius - 8, 'WRONG COLOR!', '#cbd5e1', 12);
-          applyDamageToMonster(m, p.damage * 0.2, false, false);
         }
       }
 
@@ -1596,6 +2298,15 @@
         }
 
         if (state.shakeTime > 0) state.shakeTime = Math.max(0, state.shakeTime - dt);
+        hero.hp = state.hp;
+        hero.update(dt);
+        if (hero.hp !== state.hp) {
+          state.hp = hero.hp;
+          needHud = true;
+        }
+        for (let i = 0; i < 4; i++) {
+          if (state.slingRecoil[i] > 0) state.slingRecoil[i] = Math.max(0, state.slingRecoil[i] - dt * 5.5);
+        }
         if (state.daniDashTimer > 0) {
           state.daniDashTimer = Math.max(0, state.daniDashTimer - dt);
           state.daniDashX += W * 1.9 * dt;
@@ -1630,57 +2341,88 @@
           }
         }
 
-        // Monsters
+        // Monsters (Stationary floating rock islands with gentle vertical hover)
         const dangerY = getDangerLineY();
         for (let i = monsters.length - 1; i >= 0; i--) {
           const m = monsters[i];
-          m.y += m.speed * dt;
-          m.wobblePhase += dt * 2.5;
-          m.x = Math.max(32, Math.min(W - 32, m.baseX + Math.sin(m.wobblePhase) * m.wobbleAmp));
+          m.x = m.baseX;
+          m.y = (m.baseY !== undefined ? m.baseY : m.y) + Math.sin(state.time * 1.7 + m.wobblePhase) * 3.5;
           if (m.hitFlash > 0) m.hitFlash -= dt;
 
-          if (m.y + m.radius >= dangerY) {
-            monsters.splice(i, 1);
-            const blockChance = Math.min(0.45, (saveData.dani.shield - 1) * 0.08);
-            if (Math.random() < blockChance) {
-              addFloatingText(m.x, dangerY - 10, '🛡️ BLOCKED!', '#38bdf8', 15);
-              AudioSys.hit();
-            } else {
-              const rawDmg = (m.isHybrid ? 26 : 18) + saveData.level * 2;
-              const reduced = Math.max(6, rawDmg * (1 - (saveData.dani.shield - 1) * 0.08));
-              state.hp -= reduced;
-              triggerShake(9, 0.25);
-              AudioSys.explosion();
-              spawnParticles(m.x, dangerY, '#ef4444', 18, 120);
-              addFloatingText(m.x, dangerY - 10, `-${Math.round(reduced)}`, '#ef4444', 16);
+          if (m.unit) {
+            const mev = m.unit.update(dt);
+            m.hp = m.unit.hp;
+            if (mev && mev.event === 'monsterAttack' && enemyHazards.length < 5) {
+              enemyHazards.push({
+                x: m.x,
+                y: m.y + m.radius * 0.6,
+                vy: 155,
+                r: 8,
+                damage: Math.max(4, Math.round(mev.damage * 0.42)),
+                type: mev.abilities[0] || 'bolt',
+                color: m.color
+              });
             }
-            updateHUD();
+          }
 
-            if (state.hp <= 0) {
-              state.mode = 'GAME_OVER';
-              AudioSys.over();
-              document.getElementById('goStats').textContent =
-                `Score: ${state.score.toLocaleString()} • Best: ${saveData.highScore.toLocaleString()}`;
-              modalGameOver.classList.remove('hidden');
+          if (m.rock && m.rock.hp > 0) {
+            const revs = m.rock.update(dt);
+            if (revs) {
+              revs.forEach(ev => {
+                if (ev.event === 'autoAttack' && enemyHazards.length < 6) {
+                  enemyHazards.push({
+                    x: m.x,
+                    y: m.y + m.radius * 0.8,
+                    vy: 165,
+                    r: 9.5,
+                    damage: Math.max(5, Math.round(ev.damage * 0.45)),
+                    type: ev.type,
+                    color: ev.type === 'plasma_lava' ? '#fb923c' : '#ef4444'
+                  });
+                } else if (ev.event === 'aoeShock') {
+                  shockwaves.push({ x: m.x, y: m.y + 12, r: 10, maxR: 110, color: '#facc15', life: 0.35 });
+                  dealDaniHazardDamage(Math.max(5, Math.round(ev.damage * 0.45)), m.x, dangerY - 12, '⚡ SHOCK');
+                }
+              });
             }
           }
         }
 
-        // Projectiles
-        const gravity = 460;
+        // Rock Platforms (legacy standalone array, if any)
+        for (let i = rockPlatforms.length - 1; i >= 0; i--) {
+          const r = rockPlatforms[i];
+          r.y = r.baseY + Math.sin(state.time * 1.8 + r.bobPhase) * 3.5;
+          if (r.hitFlash > 0) r.hitFlash -= dt;
+        }
+
+        // Enemy Hazard Projectiles (from Monsters & Rock Mortars)
+        for (let i = enemyHazards.length - 1; i >= 0; i--) {
+          const hz = enemyHazards[i];
+          hz.y += hz.vy * dt;
+          if (hz.y + hz.r >= dangerY) {
+            enemyHazards.splice(i, 1);
+            dealDaniHazardDamage(hz.damage, hz.x, dangerY - 10, '💥');
+          }
+        }
+
+        // Projectiles (3D depth flight AWAY from camera — zero downward pullback!)
+        const elemDamageTypes = ['fire', 'ice', 'nature', 'lightning'];
         for (let i = projectiles.length - 1; i >= 0; i--) {
           const p = projectiles[i];
           p.trail.push({ x: p.x, y: p.y });
-          if (p.trail.length > 9) p.trail.shift();
+          if (p.trail.length > 10) p.trail.shift();
 
-          p.vy += gravity * dt;
           p.x += p.vx * dt;
           p.y += p.vy * dt;
+          p.spin = (p.spin || 0) + dt * 11;
+          emitProjectileTrail(p);
 
-          if (p.x < -30 || p.x > W + 30 || p.y < -60 || p.y > H + 30) {
+          if (p.x < -40 || p.x > W + 40 || p.y < -60 || p.y > H + 40) {
             projectiles.splice(i, 1);
             continue;
           }
+
+          if (p.reflected) continue;
 
           let hit = false;
           for (let j = monsters.length - 1; j >= 0; j--) {
@@ -1691,14 +2433,50 @@
               break;
             }
           }
+
+          // Check collision against Elemental & Hybrid Rock Platforms
+          if (!hit) {
+            for (let j = rockPlatforms.length - 1; j >= 0; j--) {
+              const r = rockPlatforms[j];
+              if (Math.hypot(p.x - r.x, p.y - r.y) < p.r + r.radius * 0.85) {
+                const res = damageRockPlatform(r, p.damage, {
+                  damageType: elemDamageTypes[p.elemIdx] || 'physical',
+                  isDirectShot: true,
+                  isLight: p.elemIdx === 3
+                });
+                if (res.reflected) {
+                  p.reflected = true;
+                  p.vx = -p.vx * 0.6;
+                  p.vy = Math.abs(p.vy) * 0.55 + 90;
+                } else {
+                  hit = true;
+                }
+                break;
+              }
+            }
+          }
           if (hit) projectiles.splice(i, 1);
         }
 
-        // Particles, Floating Texts, Shockwaves
+        // Particles, Explosion Flashes, Floating Texts, Shockwaves
         for (let i = particles.length - 1; i >= 0; i--) {
           const pt = particles[i];
-          pt.x += pt.vx * dt; pt.y += pt.vy * dt; pt.vy += 180 * dt; pt.life -= dt;
+          pt.x += pt.vx * dt;
+          pt.y += pt.vy * dt;
+          pt.vy += (pt.gravity !== undefined ? pt.gravity : 180) * dt;
+          if (pt.kind === 'smoke') {
+            pt.vx *= 0.96;
+            pt.vy *= 0.97;
+          }
+          if (pt.grow) pt.r = Math.max(1, pt.r + pt.grow * dt);
+          pt.life -= dt;
           if (pt.life <= 0) particles.splice(i, 1);
+        }
+        for (let i = explosionFlashes.length - 1; i >= 0; i--) {
+          const fl = explosionFlashes[i];
+          fl.r += (fl.maxR - fl.r) * Math.min(1, dt * 15);
+          fl.life -= dt;
+          if (fl.life <= 0) explosionFlashes.splice(i, 1);
         }
         for (let i = floatingTexts.length - 1; i >= 0; i--) {
           const ft = floatingTexts[i];
@@ -1722,16 +2500,27 @@
         // 1. Background
         const bgImg = Assets.get('bg');
         if (bgImg) {
-          ctx.drawImage(bgImg, 0, 0, W, H);
+          const imgRatio = bgImg.width / bgImg.height;
+          const viewRatio = W / H;
+          let drawW = W, drawH = H, drawX = 0, drawY = 0;
+          if (viewRatio > imgRatio) {
+            drawW = W;
+            drawH = W / imgRatio;
+            drawY = H - drawH; // anchor wooden deck to bottom
+          } else {
+            drawH = H;
+            drawW = H * imgRatio;
+            drawX = (W - drawW) / 2;
+          }
+          ctx.drawImage(bgImg, drawX, drawY, drawW, drawH);
         } else {
           drawFallbackBackground();
+          // 2. Floating Islands (fallback scenery only)
+          islands.forEach(isl => {
+            const bobY = Math.sin(state.time * 1.5 + isl.bob) * 4;
+            drawIsland(isl.x, isl.y + bobY, isl.w, isl.h, isl.top, isl.soil);
+          });
         }
-
-        // 2. Floating Islands
-        islands.forEach(isl => {
-          const bobY = Math.sin(state.time * 1.5 + isl.bob) * 4;
-          drawIsland(isl.x, isl.y + bobY, isl.w, isl.h, isl.top, isl.soil);
-        });
 
         // 3. Subtle Danger Line
         const dangerY = getDangerLineY();
@@ -1745,6 +2534,9 @@
         ctx.stroke();
         ctx.restore();
 
+        // 3.5 Elemental & Hybrid Rock Platforms
+        drawRockPlatforms();
+
         // 4. Monsters
         monsters.forEach(m => drawMonster(m));
 
@@ -1757,15 +2549,47 @@
         // 7. 4 Elemental Slingshots
         for (let i = 0; i < 4; i++) drawSlingshot(i);
 
-        // 8. Projectiles
-        projectiles.forEach(p => drawProjectile(p));
+        // First-shot aim hint
+        if (state.mode === 'PLAYING' && !state.hasShot && !drag.active) {
+          const pulse = 0.72 + Math.sin(state.time * 5) * 0.25;
+          ctx.save();
+          ctx.globalAlpha = pulse;
+          ctx.font = '700 13px Fredoka, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.lineWidth = 3.5;
+          ctx.strokeStyle = '#0f172a';
+          ctx.strokeText('👇 Drag a Slingshot Down & Release!', W / 2, dangerY + 18);
+          ctx.fillStyle = '#fde047';
+          ctx.fillText('👇 Drag a Slingshot Down & Release!', W / 2, dangerY + 18);
+          ctx.restore();
+        }
 
-        // 9. Shockwaves, Particles, Floating Texts
+        // 8. Projectiles & Rock Hazards
+        projectiles.forEach(p => drawProjectile(p));
+        drawEnemyHazards();
+
+        // 9. Explosion Flashes, Shockwaves, Smoke/Fire/Spark Particles, Floating Texts
+        explosionFlashes.forEach(fl => {
+          const alpha = Math.max(0, fl.life / fl.maxLife);
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+          ctx.globalAlpha = alpha * 0.92;
+          const grad = ctx.createRadialGradient(fl.x, fl.y, 1, fl.x, fl.y, fl.r);
+          grad.addColorStop(0, fl.core);
+          grad.addColorStop(0.45, fl.mid);
+          grad.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(fl.x, fl.y, fl.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+
         shockwaves.forEach(sw => {
           ctx.save();
           ctx.globalAlpha = Math.max(0, sw.life * 2.5);
           ctx.strokeStyle = sw.color;
-          ctx.lineWidth = 5;
+          ctx.lineWidth = 4.5;
           ctx.beginPath();
           ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
           ctx.stroke();
@@ -1773,12 +2597,37 @@
         });
 
         particles.forEach(pt => {
+          const t = Math.max(0, pt.life / pt.maxLife);
           ctx.save();
-          ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
-          ctx.fillStyle = pt.color;
-          ctx.beginPath();
-          ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
-          ctx.fill();
+          if (pt.kind === 'smoke') {
+            ctx.globalAlpha = t * 0.72;
+            ctx.fillStyle = pt.color;
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (pt.kind === 'flame') {
+            ctx.globalCompositeOperation = 'lighter';
+            ctx.globalAlpha = t * 0.9;
+            ctx.fillStyle = pt.color;
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (pt.kind === 'streak') {
+            ctx.globalAlpha = t;
+            ctx.strokeStyle = pt.color;
+            ctx.lineWidth = pt.r;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(pt.x, pt.y);
+            ctx.lineTo(pt.x - pt.vx * 0.035, pt.y - pt.vy * 0.035);
+            ctx.stroke();
+          } else {
+            ctx.globalAlpha = t;
+            ctx.fillStyle = pt.color;
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
           ctx.restore();
         });
 
@@ -1868,24 +2717,99 @@
         ctx.restore();
       }
 
+      function drawRockPlatforms() {
+        const typeColors = {
+          red: '#ef4444', blue: '#38bdf8', green: '#4ade80', yellow: '#facc15',
+          purple: '#a855f7', orange: '#fb923c', cyan: '#22d3ee', lime: '#a3e635'
+        };
+        rockPlatforms.forEach(r => {
+          const p = r.platform;
+          const accent = typeColors[r.typeId] || '#94a3b8';
+          ctx.save();
+          ctx.translate(r.x, r.y);
+
+          // Soft floating shadow
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.22)';
+          ctx.beginPath();
+          ctx.ellipse(0, 34, 38, 10, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          const leveledRockKey = `rock_${r.typeId}_lv${p.level}`;
+          const sprite = Assets.getLeveled(leveledRockKey, `assets/rocks/${leveledRockKey}.png`, r.spriteKey);
+          if (sprite) {
+            if (r.hitFlash > 0) ctx.filter = 'brightness(1.85)';
+            const w = 96;
+            const h = w * (sprite.height / sprite.width);
+            ctx.drawImage(sprite, -w / 2, -h / 2, w, h);
+            ctx.filter = 'none';
+          } else {
+            drawIsland(0, 0, 84, 24, accent, '#334155');
+          }
+
+          // Rock HP Bar
+          const barW = 68;
+          const barY = 38;
+          ctx.fillStyle = '#0f172a';
+          ctx.fillRect(-barW / 2 - 1, barY - 1, barW + 2, 7);
+          ctx.fillStyle = '#334155';
+          ctx.fillRect(-barW / 2, barY, barW, 5);
+          ctx.fillStyle = accent;
+          ctx.fillRect(-barW / 2, barY, barW * Math.max(0, p.hp / p.maxHp), 5);
+
+          // Rock Level & Name Label
+          ctx.font = '700 9.5px Fredoka, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.lineWidth = 2.8;
+          ctx.strokeStyle = '#0f172a';
+          const coverTag = p.getMonsterCoverReduction() > 0 ? ' 🛡️' : '';
+          const tag = `Lv.${p.level} ${p.name}${coverTag}`;
+          ctx.strokeText(tag, 0, barY + 15);
+          ctx.fillStyle = '#f8fafc';
+          ctx.fillText(tag, 0, barY + 15);
+
+          ctx.restore();
+        });
+      }
+
+      function drawEnemyHazards() {
+        enemyHazards.forEach(hz => {
+          ctx.save();
+          ctx.fillStyle = hz.color;
+          ctx.strokeStyle = '#0f172a';
+          ctx.lineWidth = 2.5;
+          ctx.shadowColor = hz.color;
+          ctx.shadowBlur = 10;
+          ctx.beginPath();
+          ctx.arc(hz.x, hz.y, hz.r, 0, Math.PI * 2);
+          ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#fef08a';
+          ctx.beginPath();
+          ctx.arc(hz.x - 2, hz.y - 2, 3.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+      }
+
       function drawDaniHero() {
         const tier = getDaniTier();
         const isDashing = state.daniDashTimer > 0;
-        const dx = isDashing ? state.daniDashX : 36;
-        const dy = isDashing ? H * 0.45 : H - 134 + Math.sin(state.time * 3.5) * 3;
-        const size = isDashing ? 86 : 64;
+        if (!isDashing) return;
+        const dx = state.daniDashX;
+        const dy = H * 0.45;
+        const size = 96;
 
         ctx.save();
         ctx.translate(dx, dy);
 
-        if (state.daniCharge >= 100 || isDashing) {
-          ctx.shadowColor = '#facc15';
-          ctx.shadowBlur = 18;
+        if (state.daniCharge >= 100 || isDashing || tier.lv >= 10) {
+          ctx.shadowColor = tier.lv >= 10 ? '#c084fc' : '#facc15';
+          ctx.shadowBlur = tier.lv >= 10 ? 22 : 18;
         }
 
         const img = Assets.get(tier.key);
         if (img) {
-          ctx.drawImage(img, -size / 2, -size / 2, size, size);
+          const drawSz = tier.duoActive ? size * 1.15 : size;
+          ctx.drawImage(img, -drawSz / 2, -drawSz / 2, drawSz, drawSz);
         } else {
           if (saveData.dani.horse > 0) {
             ctx.fillStyle = '#92400e';
@@ -1964,13 +2888,14 @@
         }
 
         if (!isDashing) {
-          ctx.font = '700 10.5px Fredoka, sans-serif';
+          const heroTag = tier.duoActive ? 'DANI & DINA' : 'DANI';
+          ctx.font = '700 10px Fredoka, sans-serif';
           ctx.textAlign = 'center';
           ctx.lineWidth = 3;
           ctx.strokeStyle = '#0f172a';
-          ctx.strokeText('DANI', 0, 30);
-          ctx.fillStyle = '#fde047';
-          ctx.fillText('DANI', 0, 30);
+          ctx.strokeText(heroTag, 0, 32);
+          ctx.fillStyle = tier.lv >= 10 ? '#e9d5ff' : '#fde047';
+          ctx.fillText(heroTag, 0, 32);
         }
         ctx.restore();
       }
@@ -1991,14 +2916,27 @@
         }
 
         ctx.save();
+        const recoil = state.slingRecoil[idx] || 0;
+        if (recoil > 0) {
+          const bounce = 1 + Math.sin(recoil * Math.PI) * 0.14;
+          ctx.translate(pos.x, pos.y);
+          ctx.scale(2 - bounce, bounce);
+          ctx.translate(-pos.x, -pos.y);
+        }
         if (saveData.skinGold) {
           ctx.shadowColor = '#fde047';
           ctx.shadowBlur = 14;
         }
 
-        const sprite = Assets.get(`slingshot_${elem.key}`);
+        const slingLv = Math.max(1, Math.min(10, getSlingLevel(idx)));
+        const leveledSlingKey = `sling_${elem.key}_lv${slingLv}`;
+        const sprite = Assets.getLeveled(leveledSlingKey, `assets/slings/slingshot_${elem.key}_lv${slingLv}.png`, `slingshot_${elem.key}`);
         if (sprite) {
-          ctx.drawImage(sprite, pos.x - 36, pos.y - 46, 72, 76);
+          const maxH = 78;
+          const aspect = sprite.width / sprite.height;
+          const drawH = maxH;
+          const drawW = Math.min(82, drawH * aspect);
+          ctx.drawImage(sprite, pos.x - drawW / 2, pos.y - drawH * 0.62, drawW, drawH);
         } else {
           ctx.strokeStyle = '#0f172a';
           ctx.lineWidth = 5;
@@ -2027,24 +2965,35 @@
 
         if (isDragging || !sprite) {
           ctx.strokeStyle = elem.light;
-          ctx.lineWidth = 2.5;
+          ctx.lineWidth = 2.8;
           ctx.beginPath();
           ctx.moveTo(pos.x - 15, pos.y - 22);
           ctx.lineTo(pouchX, pouchY);
           ctx.lineTo(pos.x + 15, pos.y - 22);
           ctx.stroke();
 
-          ctx.fillStyle = elem.color;
-          ctx.strokeStyle = '#0f172a';
-          ctx.lineWidth = 2.5;
-          ctx.beginPath();
-          ctx.arc(pouchX, pouchY, isDragging ? 11.5 : 9.5, 0, Math.PI * 2);
-          ctx.fill(); ctx.stroke();
+          const orbSprite = Assets.get(`orb_${elem.key}`);
+          if (orbSprite) {
+            const sz = isDragging ? 28 : 22;
+            const h = sz * (orbSprite.height / orbSprite.width);
+            ctx.save();
+            ctx.shadowColor = elem.glow;
+            ctx.shadowBlur = 10;
+            ctx.drawImage(orbSprite, pouchX - sz / 2, pouchY - h / 2, sz, h);
+            ctx.restore();
+          } else {
+            ctx.fillStyle = elem.color;
+            ctx.strokeStyle = '#0f172a';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.arc(pouchX, pouchY, isDragging ? 11.5 : 9.5, 0, Math.PI * 2);
+            ctx.fill(); ctx.stroke();
 
-          ctx.fillStyle = '#fff';
-          ctx.beginPath();
-          ctx.arc(pouchX - 3.5, pouchY - 3.5, 3, 0, Math.PI * 2);
-          ctx.fill();
+            ctx.fillStyle = '#fff';
+            ctx.beginPath();
+            ctx.arc(pouchX - 3.5, pouchY - 3.5, 3, 0, Math.PI * 2);
+            ctx.fill();
+          }
         }
 
         ctx.restore();
@@ -2060,51 +3009,87 @@
         if (dist < 12) return;
 
         const ang = Math.atan2(dy, dx);
-        const speedMult = (1 + (sling.speed - 1) * 0.14) * (state.boostTimer > 0 ? 1.5 : 1);
-        const vx = -Math.cos(ang) * dist * 6.8 * speedMult;
-        const vy = -Math.sin(ang) * dist * 6.8 * speedMult;
-        if (vy > -115) return;
+        const speedMult = (1 + (sling.speed - 1) * 0.14) * Math.min(1.45, hero.attackSpeed) * (state.boostTimer > 0 ? 1.4 : 1);
+        const vx = -Math.cos(ang) * dist * 13.5 * speedMult;
+        const vy = -Math.sin(ang) * dist * 13.5 * speedMult;
+        if (vy > -120) return;
 
-        const dots = 7 + sling.aim * 3;
+        // Straight glowing dashed elemental aim line (matches reference visual!)
+        const maxLen = H * (0.62 + sling.aim * 0.035);
+        const dirMag = Math.hypot(vx, vy);
+        const ux = vx / dirMag, uy = vy / dirMag;
+        const endX = pos.x + ux * maxLen;
+        const endY = (pos.y - 16) + uy * maxLen;
+
         ctx.save();
-        for (let i = 1; i <= dots; i++) {
-          const t = i * 0.045;
-          const px = pos.x + vx * t;
-          const py = (pos.y - 16) + vy * t + 0.5 * 460 * t * t;
-          if (py < 40 || px < 0 || px > W) break;
-          ctx.globalAlpha = Math.max(0.15, 1 - i / (dots + 2));
-          ctx.fillStyle = elem.color;
-          ctx.strokeStyle = '#0f172a';
-          ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          ctx.arc(px, py, 4.5 - (i / dots) * 1.5, 0, Math.PI * 2);
-          ctx.fill(); ctx.stroke();
-        }
+        ctx.strokeStyle = elem.color;
+        ctx.shadowColor = elem.glow;
+        ctx.shadowBlur = 10;
+        ctx.lineWidth = 4.5;
+        ctx.lineCap = 'round';
+        ctx.setLineDash([12, 10]);
+        ctx.beginPath();
+        ctx.moveTo(pos.x, pos.y - 16);
+        ctx.lineTo(endX, endY);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.6;
+        ctx.globalAlpha = 0.7;
+        ctx.stroke();
         ctx.restore();
       }
 
       function drawProjectile(p) {
         const elem = ELEMENTS[p.elemIdx];
+        // True 3D depth scaling: shrinks smoothly as it flies AWAY from the camera into the sky!
+        const depthT = Math.max(0, Math.min(1, (H - 84 - p.y) / (H * 0.72)));
+        const depthScale = 1.24 - depthT * 0.60;
+
         p.trail.forEach((pt, idx) => {
+          const ptDepth = Math.max(0, Math.min(1, (H - 84 - pt.y) / (H * 0.72)));
+          const ptScale = 1.24 - ptDepth * 0.60;
           ctx.save();
-          ctx.globalAlpha = (idx + 1) / (p.trail.length * 1.6);
+          ctx.globalCompositeOperation = 'lighter';
+          ctx.globalAlpha = ((idx + 1) / (p.trail.length * 1.4)) * 0.7;
           ctx.fillStyle = elem.glow;
           ctx.beginPath();
-          ctx.arc(pt.x, pt.y, p.r * ((idx + 1) / p.trail.length) * 0.85, 0, Math.PI * 2);
+          ctx.arc(pt.x, pt.y, p.r * ptScale * ((idx + 1) / p.trail.length) * 0.75, 0, Math.PI * 2);
           ctx.fill();
           ctx.restore();
         });
+
+        const orbSprite = Assets.get(`orb_${elem.key}`);
         ctx.save();
-        ctx.fillStyle = elem.color;
-        ctx.strokeStyle = '#0f172a';
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#fff';
-        ctx.beginPath();
-        ctx.arc(p.x - 3, p.y - 3, 3, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.translate(p.x, p.y);
+        ctx.scale(depthScale, depthScale);
+        if (orbSprite) {
+          ctx.shadowColor = elem.glow;
+          ctx.shadowBlur = 14;
+          if (p.elemIdx === 0) {
+            const flightAng = Math.atan2(p.vy, p.vx);
+            ctx.rotate(flightAng - Math.PI / 2);
+            const w = p.r * 2.25;
+            const h = w * (orbSprite.height / orbSprite.width);
+            ctx.drawImage(orbSprite, -w / 2, -h * 0.68, w, h);
+          } else {
+            ctx.rotate(p.spin || 0);
+            const w = p.r * 2.35;
+            const h = w * (orbSprite.height / orbSprite.width);
+            ctx.drawImage(orbSprite, -w / 2, -h / 2, w, h);
+          }
+        } else {
+          ctx.fillStyle = elem.color;
+          ctx.strokeStyle = '#0f172a';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.arc(0, 0, p.r, 0, Math.PI * 2);
+          ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#fff';
+          ctx.beginPath();
+          ctx.arc(-3, -3, 3, 0, Math.PI * 2);
+          ctx.fill();
+        }
         ctx.restore();
       }
 
@@ -2112,11 +3097,29 @@
         ctx.save();
         ctx.translate(m.x, m.y);
 
+        // 1. Draw the monster's matching Elemental/Hybrid Floating Rock Platform right underneath its feet (no drop shadow!)
+        if (m.rock && m.rock.hp > 0) {
+          const rKey = `rock_${m.typeId}_lv${m.rock.level}`;
+          const rockSprite = Assets.getLeveled(rKey, `assets/rocks/${rKey}.png`, m.rockSpriteKey);
+          const rockY = m.radius * 0.72;
+
+          if (rockSprite) {
+            if (m.hitFlash > 0) ctx.filter = 'brightness(1.5)';
+            const rw = Math.max(76, m.radius * 3.1);
+            const rh = rw * (rockSprite.height / rockSprite.width);
+            ctx.drawImage(rockSprite, -rw / 2, rockY - rh * 0.46, rw, rh);
+            ctx.filter = 'none';
+          } else {
+            drawIsland(0, rockY, m.radius * 2.4, 20, m.color, '#334155');
+          }
+        }
+
+        // 2. Draw the Monster standing on top of the Rock Platform
         const sprite = Assets.get(m.spriteKey);
         if (sprite) {
           if (m.hitFlash > 0) ctx.filter = 'brightness(2)';
           const sz = m.radius * 2.35;
-          ctx.drawImage(sprite, -sz / 2, -sz / 2, sz, sz);
+          ctx.drawImage(sprite, -sz / 2, -sz / 2 - 4, sz, sz);
           ctx.filter = 'none';
         } else {
           ctx.fillStyle = m.hitFlash > 0 ? '#ffffff' : m.color;
@@ -2170,24 +3173,29 @@
         ctx.fillStyle = m.color;
         ctx.fillRect(-barW / 2, barY, barW * Math.max(0, m.hp / m.maxHp), 5);
 
-        // Level & Hybrid Badges
-        ctx.font = '700 11px Fredoka, sans-serif';
+        // Level, Name & Hybrid Badges
+        const hasCover = getMonsterRockCover(m) > 0;
+        ctx.font = '700 10.5px Fredoka, sans-serif';
         ctx.textAlign = 'center';
         ctx.lineWidth = 3;
         ctx.strokeStyle = '#0f172a';
+        const label = `Lv.${m.lv} ${m.displayName || ''}${hasCover ? ' 🛡️' : ''}`.trim();
         if (m.isHybrid) {
           const e0 = ELEMENTS[m.reqColors[0]];
           const e1 = ELEMENTS[m.reqColors[1]];
-          const iconStr = `${m.primed[0] ? '✅' : e0.icon}+${m.primed[1] ? '✅' : e1.icon}`;
-          ctx.strokeText(`Lv.${m.lv}`, 0, barY - 4);
+          const rem = m.unit ? m.unit.remainingColors : [e0.key, e1.key];
+          const done0 = !rem.includes(e0.key);
+          const done1 = !rem.includes(e1.key);
+          const iconStr = `${done0 ? '✅' : e0.icon}+${done1 ? '✅' : e1.icon}`;
+          ctx.strokeText(label, 0, barY - 4);
           ctx.fillStyle = '#fde047';
-          ctx.fillText(`Lv.${m.lv}`, 0, barY - 4);
+          ctx.fillText(label, 0, barY - 4);
           ctx.font = '700 13px sans-serif';
           ctx.fillText(iconStr, 0, barY - 17);
         } else {
-          ctx.strokeText(`Lv.${m.lv}`, 0, barY - 4);
+          ctx.strokeText(label, 0, barY - 4);
           ctx.fillStyle = '#fff';
-          ctx.fillText(`Lv.${m.lv}`, 0, barY - 4);
+          ctx.fillText(label, 0, barY - 4);
         }
 
         ctx.restore();
@@ -2223,6 +3231,7 @@
             drag.pointerId = e.pointerId;
             drag.curX = pt.x;
             drag.curY = pt.y;
+            try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
             AudioSys.stretch();
           }
         }
@@ -2239,6 +3248,7 @@
       const finishDrag = e => {
         if (!drag.active || e.pointerId !== drag.pointerId) return;
         e.preventDefault();
+        try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
         const pos = getSlingPos(drag.slingIdx);
         const dx = drag.curX - pos.x;
         const dy = drag.curY - (pos.y - 18);
@@ -2271,8 +3281,12 @@
 
       function closeShop() {
         modalShop.classList.add('hidden');
-        state.mode = state.prevMode === 'START' ? 'START' : 'PLAYING';
-        if (state.mode === 'START') modalStart.classList.remove('hidden');
+        const target = state.prevMode || 'PLAYING';
+        state.mode = target;
+        if (target === 'START') modalStart.classList.remove('hidden');
+        else if (target === 'LEVEL_COMPLETE') modalLevelComplete.classList.remove('hidden');
+        else if (target === 'GAME_OVER') modalGameOver.classList.remove('hidden');
+        else if (target === 'PAUSED') modalSettings.classList.remove('hidden');
       }
 
       function renderShop() {
@@ -2314,10 +3328,37 @@
           sList.appendChild(row);
         });
 
-        // Tab 2: Dani Hero Gear
+        // Tab 2: Dani & Dina Hero Progression + Gear
         const tier = getDaniTier();
         document.getElementById('daniTierName').textContent = tier.name;
         document.getElementById('daniTierIcon').textContent = tier.icon;
+
+        const dList = document.getElementById('daniGearList');
+        dList.innerHTML = '';
+
+        // Direct Hero Evolution (Levels 0–10 from HERO_LEVELS)
+        const nextHeroLv = hero.level + 1;
+        const heroMaxed = hero.level >= 10;
+        const nextHeroData = !heroMaxed ? HERO_LEVELS[nextHeroLv] : null;
+        const evolveCost = 100 + hero.level * 120;
+        const evolveRow = document.createElement('div');
+        evolveRow.className = 'upgrade-row featured';
+        evolveRow.innerHTML = `
+          <div class="upgrade-info">
+            <span class="upgrade-name">${heroMaxed ? '🌌 Eternal Cosmic Ascendants (MAX)' : `⬆️ Evolve → Lv.${nextHeroLv} ${nextHeroData.name}`}</span>
+            <span class="upgrade-lv">${heroMaxed ? `HP ${hero.maxHp} • ATK ${hero.attackPower} • DEF ${Math.round(hero.defense * 100)}%` : `Next: HP ${nextHeroData.stats.maxHp} • ATK ${nextHeroData.stats.attackPower} • DEF ${Math.round(nextHeroData.stats.defense * 100)}%`}</span>
+          </div>
+          <button class="buy-btn" ${heroMaxed || saveData.coins < evolveCost ? 'disabled' : ''}>${heroMaxed ? 'MAX' : `🪙 ${evolveCost}`}</button>
+        `;
+        evolveRow.querySelector('button').addEventListener('click', () => {
+          if (heroMaxed || saveData.coins < evolveCost) return;
+          saveData.coins -= evolveCost;
+          saveData.dani.heroLevel = nextHeroLv;
+          syncHeroUnit(false);
+          persistSave(); updateHUD(); renderShop(); AudioSys.win();
+          showToast(`✨ Evolved to Lv.${nextHeroLv} ${nextHeroData.name}!`);
+        });
+        dList.appendChild(evolveRow);
 
         const daniItems = [
           { key: 'outfit', label: '🛡️ Armor / Outfit (+Max HP)', val: saveData.dani.outfit, max: 6, base: 60 },
@@ -2326,8 +3367,6 @@
           { key: 'helmet', label: '👑 Helmet (+CRIT Chance)', val: saveData.dani.helmet, max: 6, base: 70 },
           { key: 'horse', label: '🐎 Warhorse Mount (Mounted Charge)', val: saveData.dani.horse, max: 3, base: 180 }
         ];
-        const dList = document.getElementById('daniGearList');
-        dList.innerHTML = '';
         daniItems.forEach(it => {
           const cost = it.base + it.val * 55;
           const maxed = it.val >= it.max;
@@ -2344,8 +3383,7 @@
             if (maxed || saveData.coins < cost) return;
             saveData.coins -= cost;
             saveData.dani[it.key]++;
-            state.maxHp = getDaniMaxHp();
-            state.hp = Math.min(state.maxHp, state.hp + 35);
+            syncHeroUnit(true);
             persistSave(); updateHUD(); renderShop(); AudioSys.win();
             showToast(`Hero Dani Gear Upgraded!`);
           });
@@ -2394,29 +3432,60 @@
       }
 
       // ----- EVENT WIRING -----
-      document.getElementById('btnStartPlay').addEventListener('click', () => { AudioSys.init(); startLevel(); });
-      document.getElementById('btnStartShop').addEventListener('click', () => openShop(0));
-      btnShop.addEventListener('click', () => openShop());
-      document.getElementById('pillCoins').addEventListener('click', () => openShop());
-      document.getElementById('pillGems').addEventListener('click', () => openShop());
-      document.getElementById('btnCloseShop').addEventListener('click', closeShop);
-
-      document.querySelectorAll('.sling-lv-btn').forEach(b => {
-        b.addEventListener('click', () => openShop(Number(b.dataset.sling)));
-      });
-
+      const modalBestiary = document.getElementById('modalBestiary');
       const tabs = [
         { btn: document.getElementById('tabSlings'), panel: document.getElementById('panelSlings') },
         { btn: document.getElementById('tabDani'), panel: document.getElementById('panelDani') },
         { btn: document.getElementById('tabPacks'), panel: document.getElementById('panelPacks') }
       ];
-      tabs.forEach((t, idx) => {
-        t.btn.addEventListener('click', () => {
-          tabs.forEach((o, j) => {
-            o.btn.classList.toggle('active', idx === j);
-            o.panel.style.display = idx === j ? 'flex' : 'none';
-          });
+      function selectShopTab(idx) {
+        tabs.forEach((o, j) => {
+          o.btn.classList.toggle('active', idx === j);
+          o.panel.style.display = idx === j ? 'flex' : 'none';
         });
+      }
+      tabs.forEach((t, idx) => t.btn.addEventListener('click', () => selectShopTab(idx)));
+
+      function openBestiary() {
+        const grid = document.getElementById('bestiaryGrid');
+        if (grid) {
+          const iconMap = { red: '🔥', blue: '❄️', green: '🌿', yellow: '⚡' };
+          grid.innerHTML = Object.values(MONSTER_TYPES).map(mt => {
+            const src = ASSET_MANIFEST[`monster_${mt.id}`] || mt.asset;
+            const req = mt.requiredColors.map(c => iconMap[c] || c).join(' + ');
+            const lv1 = mt.levels[0];
+            return `<div class="bestiary-card">
+              <img src="${src}" alt="${mt.displayName}" />
+              <strong style="font-size:12px;color:#0f172a;">${mt.displayName}</strong>
+              <span style="font-size:11px;color:#475569;">${req} • ${mt.category === 'hybrid' ? 'Hybrid' : 'Primary'}</span>
+              <span style="font-size:10px;color:#64748b;">HP ${lv1.hp} • ATK ${lv1.attack}</span>
+            </div>`;
+          }).join('');
+        }
+        modalBestiary.classList.remove('hidden');
+      }
+
+      document.getElementById('btnStartPlay').addEventListener('click', () => {
+        AudioSys.init();
+        BgmPlayer.unlock();
+        startLevel();
+      });
+      document.getElementById('btnMenuArmory').addEventListener('click', () => { BgmPlayer.unlock(); openShop(0); selectShopTab(1); });
+      document.getElementById('btnMenuSlingshots').addEventListener('click', () => { BgmPlayer.unlock(); openShop(0); selectShopTab(0); });
+      document.getElementById('btnMenuMonsters').addEventListener('click', () => { BgmPlayer.unlock(); openBestiary(); });
+      document.getElementById('btnStartShop').addEventListener('click', () => { BgmPlayer.unlock(); openShop(0); selectShopTab(2); });
+      document.getElementById('btnMenuSkills').addEventListener('click', () => { BgmPlayer.unlock(); openShop(0); selectShopTab(2); });
+      document.getElementById('btnCloseBestiary').addEventListener('click', () => modalBestiary.classList.add('hidden'));
+      document.getElementById('menuPillCoins').addEventListener('click', () => { openShop(0); selectShopTab(2); });
+      document.getElementById('menuPillGems').addEventListener('click', () => { openShop(0); selectShopTab(2); });
+
+      btnShop.addEventListener('click', () => openShop());
+      document.getElementById('pillCoins').addEventListener('click', () => { openShop(); selectShopTab(2); });
+      document.getElementById('pillGems').addEventListener('click', () => { openShop(); selectShopTab(2); });
+      document.getElementById('btnCloseShop').addEventListener('click', closeShop);
+
+      document.querySelectorAll('.sling-lv-btn').forEach(b => {
+        b.addEventListener('click', () => { openShop(Number(b.dataset.sling)); selectShopTab(0); });
       });
 
       document.querySelectorAll('.sling-select-btn').forEach(b => {
@@ -2489,8 +3558,10 @@
 
       document.getElementById('btnAdRevive').addEventListener('click', () => {
         playRewardedAd(null, () => {
-          state.hp = state.maxHp;
+          syncHeroUnit(false);
           monsters = [];
+          projectiles = [];
+          enemyHazards = [];
           state.mode = 'PLAYING';
           updateHUD();
           AudioSys.win();
@@ -2505,20 +3576,35 @@
       btnMulti.addEventListener('click', activateMulti);
 
       // Sound, Pause, Settings, Local Assets, Hybrid Test
-      btnSound.addEventListener('click', () => {
+      const toggleSound = () => {
         AudioSys.muted = !AudioSys.muted;
-        btnSound.textContent = AudioSys.muted ? '🔇' : '🔊';
-      });
+        btnSound.classList.toggle('muted', AudioSys.muted);
+        const ms = document.getElementById('btnMenuSound');
+        if (ms) ms.classList.toggle('muted', AudioSys.muted);
+        BgmPlayer.setMuted(AudioSys.muted);
+        showToast(AudioSys.muted ? '🔇 Sound Muted' : '🔊 Sound On');
+      };
+      btnSound.addEventListener('click', toggleSound);
+      const btnMenuSound = document.getElementById('btnMenuSound');
+      if (btnMenuSound) btnMenuSound.addEventListener('click', toggleSound);
+      const btnMenuInfo = document.getElementById('btnMenuInfo');
+      if (btnMenuInfo) btnMenuInfo.addEventListener('click', () => openSettings());
 
       const openSettings = () => {
         if (state.mode !== 'PAUSED') state.prevMode = state.mode;
         state.mode = 'PAUSED';
+        hideAllModals();
         renderAssetStatus();
         modalSettings.classList.remove('hidden');
       };
       const closeSettings = () => {
         modalSettings.classList.add('hidden');
-        state.mode = state.prevMode;
+        const target = state.prevMode || 'PLAYING';
+        state.mode = target;
+        if (target === 'START') modalStart.classList.remove('hidden');
+        else if (target === 'SHOP') modalShop.classList.remove('hidden');
+        else if (target === 'LEVEL_COMPLETE') modalLevelComplete.classList.remove('hidden');
+        else if (target === 'GAME_OVER') modalGameOver.classList.remove('hidden');
       };
       btnSettings.addEventListener('click', openSettings);
       btnPause.addEventListener('click', openSettings);
@@ -2535,8 +3621,12 @@
       });
 
       document.getElementById('btnTestHybrid').addEventListener('click', () => {
-        closeSettings();
-        if (state.mode === 'START') startLevel();
+        hideAllModals();
+        if (state.prevMode === 'START' || state.prevMode === 'GAME_OVER' || state.prevMode === 'LEVEL_COMPLETE') {
+          startLevel();
+        } else {
+          state.mode = 'PLAYING';
+        }
         state.forceHybridWave = true;
         monsters = [];
         setupWave(state.wave);
@@ -2547,15 +3637,15 @@
         saveData = defaultSave();
         persistSave();
         state.score = 0;
-        closeSettings();
+        hideAllModals();
         startLevel();
         showToast('Saved progress reset!');
       });
 
       document.getElementById('btnNextLevel').addEventListener('click', startLevel);
-      document.getElementById('btnLcShop').addEventListener('click', () => { state.prevMode = 'PLAYING'; openShop(); });
+      document.getElementById('btnLcShop').addEventListener('click', () => openShop());
       document.getElementById('btnRetry').addEventListener('click', () => { state.score = 0; startLevel(); });
-      document.getElementById('btnGoShop').addEventListener('click', () => { state.prevMode = 'PLAYING'; openShop(); });
+      document.getElementById('btnGoShop').addEventListener('click', () => openShop());
 
       // ----- GAME LOOP -----
       let lastTime = 0;
@@ -2567,16 +3657,20 @@
         requestAnimationFrame(loop);
       }
 
+      window.addEventListener('pointerdown', () => { AudioSys.init(); BgmPlayer.unlock(); }, { once: true });
       window.addEventListener('resize', resizeCanvas);
-      window.onload = () => {
+      function boot() {
         loadSave();
         Assets.loadAll();
         resizeCanvas();
         state.maxHp = getDaniMaxHp();
         state.hp = state.maxHp;
+        BgmPlayer.setMood('menu');
         updateHUD();
         requestAnimationFrame(loop);
-      };
+      }
+      if (document.readyState === 'complete') boot();
+      else window.addEventListener('load', boot);
     })();
   </script>
 </body>
