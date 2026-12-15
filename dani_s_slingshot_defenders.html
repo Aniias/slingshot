@@ -1,0 +1,2583 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Dani's Slingshot Defenders</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================================
+       MOBILE-FIRST 9:16 PORTRAIT GAME SHELL & CARTOON UI
+       ========================================================= */
+    :root {
+      --ink: #0f172a;
+      --red: #ef4444;
+      --blue: #3b82f6;
+      --green: #22c55e;
+      --yellow: #eab308;
+      --purple: #a855f7;
+      --gold: #facc15;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at center, #1e293b 0%, #090d16 100%);
+      font-family: 'Nunito', 'Fredoka', system-ui, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #game-shell {
+      position: relative;
+      width: 100%;
+      max-width: 450px;
+      height: 100dvh;
+      max-height: 920px;
+      background: #7dd3fc;
+      overflow: hidden;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.72);
+    }
+
+    @media (min-width: 500px) {
+      #game-shell {
+        border-radius: 28px;
+        border: 4px solid #334155;
+        height: min(95dvh, 860px);
+      }
+    }
+
+    canvas#gameCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    /* =========================================================
+       TOP HUD BAR
+       ========================================================= */
+    .hud-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 8px 10px 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      pointer-events: none;
+      z-index: 12;
+    }
+
+    .hud-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge-pill {
+      pointer-events: auto;
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+      color: #fff;
+      border: 2.5px solid var(--ink);
+      border-radius: 13px;
+      padding: 3px 10px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      box-shadow: 0 3px 0 var(--ink);
+      text-shadow: 0 1px 2px rgba(0,0,0,0.45);
+      white-space: nowrap;
+    }
+
+    .badge-wave {
+      background: linear-gradient(180deg, #64748b 0%, #334155 100%);
+      font-size: 10.5px;
+      padding: 2px 8px;
+      border-radius: 10px;
+    }
+
+    .score-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.05;
+    }
+
+    .score-val {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #fde047;
+      -webkit-text-stroke: 1.2px var(--ink);
+      text-shadow: 0 2px 0 var(--ink);
+    }
+
+    .highscore-val {
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #fff;
+      text-shadow: 0 1px 2px var(--ink);
+    }
+
+    .currency-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .currency-pill {
+      pointer-events: auto;
+      background: rgba(15, 23, 42, 0.78);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 3px 8px 3px 6px;
+      color: #fff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .icon-btn {
+      pointer-events: auto;
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      border: 2.5px solid var(--ink);
+      background: linear-gradient(180deg, #60a5fa 0%, #2563eb 100%);
+      color: #fff;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 0 var(--ink);
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+
+    .icon-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
+
+    /* Dani Hero HP Bar in HUD */
+    .dani-hud-hp {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 3px 8px;
+      color: #fff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .hp-track {
+      width: 78px;
+      height: 10px;
+      background: #334155;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1.5px solid #0f172a;
+    }
+
+    .hp-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #ef4444, #4ade80);
+      transition: width 0.2s ease;
+    }
+
+    /* =========================================================
+       SIDE FLOATING POWER-UP CONTROLS & DANI STRIKE BUTTON
+       ========================================================= */
+    .side-controls {
+      position: absolute;
+      bottom: 185px;
+      z-index: 11;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      pointer-events: none;
+    }
+
+    .side-left { left: 8px; }
+    .side-right { right: 8px; }
+
+    .power-btn {
+      pointer-events: auto;
+      position: relative;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 3px solid var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 21px;
+      box-shadow: 0 4px 0 var(--ink), inset 0 3px 6px rgba(255,255,255,0.45);
+      cursor: pointer;
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .power-btn:active {
+      transform: scale(0.92) translateY(2px);
+    }
+
+    .power-btn.disabled {
+      filter: grayscale(0.85) brightness(0.72);
+    }
+
+    .power-btn.active-glow {
+      animation: pulseGlow 0.75s infinite alternate;
+    }
+
+    @keyframes pulseGlow {
+      from { box-shadow: 0 0 8px #fde047, 0 4px 0 var(--ink); }
+      to { box-shadow: 0 0 22px #fde047, 0 4px 0 var(--ink); }
+    }
+
+    .power-boost { background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%); }
+    .power-explosion { background: linear-gradient(180deg, #fb923c 0%, #ea580c 100%); }
+    .power-multi { background: linear-gradient(180deg, #a78bfa 0%, #7c3aed 100%); }
+    .power-shop { background: linear-gradient(180deg, #facc15 0%, #ca8a04 100%); border-radius: 16px; }
+    .power-dani { background: linear-gradient(180deg, #fb923c 0%, #c2410c 100%); }
+
+    .power-label {
+      position: absolute;
+      bottom: -11px;
+      background: var(--ink);
+      color: #fff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 8.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 8px;
+      white-space: nowrap;
+      letter-spacing: 0.3px;
+    }
+
+    .power-count {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background: #ef4444;
+      color: #fff;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      min-width: 20px;
+      height: 20px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+    }
+
+    /* =========================================================
+       BOTTOM SLINGSHOT QUICK-UPGRADE LABELS
+       ========================================================= */
+    .slingshot-labels {
+      position: absolute;
+      bottom: 6px;
+      left: 0;
+      right: 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 0 6px;
+      gap: 5px;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .sling-badge-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .sling-lv-btn {
+      pointer-events: auto;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 2px 7px;
+      color: #fff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      box-shadow: 0 2px 0 var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      text-shadow: 0 1px 1px rgba(0,0,0,0.45);
+    }
+
+    .sling-lv-btn:active { transform: translateY(1px); }
+
+    .lv-red { background: linear-gradient(180deg, #f87171, #dc2626); }
+    .lv-blue { background: linear-gradient(180deg, #60a5fa, #2563eb); }
+    .lv-green { background: linear-gradient(180deg, #4ade80, #16a34a); }
+    .lv-yellow { background: linear-gradient(180deg, #facc15, #ca8a04); }
+
+    /* =========================================================
+       MODALS (ENGLISH LTR CARTOON UI)
+       ========================================================= */
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.74);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 30;
+    }
+
+    .modal-backdrop.hidden { display: none; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 400px;
+      max-height: 88dvh;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      border: 4px solid var(--ink);
+      border-radius: 24px;
+      box-shadow: 0 12px 0 var(--ink), 0 20px 44px rgba(0,0,0,0.55);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      animation: popIn 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.88); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-header {
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+      color: #fff;
+      padding: 12px 14px;
+      border-bottom: 3px solid var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      text-shadow: 0 2px 0 var(--ink);
+    }
+
+    .modal-body {
+      padding: 13px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      color: #1e293b;
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+      color: #fff;
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      padding: 11px 16px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--ink);
+      text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+    }
+
+    .btn-primary:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
+
+    .btn-secondary {
+      background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+      color: #fff;
+      border: 3px solid var(--ink);
+      border-radius: 14px;
+      padding: 9px 14px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--ink);
+      text-shadow: 0 1px 2px rgba(0,0,0,0.35);
+    }
+
+    .btn-secondary:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--ink);
+    }
+
+    /* Shop Tabs & Cards */
+    .shop-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .tab-btn {
+      padding: 8px 4px;
+      border-radius: 12px;
+      border: 2.5px solid var(--ink);
+      background: #e2e8f0;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      color: #334155;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(180deg, #fde047 0%, #eab308 100%);
+      color: var(--ink);
+      box-shadow: 0 3px 0 var(--ink);
+    }
+
+    .sling-selector {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+
+    .sling-select-btn {
+      border: 2.5px solid var(--ink);
+      border-radius: 11px;
+      padding: 6px 3px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      opacity: 0.65;
+    }
+
+    .sling-select-btn.selected {
+      opacity: 1;
+      transform: translateY(-2px);
+      box-shadow: 0 3px 0 var(--ink);
+    }
+
+    .upgrade-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 8px 10px;
+    }
+
+    .upgrade-row.featured {
+      background: linear-gradient(135deg, #fefce8 0%, #fef08a 100%);
+      border-color: #eab308;
+    }
+
+    .upgrade-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .upgrade-name {
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .upgrade-lv {
+      font-size: 11px;
+      color: #475569;
+      font-weight: 700;
+    }
+
+    .buy-btn {
+      background: linear-gradient(180deg, #4ade80, #16a34a);
+      color: #fff;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 11.5px;
+      cursor: pointer;
+      box-shadow: 0 2px 0 var(--ink);
+      white-space: nowrap;
+    }
+
+    .buy-btn.gem-btn { background: linear-gradient(180deg, #c084fc, #9333ea); }
+    .buy-btn.iap-btn { background: linear-gradient(180deg, #38bdf8, #0284c7); }
+    .buy-btn.ad-btn { background: linear-gradient(180deg, #fb923c, #ea580c); }
+
+    .buy-btn:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .notice-box {
+      background: #eff6ff;
+      border: 2px solid #93c5fd;
+      border-radius: 12px;
+      padding: 9px 10px;
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: #1e3a8a;
+    }
+
+    .asset-list {
+      max-height: 150px;
+      overflow-y: auto;
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 6px 8px;
+      font-size: 11px;
+      font-family: monospace;
+    }
+
+    .toast {
+      position: absolute;
+      top: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.94);
+      color: #fde047;
+      border: 2px solid #fde047;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      z-index: 45;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div id="game-shell">
+    <!-- Main 2D Game Canvas -->
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- Hidden Multi-File Input for Local Sprite Testing -->
+    <input type="file" id="localAssetInput" multiple accept="image/*" style="display:none;" />
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">Upgrade Complete!</div>
+
+    <!-- Top HUD -->
+    <div class="hud-top">
+      <div class="hud-row">
+        <div style="display:flex; flex-direction:column; gap:3px;">
+          <div class="badge-pill" id="hudLevel">LEVEL 1</div>
+          <div class="badge-pill badge-wave" id="hudWave">WAVE 1/5</div>
+        </div>
+
+        <div class="score-box">
+          <div class="score-val" id="hudScore">0</div>
+          <div class="highscore-val" id="hudHighScore">BEST: 0</div>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:5px;">
+          <button class="icon-btn" id="btnSound" title="Toggle Sound">🔊</button>
+          <button class="icon-btn" id="btnSettings" title="Settings & Assets">⚙️</button>
+          <button class="icon-btn" id="btnPause" title="Pause">⏸️</button>
+        </div>
+      </div>
+
+      <div class="hud-row">
+        <div class="dani-hud-hp" title="Hero Dani HP">
+          <span>🐱</span>
+          <div class="hp-track"><div class="hp-fill" id="daniHpFill"></div></div>
+          <span id="daniHpText">100/100</span>
+        </div>
+        <div class="currency-group">
+          <div class="currency-pill" id="pillCoins">🪙 <span id="hudCoins">200</span></div>
+          <div class="currency-pill" id="pillGems">💎 <span id="hudGems">15</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Left Floating Controls: Dani Strike & Boost -->
+    <div class="side-controls side-left">
+      <button class="power-btn power-dani disabled" id="btnDaniSkill" title="Dani Strike Ultimate">
+        🐾
+        <span class="power-count" id="daniChargePct">0%</span>
+        <span class="power-label">DANI STRIKE</span>
+      </button>
+      <button class="power-btn power-boost" id="btnBoost" title="2x Speed & Power (10s)">
+        🚀
+        <span class="power-count" id="countBoost">2</span>
+        <span class="power-label">BOOST</span>
+      </button>
+    </div>
+
+    <!-- Right Floating Controls: Explosion, Multi-Shot, Shop -->
+    <div class="side-controls side-right">
+      <button class="power-btn power-explosion" id="btnExplosion" title="Screen-Wide Color Bomb">
+        💥
+        <span class="power-count" id="countExplosion">2</span>
+        <span class="power-label">EXPLOSION</span>
+      </button>
+      <button class="power-btn power-multi" id="btnMulti" title="Triple Shot (10s)">
+        🏹
+        <span class="power-count" id="countMulti">2</span>
+        <span class="power-label">MULTI-SHOT</span>
+      </button>
+      <button class="power-btn power-shop" id="btnShop" title="Shop & Upgrades">
+        🎁
+        <span class="power-label">SHOP</span>
+      </button>
+    </div>
+
+    <!-- Bottom Slingshot Quick-Upgrade Badges -->
+    <div class="slingshot-labels">
+      <div class="sling-badge-wrap">
+        <button class="sling-lv-btn lv-red" data-sling="0">🔥 <span id="lvLabel0">Lv.1</span></button>
+      </div>
+      <div class="sling-badge-wrap">
+        <button class="sling-lv-btn lv-blue" data-sling="1">❄️ <span id="lvLabel1">Lv.1</span></button>
+      </div>
+      <div class="sling-badge-wrap">
+        <button class="sling-lv-btn lv-green" data-sling="2">🌿 <span id="lvLabel2">Lv.1</span></button>
+      </div>
+      <div class="sling-badge-wrap">
+        <button class="sling-lv-btn lv-yellow" data-sling="3">⚡ <span id="lvLabel3">Lv.1</span></button>
+      </div>
+    </div>
+
+    <!-- START MODAL -->
+    <div id="modalStart" class="modal-backdrop">
+      <div class="modal-card">
+        <div class="modal-header" style="justify-content:center;">
+          <h1 class="modal-title">🐱 Dani's Slingshot Defenders</h1>
+        </div>
+        <div class="modal-body" style="text-align:center;">
+          <div style="font-size:32px; letter-spacing:6px;">🔥❄️🌿⚡</div>
+          <p style="margin:0; font-size:13.5px; line-height:1.5; color:#334155;">
+            Defend the floating islands alongside brave <strong>Hero Cat Dani</strong>!
+            Drag and release the matching elemental slingshot to defeat incoming monsters.
+          </p>
+          <div class="notice-box" style="text-align:left;">
+            <strong>How to Play:</strong><br/>
+            • <strong>Drag & Release</strong> any slingshot to aim and shoot.<br/>
+            • Match colors for <strong>CRIT & Splash</strong> damage! Wrong colors deal only 20%.<br/>
+            • From <strong>Level 3 (Wave 2)</strong>, <strong>Dual-Color Hybrids</strong> appear — hit them with <strong>BOTH</strong> required colors for a massive <strong>COMBO x2!</strong><br/>
+            • Charge <strong>DANI STRIKE</strong> and upgrade Dani's Armor, Sword, Shield, Helmet & Warhorse!
+          </div>
+          <button class="btn-primary" id="btnStartPlay">▶ PLAY NOW</button>
+          <button class="btn-secondary" id="btnStartShop">🎁 SHOP & HERO DANI</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SHOP & UPGRADES MODAL -->
+    <div id="modalShop" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2 class="modal-title">🎁 Shop & Upgrades</h2>
+          <button class="icon-btn" id="btnCloseShop" style="width:30px;height:30px;background:#ef4444;">✕</button>
+        </div>
+        <div class="modal-body">
+          <div style="display:flex; justify-content:space-between; font-weight:800; font-size:13px; background:#f8fafc; padding:7px 11px; border-radius:12px; border:2px solid #cbd5e1;">
+            <span>🪙 Coins: <strong id="shopCoins">0</strong></span>
+            <span>💎 Gems: <strong id="shopGems">0</strong></span>
+          </div>
+
+          <div class="shop-tabs">
+            <button class="tab-btn active" id="tabSlings">🏹 Slingshots</button>
+            <button class="tab-btn" id="tabDani">🐱 Hero Dani</button>
+            <button class="tab-btn" id="tabPacks">💎 Packs</button>
+          </div>
+
+          <!-- TAB 1: SLINGSHOTS -->
+          <div id="panelSlings" style="display:flex; flex-direction:column; gap:7px;">
+            <div class="sling-selector" id="slingSelector">
+              <button class="sling-select-btn lv-red selected" data-idx="0">🔥 Fire</button>
+              <button class="sling-select-btn lv-blue" data-idx="1">❄️ Ice</button>
+              <button class="sling-select-btn lv-green" data-idx="2">🌿 Nature</button>
+              <button class="sling-select-btn lv-yellow" data-idx="3">⚡ Bolt</button>
+            </div>
+            <div id="slingUpgradeList" style="display:flex; flex-direction:column; gap:7px;"></div>
+          </div>
+
+          <!-- TAB 2: HERO DANI GEAR -->
+          <div id="panelDani" style="display:none; flex-direction:column; gap:7px;">
+            <div class="notice-box" style="background:#fff7ed; border-color:#fdba74; color:#9a3412; display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <strong>Current Rank: <span id="daniTierName">Lv.1 Adventurer</span></strong><br/>
+                <span style="font-size:11px;">Upgrade gear to evolve Dani into a Knight & Legendary Mounted Knight!</span>
+              </div>
+              <span style="font-size:26px;" id="daniTierIcon">🐱</span>
+            </div>
+            <div id="daniGearList" style="display:flex; flex-direction:column; gap:7px;"></div>
+          </div>
+
+          <!-- TAB 3: MONETIZATION PACKS & REWARDED ADS -->
+          <div id="panelPacks" style="display:none; flex-direction:column; gap:7px;">
+            <div class="upgrade-row featured">
+              <div class="upgrade-info">
+                <span class="upgrade-name">👑 Dani Knight Starter Pack</span>
+                <span class="upgrade-lv">Golden Skin + 1,500 Coins + 80 Gems</span>
+              </div>
+              <button class="buy-btn iap-btn" id="buyStarterPack">$2.99 (Demo)</button>
+            </div>
+
+            <div class="upgrade-row">
+              <div class="upgrade-info">
+                <span class="upgrade-name">✨ Elemental Slingshot Skin Pack</span>
+                <span class="upgrade-lv">Golden Aura on all 4 Slingshots</span>
+              </div>
+              <button class="buy-btn gem-btn" id="buySkinPack">💎 25</button>
+            </div>
+
+            <div class="upgrade-row">
+              <div class="upgrade-info">
+                <span class="upgrade-name">🎖️ Dani Season Pass</span>
+                <span class="upgrade-lv" id="battlePassStatus">Tier 1 • Bonus Coins & Gems every level</span>
+              </div>
+              <button class="buy-btn iap-btn" id="buyBattlePass">$4.99 (Demo)</button>
+            </div>
+
+            <div class="upgrade-row">
+              <div class="upgrade-info">
+                <span class="upgrade-name">🚫 Remove Ads VIP</span>
+                <span class="upgrade-lv">Ad-free experience + 500 Bonus Coins</span>
+              </div>
+              <button class="buy-btn iap-btn" id="buyNoAds">$1.99 (Demo)</button>
+            </div>
+
+            <div class="upgrade-row">
+              <div class="upgrade-info">
+                <span class="upgrade-name">🚀 Power-Up Bundle</span>
+                <span class="upgrade-lv">+2 Boost • +2 Explosion • +2 Multi-Shot</span>
+              </div>
+              <button class="buy-btn gem-btn" id="buyPowerBundle">💎 10</button>
+            </div>
+
+            <div class="upgrade-row">
+              <div class="upgrade-info">
+                <span class="upgrade-name">🪙 Coin & Gem Pouch</span>
+                <span class="upgrade-lv">+1,000 Coins & +20 Gems</span>
+              </div>
+              <button class="buy-btn iap-btn" id="buyCoinPack">$0.99 (Demo)</button>
+            </div>
+
+            <div class="upgrade-row" style="background:#fff7ed; border-color:#fb923c;">
+              <div class="upgrade-info">
+                <span class="upgrade-name">🎬 Optional Rewarded Ad</span>
+                <span class="upgrade-lv">Watch a 3s ad for +150 Free Coins</span>
+              </div>
+              <button class="buy-btn ad-btn" id="btnAdCoins">▶ +150 🪙</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- REWARDED AD SIMULATOR MODAL -->
+    <div id="modalAdSim" class="modal-backdrop hidden">
+      <div class="modal-card" style="text-align:center;">
+        <div class="modal-header" style="background:linear-gradient(180deg,#fb923c,#ea580c); justify-content:center;">
+          <h2 class="modal-title">🎬 Rewarded Ad (Sandbox)</h2>
+        </div>
+        <div class="modal-body">
+          <div style="font-size:44px;">📺</div>
+          <p id="adCountdownText" style="font-size:15px; font-weight:800; margin:0;">Watching ad... 3s remaining</p>
+          <p style="font-size:11.5px; color:#64748b; margin:0;">100% Optional • Ready for Google AdMob Rewarded Video SDK</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- LEVEL COMPLETE MODAL -->
+    <div id="modalLevelComplete" class="modal-backdrop hidden">
+      <div class="modal-card" style="text-align:center;">
+        <div class="modal-header" style="background:linear-gradient(180deg,#4ade80,#16a34a); justify-content:center;">
+          <h2 class="modal-title" id="lcTitle">🎉 Level 1 Complete!</h2>
+        </div>
+        <div class="modal-body">
+          <div style="font-size:44px;">🏆</div>
+          <p id="lcRewards" style="font-size:15px; font-weight:800; margin:0;">+120 🪙 Coins • +5 💎 Gems</p>
+          <button class="btn-primary" id="btnNextLevel">▶ NEXT LEVEL</button>
+          <button class="btn-secondary" id="btnLcShop">⬆️ UPGRADE SLINGSHOTS & DANI</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- GAME OVER MODAL -->
+    <div id="modalGameOver" class="modal-backdrop hidden">
+      <div class="modal-card" style="text-align:center;">
+        <div class="modal-header" style="background:linear-gradient(180deg,#f87171,#dc2626); justify-content:center;">
+          <h2 class="modal-title">💥 Defense Breached!</h2>
+        </div>
+        <div class="modal-body">
+          <div style="font-size:42px;">🛡️</div>
+          <p id="goStats" style="font-size:14px; font-weight:800; margin:0;">Score: 0 • Best: 0</p>
+          <button class="btn-secondary" id="btnAdRevive" style="background:linear-gradient(180deg,#fb923c,#ea580c);">🎬 Watch Ad for Free Revive (Full HP)</button>
+          <button class="btn-primary" id="btnRetry">🔄 RETRY LEVEL</button>
+          <button class="btn-secondary" id="btnGoShop">🎁 OPEN SHOP</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SETTINGS, LOCAL ASSETS & PRIVACY MODAL -->
+    <div id="modalSettings" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2 class="modal-title">⚙️ Settings & Assets</h2>
+          <button class="icon-btn" id="btnCloseSettings" style="width:30px;height:30px;background:#ef4444;">✕</button>
+        </div>
+        <div class="modal-body">
+          <div style="display:flex; gap:6px;">
+            <button class="btn-secondary" id="btnLoadLocalAssets" style="flex:1; font-size:12.5px; padding:8px;">📂 Load Local Assets</button>
+            <button class="btn-secondary" id="btnTestHybrid" style="flex:1; font-size:12.5px; padding:8px; background:linear-gradient(180deg,#a855f7,#7e22ce);">👾 Test Hybrid Wave</button>
+          </div>
+
+          <div>
+            <strong style="font-size:12px;">Sprite Asset Status (16 files in <code>assets/</code>):</strong>
+            <div class="asset-list" id="assetStatusList">Loading...</div>
+          </div>
+
+          <div class="notice-box" style="background:#f0fdf4; border-color:#86efac; color:#14532d;">
+            <strong>Privacy Policy & Google Play Families Compliance:</strong><br/>
+            • Family-Friendly (Everyone / PEGI 3+): No realistic violence, no data collection.<br/>
+            • All game progress is stored locally on your device via <code>localStorage</code>.<br/>
+            • In-App Purchases use the standard <code>window.GooglePlayBilling.purchase(sku)</code> hook and run in safe Sandbox Demo mode on web.
+          </div>
+
+          <button class="btn-primary" id="btnSettingsResume">▶ RESUME GAME</button>
+          <button class="buy-btn" id="btnResetProgress" style="background:#ef4444; padding:9px;">🗑️ Reset Saved Progress</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       DANI'S SLINGSHOT DEFENDERS - COMPLETE ENGLISH HTML5 ANDROID ENGINE
+       ===================================================================== */
+    (() => {
+      'use strict';
+
+      // ----- GOOGLE PLAY BILLING BRIDGE (READY FOR CAPACITOR / ANDROID) -----
+      window.GooglePlayBilling = {
+        purchase(sku, onSuccess) {
+          if (window.AndroidBilling && typeof window.AndroidBilling.purchase === 'function') {
+            window.AndroidBilling.purchase(sku);
+            return;
+          }
+          showToast(`Google Play Billing (Demo): ${sku}`);
+          if (typeof onSuccess === 'function') onSuccess();
+        }
+      };
+
+      // ----- 16-SPRITE ASSET PRELOADER + LOCAL FILE PICKER + CARTOON FALLBACK -----
+      const ASSET_MANIFEST = {
+        bg: 'assets/bg.jpg',
+        slingshot_red: 'assets/slingshot_red.png',
+        slingshot_blue: 'assets/slingshot_blue.png',
+        slingshot_green: 'assets/slingshot_green.png',
+        slingshot_yellow: 'assets/slingshot_yellow.png',
+        monster_red: 'assets/monster_red.png',
+        monster_blue: 'assets/monster_blue.png',
+        monster_green: 'assets/monster_green.png',
+        monster_yellow: 'assets/monster_yellow.png',
+        monster_purple: 'assets/monster_purple.png',
+        monster_orange: 'assets/monster_orange.png',
+        monster_cyan: 'assets/monster_cyan.png',
+        monster_lime: 'assets/monster_lime.png',
+        dani_lv1: 'assets/dani_lv1.png',
+        dani_lv2: 'assets/dani_lv2.png',
+        dani_lv3: 'assets/dani_lv3.png'
+      };
+
+      const Assets = {
+        images: {},
+        status: {},
+        loadAll() {
+          Object.entries(ASSET_MANIFEST).forEach(([key, src]) => {
+            this.status[key] = 'fallback';
+            const img = new Image();
+            img.onload = () => {
+              this.images[key] = img;
+              this.status[key] = 'loaded';
+              renderAssetStatus();
+            };
+            img.onerror = () => {
+              this.status[key] = 'fallback';
+              renderAssetStatus();
+            };
+            img.src = src;
+          });
+        },
+        loadFromLocalFiles(fileList) {
+          let loadedCount = 0;
+          Array.from(fileList).forEach(file => {
+            const lowerName = file.name.toLowerCase();
+            // Match by exact filename (e.g., bg.jpg, monster_purple.png) or key prefix
+            const matchedKey = Object.keys(ASSET_MANIFEST).find(k => {
+              const expectedFile = ASSET_MANIFEST[k].split('/').pop().toLowerCase();
+              return lowerName === expectedFile || lowerName.startsWith(k + '.');
+            });
+            if (matchedKey) {
+              const url = URL.createObjectURL(file);
+              const img = new Image();
+              img.onload = () => {
+                this.images[matchedKey] = img;
+                this.status[matchedKey] = 'loaded';
+                renderAssetStatus();
+              };
+              img.src = url;
+              loadedCount++;
+            }
+          });
+          showToast(loadedCount > 0 ? `Loaded ${loadedCount} custom sprite(s)!` : 'No matching asset filenames found.');
+        },
+        get(key) {
+          return this.status[key] === 'loaded' ? this.images[key] : null;
+        }
+      };
+
+      function renderAssetStatus() {
+        const el = document.getElementById('assetStatusList');
+        if (!el) return;
+        el.innerHTML = Object.entries(ASSET_MANIFEST).map(([k, path]) => {
+          const ok = Assets.status[k] === 'loaded';
+          return `<div style="color:${ok ? '#15803d' : '#64748b'}">${ok ? '✅' : '🎨'} ${path} — ${ok ? 'Loaded' : 'Fallback'}</div>`;
+        }).join('');
+      }
+
+      // ----- DOM REFERENCES -----
+      const canvas = document.getElementById('gameCanvas');
+      const ctx = canvas.getContext('2d');
+      const shell = document.getElementById('game-shell');
+      const toastEl = document.getElementById('toast');
+      const localAssetInput = document.getElementById('localAssetInput');
+
+      const hudLevel = document.getElementById('hudLevel');
+      const hudWave = document.getElementById('hudWave');
+      const hudScore = document.getElementById('hudScore');
+      const hudHighScore = document.getElementById('hudHighScore');
+      const hudCoins = document.getElementById('hudCoins');
+      const hudGems = document.getElementById('hudGems');
+      const daniHpFill = document.getElementById('daniHpFill');
+      const daniHpText = document.getElementById('daniHpText');
+
+      const btnDaniSkill = document.getElementById('btnDaniSkill');
+      const daniChargePct = document.getElementById('daniChargePct');
+      const btnBoost = document.getElementById('btnBoost');
+      const btnExplosion = document.getElementById('btnExplosion');
+      const btnMulti = document.getElementById('btnMulti');
+      const btnShop = document.getElementById('btnShop');
+      const btnSound = document.getElementById('btnSound');
+      const btnSettings = document.getElementById('btnSettings');
+      const btnPause = document.getElementById('btnPause');
+
+      const countBoost = document.getElementById('countBoost');
+      const countExplosion = document.getElementById('countExplosion');
+      const countMulti = document.getElementById('countMulti');
+
+      const modalStart = document.getElementById('modalStart');
+      const modalShop = document.getElementById('modalShop');
+      const modalAdSim = document.getElementById('modalAdSim');
+      const modalLevelComplete = document.getElementById('modalLevelComplete');
+      const modalGameOver = document.getElementById('modalGameOver');
+      const modalSettings = document.getElementById('modalSettings');
+
+      // ----- ELEMENTAL & HYBRID DEFINITIONS -----
+      const ELEMENTS = [
+        { id: 0, key: 'red', name: 'Fire', icon: '🔥', color: '#ef4444', light: '#fca5a5', glow: '#f97316', fork: '#b91c1c' },
+        { id: 1, key: 'blue', name: 'Ice', icon: '❄️', color: '#3b82f6', light: '#93c5fd', glow: '#38bdf8', fork: '#2563eb' },
+        { id: 2, key: 'green', name: 'Nature', icon: '🌿', color: '#22c55e', light: '#86efac', glow: '#4ade80', fork: '#78350f' },
+        { id: 3, key: 'yellow', name: 'Lightning', icon: '⚡', color: '#eab308', light: '#fef08a', glow: '#facc15', fork: '#ca8a04' }
+      ];
+
+      const HYBRIDS = [
+        { key: 'purple', req: [0, 1], color: '#a855f7', light: '#e9d5ff', name: 'Purple' },
+        { key: 'orange', req: [0, 3], color: '#f97316', light: '#fed7aa', name: 'Orange' },
+        { key: 'cyan', req: [1, 2], color: '#06b6d4', light: '#a5f3fc', name: 'Cyan' },
+        { key: 'lime', req: [3, 2], color: '#84cc16', light: '#d9f99d', name: 'Lime' }
+      ];
+
+      // ----- WEB AUDIO SYNTHESIZER (NO EXTERNAL AUDIO FILES) -----
+      const AudioSys = {
+        ctx: null,
+        muted: false,
+        init() {
+          if (!this.ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) this.ctx = new AC();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+        },
+        tone(freq, type, dur, vol = 0.13, slideTo = null) {
+          if (this.muted) return;
+          try {
+            this.init();
+            if (!this.ctx) return;
+            const osc = this.ctx.createOscillator();
+            const g = this.ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+            if (slideTo) osc.frequency.exponentialRampToValueAtTime(Math.max(20, slideTo), this.ctx.currentTime + dur);
+            g.gain.setValueAtTime(vol, this.ctx.currentTime);
+            g.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + dur);
+            osc.connect(g);
+            g.connect(this.ctx.destination);
+            osc.start();
+            osc.stop(this.ctx.currentTime + dur);
+          } catch (_) {}
+        },
+        stretch() { this.tone(210, 'triangle', 0.06, 0.06, 280); },
+        shoot() { this.tone(350, 'sine', 0.13, 0.13, 740); },
+        hit() { this.tone(540, 'square', 0.11, 0.11, 190); },
+        combo() {
+          this.tone(440, 'triangle', 0.14, 0.16, 880);
+          setTimeout(() => this.tone(660, 'sawtooth', 0.22, 0.16, 1320), 70);
+        },
+        resist() { this.tone(160, 'sawtooth', 0.1, 0.08, 110); },
+        explosion() {
+          this.tone(130, 'sawtooth', 0.3, 0.18, 35);
+          this.tone(85, 'triangle', 0.35, 0.2, 28);
+        },
+        coin() {
+          this.tone(880, 'sine', 0.08, 0.1);
+          setTimeout(() => this.tone(1320, 'sine', 0.13, 0.1), 60);
+        },
+        meowSlash() {
+          this.tone(620, 'triangle', 0.14, 0.15, 920);
+          setTimeout(() => this.tone(880, 'sine', 0.18, 0.14, 480), 90);
+          setTimeout(() => this.tone(240, 'sawtooth', 0.2, 0.14, 70), 160);
+        },
+        win() {
+          [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => this.tone(f, 'triangle', 0.18, 0.14), i * 95));
+        },
+        over() {
+          [320, 260, 200, 140].forEach((f, i) => setTimeout(() => this.tone(f, 'sawtooth', 0.2, 0.13), i * 120));
+        }
+      };
+
+      // ----- SAVE DATA -----
+      const SAVE_KEY = 'dani_slingshot_defenders_en_v2';
+      const defaultSave = () => ({
+        level: 1,
+        highScore: 0,
+        coins: 200,
+        gems: 15,
+        powerups: { boost: 2, explosion: 2, multi: 2 },
+        skinGold: false,
+        battlePass: false,
+        noAds: false,
+        starterOwned: false,
+        slings: [
+          { power: 1, speed: 1, aim: 1, explosion: 1 },
+          { power: 1, speed: 1, aim: 1, explosion: 1 },
+          { power: 1, speed: 1, aim: 1, explosion: 1 },
+          { power: 1, speed: 1, aim: 1, explosion: 1 }
+        ],
+        dani: {
+          outfit: 1,
+          sword: 1,
+          shield: 1,
+          helmet: 1,
+          horse: 0
+        }
+      });
+
+      let saveData = defaultSave();
+      function loadSave() {
+        try {
+          const raw = localStorage.getItem(SAVE_KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            saveData = Object.assign(defaultSave(), p);
+            saveData.dani = Object.assign(defaultSave().dani, p.dani || {});
+            saveData.powerups = Object.assign(defaultSave().powerups, p.powerups || {});
+            if (!Array.isArray(saveData.slings) || saveData.slings.length !== 4) {
+              saveData.slings = defaultSave().slings;
+            }
+          }
+        } catch (_) { saveData = defaultSave(); }
+      }
+      function persistSave() {
+        try { localStorage.setItem(SAVE_KEY, JSON.stringify(saveData)); } catch (_) {}
+      }
+
+      // ----- GAME STATE -----
+      let W = 400, H = 720, dpr = 1;
+      const state = {
+        mode: 'START',
+        prevMode: 'PLAYING',
+        score: 0,
+        wave: 1,
+        maxWaves: 5,
+        hp: 100,
+        maxHp: 100,
+        daniCharge: 0,
+        daniDashTimer: 0,
+        daniDashX: 0,
+        boostTimer: 0,
+        multiTimer: 0,
+        forceHybridWave: false,
+        shakeTime: 0,
+        shakeMag: 0,
+        waveSpawned: 0,
+        waveTotal: 6,
+        spawnTimer: 0,
+        time: 0
+      };
+
+      let clouds = [], islands = [], monsters = [], projectiles = [], particles = [], floatingTexts = [], shockwaves = [];
+      const drag = { active: false, slingIdx: -1, curX: 0, curY: 0, pointerId: null };
+      let selectedShopSling = 0;
+
+      // ----- HELPERS -----
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2000);
+      }
+
+      function getDaniMaxHp() {
+        return 100 + (saveData.dani.outfit - 1) * 35;
+      }
+
+      function getDaniTier() {
+        const d = saveData.dani;
+        const total = d.outfit + d.sword + d.shield + d.helmet + d.horse * 2;
+        if (d.horse >= 1 || total >= 12) return { lv: 3, name: 'Lv.3 Legendary Mounted Knight', icon: '🐎', key: 'dani_lv3' };
+        if (total >= 6) return { lv: 2, name: 'Lv.2 Knight Dani', icon: '⚔️', key: 'dani_lv2' };
+        return { lv: 1, name: 'Lv.1 Adventurer Dani', icon: '🐱', key: 'dani_lv1' };
+      }
+
+      function getSlingPos(idx) {
+        const margin = W * 0.14;
+        const span = W - margin * 2;
+        return { x: margin + (span / 3) * idx, y: H - 84 };
+      }
+
+      function getDangerLineY() { return H - 156; }
+
+      function getSlingLevel(idx) {
+        const s = saveData.slings[idx];
+        return Math.floor((s.power + s.speed + s.aim + s.explosion) / 4);
+      }
+
+      // ----- RESIZE & SCENERY -----
+      function resizeCanvas() {
+        const rect = shell.getBoundingClientRect();
+        W = rect.width;
+        H = rect.height;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(W * dpr);
+        canvas.height = Math.floor(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        clouds = [
+          { x: W * 0.16, y: H * 0.13, s: 1.0, v: 8 },
+          { x: W * 0.78, y: H * 0.10, s: 0.85, v: 6 },
+          { x: W * 0.48, y: H * 0.22, s: 0.7, v: 10 }
+        ];
+        islands = [
+          { x: W * 0.22, y: H * 0.30, w: 84, h: 24, top: '#fca5a5', soil: '#9a3412', bob: 0 },
+          { x: W * 0.78, y: H * 0.34, w: 84, h: 24, top: '#fde047', soil: '#854d0e', bob: 1.5 },
+          { x: W * 0.36, y: H * 0.46, w: 92, h: 26, top: '#93c5fd', soil: '#1e3a8a', bob: 3.1 },
+          { x: W * 0.68, y: H * 0.54, w: 94, h: 26, top: '#86efac', soil: '#166534', bob: 4.5 }
+        ];
+      }
+
+      // ----- HUD UPDATE -----
+      function updateHUD() {
+        hudLevel.textContent = `LEVEL ${saveData.level}`;
+        hudWave.textContent = `WAVE ${state.wave}/${state.maxWaves}`;
+        hudScore.textContent = state.score.toLocaleString();
+        hudHighScore.textContent = `BEST: ${saveData.highScore.toLocaleString()}`;
+        hudCoins.textContent = saveData.coins;
+        hudGems.textContent = saveData.gems;
+
+        const pct = Math.max(0, Math.min(100, (state.hp / state.maxHp) * 100));
+        daniHpFill.style.width = `${pct}%`;
+        daniHpText.textContent = `${Math.max(0, Math.round(state.hp))}/${state.maxHp}`;
+
+        const ch = Math.min(100, Math.floor(state.daniCharge));
+        daniChargePct.textContent = `${ch}%`;
+        btnDaniSkill.classList.toggle('disabled', ch < 100);
+        btnDaniSkill.classList.toggle('active-glow', ch >= 100);
+
+        countBoost.textContent = state.boostTimer > 0 ? `${Math.ceil(state.boostTimer)}s` : saveData.powerups.boost;
+        countExplosion.textContent = saveData.powerups.explosion;
+        countMulti.textContent = state.multiTimer > 0 ? `${Math.ceil(state.multiTimer)}s` : saveData.powerups.multi;
+
+        btnBoost.classList.toggle('disabled', saveData.powerups.boost <= 0 && state.boostTimer <= 0);
+        btnBoost.classList.toggle('active-glow', state.boostTimer > 0);
+        btnExplosion.classList.toggle('disabled', saveData.powerups.explosion <= 0);
+        btnMulti.classList.toggle('disabled', saveData.powerups.multi <= 0 && state.multiTimer <= 0);
+        btnMulti.classList.toggle('active-glow', state.multiTimer > 0);
+
+        for (let i = 0; i < 4; i++) {
+          const el = document.getElementById(`lvLabel${i}`);
+          if (el) el.textContent = `Lv.${getSlingLevel(i)}`;
+        }
+      }
+
+      // ----- LEVEL & WAVE MANAGEMENT -----
+      function startLevel() {
+        monsters = [];
+        projectiles = [];
+        particles = [];
+        floatingTexts = [];
+        shockwaves = [];
+        state.maxHp = getDaniMaxHp();
+        state.hp = state.maxHp;
+        state.daniCharge = Math.min(100, saveData.dani.horse * 20);
+        state.daniDashTimer = 0;
+        state.boostTimer = 0;
+        state.multiTimer = 0;
+        state.forceHybridWave = false;
+        setupWave(1);
+        state.mode = 'PLAYING';
+        hideAllModals();
+        updateHUD();
+      }
+
+      function setupWave(waveNum) {
+        state.wave = waveNum;
+        state.waveSpawned = 0;
+        state.waveTotal = 5 + saveData.level * 2 + waveNum * 2;
+        state.spawnTimer = 0.45;
+        addFloatingText(W / 2, H * 0.34, `WAVE ${waveNum}/${state.maxWaves}`, '#fde047', 23);
+        const hybridsActive = state.forceHybridWave || (saveData.level > 3) || (saveData.level === 3 && waveNum >= 2);
+        if (hybridsActive && (waveNum === 2 || state.forceHybridWave)) {
+          addFloatingText(W / 2, H * 0.40, 'DUAL-COLOR HYBRIDS INCOMING!', '#e9d5ff', 14);
+        }
+        updateHUD();
+      }
+
+      function spawnMonster() {
+        const allowHybrid = state.forceHybridWave || (saveData.level > 3) || (saveData.level === 3 && state.wave >= 2);
+        const hybridChance = state.forceHybridWave ? 0.8 : (allowHybrid ? Math.min(0.65, 0.3 + (saveData.level - 3) * 0.06) : 0);
+        const isHybrid = Math.random() < hybridChance;
+
+        const lv = Math.max(1, saveData.level + Math.floor(state.wave / 2) + (Math.random() < 0.25 ? 1 : 0));
+        const scaleMult = 1 + (saveData.level - 1) * 0.2 + (state.wave - 1) * 0.1;
+
+        const x = 44 + Math.random() * (W - 88);
+        const y = 92 + Math.random() * 30;
+
+        if (isHybrid) {
+          const hyb = HYBRIDS[Math.floor(Math.random() * HYBRIDS.length)];
+          const hp = Math.round(75 * scaleMult);
+          const speed = 15 * (1 + (saveData.level - 1) * 0.045);
+          monsters.push({
+            isHybrid: true,
+            hybridKey: hyb.key,
+            reqColors: [...hyb.req],
+            primed: [false, false],
+            color: hyb.color,
+            light: hyb.light,
+            spriteKey: `monster_${hyb.key}`,
+            lv, x, y, baseX: x,
+            radius: 30,
+            hp, maxHp: hp,
+            speed,
+            wobblePhase: Math.random() * Math.PI * 2,
+            wobbleAmp: 18,
+            hitFlash: 0
+          });
+        } else {
+          const elemIdx = Math.floor(Math.random() * 4);
+          const elem = ELEMENTS[elemIdx];
+          let baseSize = 24, baseSpeed = 20, baseHp = 36;
+          if (elemIdx === 0) { baseSize = 25; baseSpeed = 21; baseHp = 40; }
+          else if (elemIdx === 1) { baseSize = 24; baseSpeed = 19; baseHp = 44; }
+          else if (elemIdx === 2) { baseSize = 29; baseSpeed = 15; baseHp = 60; }
+          else { baseSize = 21; baseSpeed = 28; baseHp = 30; }
+
+          const hp = Math.round(baseHp * scaleMult);
+          const speed = baseSpeed * (1 + (saveData.level - 1) * 0.055 + (state.wave - 1) * 0.035);
+          monsters.push({
+            isHybrid: false,
+            elemIdx,
+            color: elem.color,
+            light: elem.light,
+            spriteKey: `monster_${elem.key}`,
+            lv, x, y, baseX: x,
+            radius: baseSize,
+            hp, maxHp: hp,
+            speed,
+            wobblePhase: Math.random() * Math.PI * 2,
+            wobbleAmp: elemIdx === 3 ? 32 : 16,
+            hitFlash: 0
+          });
+        }
+      }
+
+      // ----- EFFECTS -----
+      function addFloatingText(x, y, text, color = '#fff', size = 15) {
+        floatingTexts.push({ x, y, text, color, size, vy: -46, life: 1.0, maxLife: 1.0 });
+      }
+
+      function spawnParticles(x, y, color, count = 14, speed = 135) {
+        for (let i = 0; i < count; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const sp = 35 + Math.random() * speed;
+          particles.push({
+            x, y,
+            vx: Math.cos(ang) * sp,
+            vy: Math.sin(ang) * sp,
+            r: 3 + Math.random() * 4.5,
+            color,
+            life: 0.45 + Math.random() * 0.35,
+            maxLife: 0.8
+          });
+        }
+      }
+
+      function triggerShake(mag = 6, time = 0.2) {
+        state.shakeMag = Math.max(state.shakeMag, mag);
+        state.shakeTime = Math.max(state.shakeTime, time);
+      }
+
+      // ----- SHOOTING -----
+      function fireSlingshot(slingIdx, pullDx, pullDy) {
+        const sling = saveData.slings[slingIdx];
+        const pos = getSlingPos(slingIdx);
+        const speedMult = (1 + (sling.speed - 1) * 0.14) * (state.boostTimer > 0 ? 1.5 : 1);
+        const powerVal = (28 + (sling.power - 1) * 14) * (state.boostTimer > 0 ? 2.0 : 1);
+        const splashRadius = 46 + (sling.explosion - 1) * 16;
+
+        const baseVx = -pullDx * 6.8 * speedMult;
+        const baseVy = -pullDy * 6.8 * speedMult;
+        if (baseVy > -115) return;
+
+        const isMulti = state.multiTimer > 0;
+        const angles = isMulti ? [-0.16, 0, 0.16] : [0];
+
+        const baseAngle = Math.atan2(baseVy, baseVx);
+        const mag = Math.hypot(baseVx, baseVy);
+
+        angles.forEach(offset => {
+          const a = baseAngle + offset;
+          projectiles.push({
+            elemIdx: slingIdx,
+            x: pos.x,
+            y: pos.y - 16,
+            vx: Math.cos(a) * mag,
+            vy: Math.sin(a) * mag,
+            r: 11,
+            damage: powerVal,
+            splash: splashRadius,
+            trail: []
+          });
+        });
+
+        AudioSys.shoot();
+      }
+
+      // ----- HERO DANI ACTIVE SKILL -----
+      function triggerDaniSkill() {
+        if (state.mode !== 'PLAYING' || state.daniCharge < 100) return;
+        state.daniCharge = 0;
+        state.daniDashTimer = 0.65;
+        state.daniDashX = 20;
+        AudioSys.meowSlash();
+        triggerShake(10, 0.35);
+
+        const slashDmg = 65 + saveData.dani.sword * 32 + saveData.dani.horse * 40;
+        shockwaves.push({ x: W / 2, y: H * 0.45, r: 10, maxR: W * 0.9, color: '#facc15', life: 0.45 });
+        addFloatingText(W / 2, H * 0.38, saveData.dani.horse > 0 ? '🐎 ROYAL DANI CHARGE!' : '⚔️ DANI STRIKE!', '#fde047', 22);
+
+        for (let i = monsters.length - 1; i >= 0; i--) {
+          const m = monsters[i];
+          if (m.isHybrid) {
+            m.primed[0] = true;
+          }
+          applyDamageToMonster(m, slashDmg, true, false);
+        }
+        updateHUD();
+      }
+
+      // ----- POWER-UPS -----
+      function activateBoost() {
+        if (state.mode !== 'PLAYING') return;
+        if (saveData.powerups.boost <= 0) { showToast('Out of BOOST! Get more in Shop.'); return; }
+        saveData.powerups.boost--;
+        state.boostTimer = 10;
+        persistSave(); updateHUD(); AudioSys.coin();
+        showToast('🚀 2x Speed & Power active for 10s!');
+      }
+
+      function activateExplosion() {
+        if (state.mode !== 'PLAYING') return;
+        if (saveData.powerups.explosion <= 0) { showToast('Out of EXPLOSION! Get more in Shop.'); return; }
+        saveData.powerups.explosion--;
+        persistSave(); updateHUD(); AudioSys.explosion();
+        triggerShake(12, 0.35);
+        shockwaves.push({ x: W / 2, y: H * 0.45, r: 10, maxR: W * 0.95, color: '#fb923c', life: 0.5 });
+        const dmg = 95 + saveData.level * 36;
+        for (let i = monsters.length - 1; i >= 0; i--) {
+          applyDamageToMonster(monsters[i], dmg, true, false);
+        }
+        showToast('💥 COLOR BOMB detonated!');
+      }
+
+      function activateMulti() {
+        if (state.mode !== 'PLAYING') return;
+        if (saveData.powerups.multi <= 0) { showToast('Out of MULTI-SHOT! Get more in Shop.'); return; }
+        saveData.powerups.multi--;
+        state.multiTimer = 10;
+        persistSave(); updateHUD(); AudioSys.coin();
+        showToast('🏹 Triple Shot active for 10s!');
+      }
+
+      // ----- DAMAGE & HYBRID COMBO LOGIC -----
+      function applyDamageToMonster(m, baseDmg, isEffective, allowCrit = true) {
+        const critChance = 0.1 + (saveData.dani.helmet - 1) * 0.08;
+        const isCrit = allowCrit && isEffective && Math.random() < critChance;
+        const dmg = isCrit ? baseDmg * 1.55 : baseDmg;
+
+        m.hp -= dmg;
+        m.hitFlash = 0.16;
+
+        if (isEffective) {
+          addFloatingText(m.x, m.y - m.radius - 8, `-${Math.round(dmg)} HP`, '#ef4444', 15);
+          if (isCrit) addFloatingText(m.x + 20, m.y - m.radius - 24, 'CRIT!', '#fde047', 14);
+        }
+
+        if (m.hp <= 0) {
+          const idx = monsters.indexOf(m);
+          if (idx !== -1) monsters.splice(idx, 1);
+
+          const pts = (m.isHybrid ? 110 : 50) + m.lv * 25;
+          const coinGain = (m.isHybrid ? 14 : 6) + Math.floor(m.lv * 2.5);
+          state.score += pts;
+          if (state.score > saveData.highScore) saveData.highScore = state.score;
+          saveData.coins += coinGain;
+
+          const chargeGain = (m.isHybrid ? 18 : 11) + saveData.dani.horse * 4;
+          state.daniCharge = Math.min(100, state.daniCharge + chargeGain);
+
+          persistSave();
+          spawnParticles(m.x, m.y, m.color, 20, 165);
+          addFloatingText(m.x, m.y, `+${pts}`, '#fde047', 15);
+          AudioSys.coin();
+          updateHUD();
+        }
+      }
+
+      function handleProjectileHit(p, m) {
+        const elemColor = ELEMENTS[p.elemIdx].color;
+
+        if (m.isHybrid) {
+          const slotIdx = m.reqColors.indexOf(p.elemIdx);
+          if (slotIdx === -1) {
+            AudioSys.resist();
+            spawnParticles(p.x, p.y, '#cbd5e1', 7, 80);
+            addFloatingText(m.x, m.y - m.radius - 8, 'WRONG COLOR!', '#cbd5e1', 12);
+            applyDamageToMonster(m, p.damage * 0.2, false, false);
+            return;
+          }
+
+          m.primed[slotIdx] = true;
+          if (m.primed[0] && m.primed[1]) {
+            AudioSys.combo();
+            triggerShake(9, 0.24);
+            shockwaves.push({ x: m.x, y: m.y, r: 8, maxR: p.splash * 1.4, color: m.color, life: 0.35 });
+            spawnParticles(m.x, m.y, m.color, 24, 180);
+            addFloatingText(m.x, m.y - m.radius - 26, 'COMBO x2!', '#fde047', 18);
+            m.primed = [false, false];
+            applyDamageToMonster(m, p.damage * 2.4, true, true);
+          } else {
+            const remIdx = slotIdx === 0 ? 1 : 0;
+            AudioSys.hit();
+            spawnParticles(p.x, p.y, elemColor, 12, 120);
+            addFloatingText(m.x, m.y - m.radius - 22, `PRIMED! Need ${ELEMENTS[m.reqColors[remIdx]].icon}`, elemColor, 12.5);
+            applyDamageToMonster(m, p.damage * 0.45, true, false);
+          }
+          return;
+        }
+
+        // Primary Monster
+        const isMatch = p.elemIdx === m.elemIdx;
+        if (isMatch) {
+          AudioSys.hit();
+          triggerShake(5, 0.14);
+          shockwaves.push({ x: p.x, y: p.y, r: 6, maxR: p.splash, color: elemColor, life: 0.28 });
+          spawnParticles(p.x, p.y, elemColor, 16, 150);
+          applyDamageToMonster(m, p.damage, true, true);
+
+          for (let k = monsters.length - 1; k >= 0; k--) {
+            const other = monsters[k];
+            if (other !== m && Math.hypot(other.x - p.x, other.y - p.y) <= p.splash) {
+              const same = !other.isHybrid && other.elemIdx === p.elemIdx;
+              applyDamageToMonster(other, same ? p.damage * 0.6 : p.damage * 0.2, same, false);
+            }
+          }
+        } else {
+          AudioSys.resist();
+          spawnParticles(p.x, p.y, '#cbd5e1', 7, 80);
+          addFloatingText(m.x, m.y - m.radius - 8, 'WRONG COLOR!', '#cbd5e1', 12);
+          applyDamageToMonster(m, p.damage * 0.2, false, false);
+        }
+      }
+
+      // ----- UPDATE LOOP -----
+      let hudTick = 0;
+      function update(dt) {
+        state.time += dt;
+        clouds.forEach(c => {
+          c.x += c.v * dt;
+          if (c.x > W + 70) c.x = -70;
+        });
+
+        if (state.mode !== 'PLAYING') return;
+
+        let needHud = false;
+        if (state.boostTimer > 0) {
+          state.boostTimer = Math.max(0, state.boostTimer - dt);
+          needHud = true;
+        }
+        if (state.multiTimer > 0) {
+          state.multiTimer = Math.max(0, state.multiTimer - dt);
+          needHud = true;
+        }
+        if (needHud) {
+          hudTick += dt;
+          if (hudTick >= 0.25 || state.boostTimer === 0 || state.multiTimer === 0) {
+            hudTick = 0;
+            updateHUD();
+          }
+        }
+
+        if (state.shakeTime > 0) state.shakeTime = Math.max(0, state.shakeTime - dt);
+        if (state.daniDashTimer > 0) {
+          state.daniDashTimer = Math.max(0, state.daniDashTimer - dt);
+          state.daniDashX += W * 1.9 * dt;
+        }
+
+        // Wave Spawning
+        if (state.waveSpawned < state.waveTotal) {
+          state.spawnTimer -= dt;
+          if (state.spawnTimer <= 0) {
+            spawnMonster();
+            state.waveSpawned++;
+            const interval = Math.max(0.55, 1.85 - saveData.level * 0.075 - state.wave * 0.065);
+            state.spawnTimer = interval * (0.75 + Math.random() * 0.5);
+          }
+        } else if (monsters.length === 0) {
+          if (state.wave < state.maxWaves) {
+            setupWave(state.wave + 1);
+          } else {
+            const rewardCoins = 90 + saveData.level * 35 + (saveData.battlePass ? 60 : 0);
+            const rewardGems = 3 + Math.floor(saveData.level / 2) + (saveData.battlePass ? 2 : 0);
+            saveData.coins += rewardCoins;
+            saveData.gems += rewardGems;
+            saveData.level++;
+            persistSave();
+            updateHUD();
+            AudioSys.win();
+
+            document.getElementById('lcTitle').textContent = `🎉 Level ${saveData.level - 1} Complete!`;
+            document.getElementById('lcRewards').textContent = `+${rewardCoins} 🪙 Coins • +${rewardGems} 💎 Gems`;
+            state.mode = 'LEVEL_COMPLETE';
+            modalLevelComplete.classList.remove('hidden');
+          }
+        }
+
+        // Monsters
+        const dangerY = getDangerLineY();
+        for (let i = monsters.length - 1; i >= 0; i--) {
+          const m = monsters[i];
+          m.y += m.speed * dt;
+          m.wobblePhase += dt * 2.5;
+          m.x = Math.max(32, Math.min(W - 32, m.baseX + Math.sin(m.wobblePhase) * m.wobbleAmp));
+          if (m.hitFlash > 0) m.hitFlash -= dt;
+
+          if (m.y + m.radius >= dangerY) {
+            monsters.splice(i, 1);
+            const blockChance = Math.min(0.45, (saveData.dani.shield - 1) * 0.08);
+            if (Math.random() < blockChance) {
+              addFloatingText(m.x, dangerY - 10, '🛡️ BLOCKED!', '#38bdf8', 15);
+              AudioSys.hit();
+            } else {
+              const rawDmg = (m.isHybrid ? 26 : 18) + saveData.level * 2;
+              const reduced = Math.max(6, rawDmg * (1 - (saveData.dani.shield - 1) * 0.08));
+              state.hp -= reduced;
+              triggerShake(9, 0.25);
+              AudioSys.explosion();
+              spawnParticles(m.x, dangerY, '#ef4444', 18, 120);
+              addFloatingText(m.x, dangerY - 10, `-${Math.round(reduced)}`, '#ef4444', 16);
+            }
+            updateHUD();
+
+            if (state.hp <= 0) {
+              state.mode = 'GAME_OVER';
+              AudioSys.over();
+              document.getElementById('goStats').textContent =
+                `Score: ${state.score.toLocaleString()} • Best: ${saveData.highScore.toLocaleString()}`;
+              modalGameOver.classList.remove('hidden');
+            }
+          }
+        }
+
+        // Projectiles
+        const gravity = 460;
+        for (let i = projectiles.length - 1; i >= 0; i--) {
+          const p = projectiles[i];
+          p.trail.push({ x: p.x, y: p.y });
+          if (p.trail.length > 9) p.trail.shift();
+
+          p.vy += gravity * dt;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+
+          if (p.x < -30 || p.x > W + 30 || p.y < -60 || p.y > H + 30) {
+            projectiles.splice(i, 1);
+            continue;
+          }
+
+          let hit = false;
+          for (let j = monsters.length - 1; j >= 0; j--) {
+            const m = monsters[j];
+            if (Math.hypot(p.x - m.x, p.y - m.y) < p.r + m.radius) {
+              hit = true;
+              handleProjectileHit(p, m);
+              break;
+            }
+          }
+          if (hit) projectiles.splice(i, 1);
+        }
+
+        // Particles, Floating Texts, Shockwaves
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const pt = particles[i];
+          pt.x += pt.vx * dt; pt.y += pt.vy * dt; pt.vy += 180 * dt; pt.life -= dt;
+          if (pt.life <= 0) particles.splice(i, 1);
+        }
+        for (let i = floatingTexts.length - 1; i >= 0; i--) {
+          const ft = floatingTexts[i];
+          ft.y += ft.vy * dt; ft.life -= dt;
+          if (ft.life <= 0) floatingTexts.splice(i, 1);
+        }
+        for (let i = shockwaves.length - 1; i >= 0; i--) {
+          const sw = shockwaves[i];
+          sw.r += (sw.maxR - sw.r) * Math.min(1, dt * 12); sw.life -= dt;
+          if (sw.life <= 0) shockwaves.splice(i, 1);
+        }
+      }
+
+      // ----- RENDERING -----
+      function draw() {
+        ctx.save();
+        if (state.shakeTime > 0) {
+          ctx.translate((Math.random() - 0.5) * state.shakeMag * 2, (Math.random() - 0.5) * state.shakeMag * 2);
+        }
+
+        // 1. Background
+        const bgImg = Assets.get('bg');
+        if (bgImg) {
+          ctx.drawImage(bgImg, 0, 0, W, H);
+        } else {
+          drawFallbackBackground();
+        }
+
+        // 2. Floating Islands
+        islands.forEach(isl => {
+          const bobY = Math.sin(state.time * 1.5 + isl.bob) * 4;
+          drawIsland(isl.x, isl.y + bobY, isl.w, isl.h, isl.top, isl.soil);
+        });
+
+        // 3. Subtle Danger Line
+        const dangerY = getDangerLineY();
+        ctx.save();
+        ctx.strokeStyle = 'rgba(239, 68, 68, 0.32)';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([7, 7]);
+        ctx.beginPath();
+        ctx.moveTo(12, dangerY);
+        ctx.lineTo(W - 12, dangerY);
+        ctx.stroke();
+        ctx.restore();
+
+        // 4. Monsters
+        monsters.forEach(m => drawMonster(m));
+
+        // 5. Hero Dani
+        drawDaniHero();
+
+        // 6. Trajectory Preview
+        if (drag.active && drag.slingIdx !== -1) drawTrajectory(drag.slingIdx);
+
+        // 7. 4 Elemental Slingshots
+        for (let i = 0; i < 4; i++) drawSlingshot(i);
+
+        // 8. Projectiles
+        projectiles.forEach(p => drawProjectile(p));
+
+        // 9. Shockwaves, Particles, Floating Texts
+        shockwaves.forEach(sw => {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, sw.life * 2.5);
+          ctx.strokeStyle = sw.color;
+          ctx.lineWidth = 5;
+          ctx.beginPath();
+          ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        });
+
+        particles.forEach(pt => {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
+          ctx.fillStyle = pt.color;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+
+        floatingTexts.forEach(ft => {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, ft.life / ft.maxLife);
+          ctx.font = `700 ${ft.size}px Fredoka, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.lineWidth = 3.5;
+          ctx.strokeStyle = '#0f172a';
+          ctx.strokeText(ft.text, ft.x, ft.y);
+          ctx.fillStyle = ft.color;
+          ctx.fillText(ft.text, ft.x, ft.y);
+          ctx.restore();
+        });
+
+        ctx.restore();
+      }
+
+      function drawFallbackBackground() {
+        const sky = ctx.createLinearGradient(0, 0, 0, H);
+        sky.addColorStop(0, '#60a5fa');
+        sky.addColorStop(0.55, '#bae6fd');
+        sky.addColorStop(1, '#fef9c3');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, W, H);
+
+        clouds.forEach(c => {
+          ctx.save();
+          ctx.translate(c.x, c.y);
+          ctx.scale(c.s, c.s);
+          ctx.fillStyle = 'rgba(255,255,255,0.85)';
+          ctx.beginPath();
+          ctx.arc(0, 0, 22, 0, Math.PI * 2);
+          ctx.arc(20, -6, 26, 0, Math.PI * 2);
+          ctx.arc(44, 0, 20, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+
+        ctx.fillStyle = '#86efac';
+        ctx.beginPath();
+        ctx.moveTo(0, H - 110);
+        ctx.quadraticCurveTo(W * 0.25, H - 205, W * 0.55, H - 130);
+        ctx.quadraticCurveTo(W * 0.85, H - 190, W, H - 120);
+        ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath(); ctx.fill();
+
+        ctx.fillStyle = '#4ade80';
+        ctx.beginPath();
+        ctx.moveTo(0, H - 85);
+        ctx.quadraticCurveTo(W * 0.35, H - 145, W * 0.7, H - 95);
+        ctx.quadraticCurveTo(W * 0.9, H - 120, W, H - 80);
+        ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath(); ctx.fill();
+
+        const deckY = H - 64;
+        ctx.fillStyle = '#b45309';
+        ctx.fillRect(0, deckY, W, 64);
+        ctx.strokeStyle = '#78350f';
+        ctx.lineWidth = 2;
+        const plankW = W / 8;
+        for (let i = 0; i <= 8; i++) {
+          ctx.beginPath(); ctx.moveTo(i * plankW, deckY); ctx.lineTo(i * plankW, H); ctx.stroke();
+        }
+        ctx.fillStyle = '#d97706';
+        ctx.fillRect(0, deckY, W, 8);
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(0, deckY); ctx.lineTo(W, deckY); ctx.stroke();
+      }
+
+      function drawIsland(x, y, w, h, topCol, soilCol) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.fillStyle = soilCol;
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(-w / 2, 0);
+        ctx.quadraticCurveTo(0, h * 1.55, w / 2, 0);
+        ctx.closePath();
+        ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = topCol;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, w / 2 + 2, h * 0.44, 0, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawDaniHero() {
+        const tier = getDaniTier();
+        const isDashing = state.daniDashTimer > 0;
+        const dx = isDashing ? state.daniDashX : 36;
+        const dy = isDashing ? H * 0.45 : H - 134 + Math.sin(state.time * 3.5) * 3;
+        const size = isDashing ? 86 : 64;
+
+        ctx.save();
+        ctx.translate(dx, dy);
+
+        if (state.daniCharge >= 100 || isDashing) {
+          ctx.shadowColor = '#facc15';
+          ctx.shadowBlur = 18;
+        }
+
+        const img = Assets.get(tier.key);
+        if (img) {
+          ctx.drawImage(img, -size / 2, -size / 2, size, size);
+        } else {
+          if (saveData.dani.horse > 0) {
+            ctx.fillStyle = '#92400e';
+            ctx.strokeStyle = '#0f172a';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.ellipse(0, 14, 24, 12, 0, 0, Math.PI * 2);
+            ctx.fill(); ctx.stroke();
+          }
+
+          ctx.fillStyle = '#f97316';
+          ctx.strokeStyle = '#0f172a';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.ellipse(0, 6, 17, 15, 0, 0, Math.PI * 2);
+          ctx.fill(); ctx.stroke();
+
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.ellipse(0, 9, 10, 10, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (saveData.dani.outfit >= 2) {
+            ctx.fillStyle = '#94a3b8';
+            ctx.beginPath();
+            ctx.roundRect(-11, 2, 22, 12, 4);
+            ctx.fill(); ctx.stroke();
+          }
+
+          ctx.fillStyle = '#fb923c';
+          ctx.beginPath();
+          ctx.arc(0, -10, 14, 0, Math.PI * 2);
+          ctx.fill(); ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(-11, -18); ctx.lineTo(-15, -30); ctx.lineTo(-3, -22); ctx.closePath();
+          ctx.moveTo(11, -18); ctx.lineTo(15, -30); ctx.lineTo(3, -22); ctx.closePath();
+          ctx.fill(); ctx.stroke();
+
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.ellipse(0, -6, 9, 6, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#0f172a';
+          ctx.beginPath();
+          ctx.arc(-5, -11, 2.5, 0, Math.PI * 2);
+          ctx.arc(5, -11, 2.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#f472b6';
+          ctx.beginPath();
+          ctx.arc(0, -7, 2.2, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (saveData.dani.helmet >= 2) {
+            ctx.fillStyle = '#facc15';
+            ctx.beginPath();
+            ctx.arc(0, -15, 13, Math.PI, 0);
+            ctx.fill(); ctx.stroke();
+          }
+
+          ctx.strokeStyle = '#e2e8f0';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(14, 6); ctx.lineTo(26, -12);
+          ctx.stroke();
+
+          if (saveData.dani.shield >= 2) {
+            ctx.fillStyle = '#38bdf8';
+            ctx.strokeStyle = '#0f172a';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(-15, 6, 8, 0, Math.PI * 2);
+            ctx.fill(); ctx.stroke();
+          }
+        }
+
+        if (!isDashing) {
+          ctx.font = '700 10.5px Fredoka, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = '#0f172a';
+          ctx.strokeText('DANI', 0, 30);
+          ctx.fillStyle = '#fde047';
+          ctx.fillText('DANI', 0, 30);
+        }
+        ctx.restore();
+      }
+
+      function drawSlingshot(idx) {
+        const pos = getSlingPos(idx);
+        const elem = ELEMENTS[idx];
+        const isDragging = drag.active && drag.slingIdx === idx;
+
+        let pouchX = pos.x, pouchY = pos.y - 18;
+        if (isDragging) {
+          const dx = drag.curX - pos.x;
+          const dy = drag.curY - (pos.y - 18);
+          const dist = Math.min(72, Math.hypot(dx, dy));
+          const ang = Math.atan2(dy, dx);
+          pouchX = pos.x + Math.cos(ang) * dist;
+          pouchY = pos.y - 18 + Math.sin(ang) * dist;
+        }
+
+        ctx.save();
+        if (saveData.skinGold) {
+          ctx.shadowColor = '#fde047';
+          ctx.shadowBlur = 14;
+        }
+
+        const sprite = Assets.get(`slingshot_${elem.key}`);
+        if (sprite) {
+          ctx.drawImage(sprite, pos.x - 36, pos.y - 46, 72, 76);
+        } else {
+          ctx.strokeStyle = '#0f172a';
+          ctx.lineWidth = 5;
+          ctx.beginPath();
+          ctx.moveTo(pos.x - 16, pos.y - 24);
+          ctx.lineTo(pouchX, pouchY);
+          ctx.lineTo(pos.x + 16, pos.y - 24);
+          ctx.stroke();
+
+          ctx.strokeStyle = '#0f172a';
+          ctx.lineWidth = 11;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.beginPath();
+          ctx.moveTo(pos.x, pos.y + 22);
+          ctx.lineTo(pos.x, pos.y - 2);
+          ctx.lineTo(pos.x - 16, pos.y - 26);
+          ctx.moveTo(pos.x, pos.y - 2);
+          ctx.lineTo(pos.x + 16, pos.y - 26);
+          ctx.stroke();
+
+          ctx.strokeStyle = saveData.skinGold ? '#facc15' : elem.fork;
+          ctx.lineWidth = 6.5;
+          ctx.stroke();
+        }
+
+        if (isDragging || !sprite) {
+          ctx.strokeStyle = elem.light;
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(pos.x - 15, pos.y - 22);
+          ctx.lineTo(pouchX, pouchY);
+          ctx.lineTo(pos.x + 15, pos.y - 22);
+          ctx.stroke();
+
+          ctx.fillStyle = elem.color;
+          ctx.strokeStyle = '#0f172a';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.arc(pouchX, pouchY, isDragging ? 11.5 : 9.5, 0, Math.PI * 2);
+          ctx.fill(); ctx.stroke();
+
+          ctx.fillStyle = '#fff';
+          ctx.beginPath();
+          ctx.arc(pouchX - 3.5, pouchY - 3.5, 3, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.restore();
+      }
+
+      function drawTrajectory(slingIdx) {
+        const pos = getSlingPos(slingIdx);
+        const sling = saveData.slings[slingIdx];
+        const elem = ELEMENTS[slingIdx];
+        const dx = drag.curX - pos.x;
+        const dy = drag.curY - (pos.y - 18);
+        const dist = Math.min(72, Math.hypot(dx, dy));
+        if (dist < 12) return;
+
+        const ang = Math.atan2(dy, dx);
+        const speedMult = (1 + (sling.speed - 1) * 0.14) * (state.boostTimer > 0 ? 1.5 : 1);
+        const vx = -Math.cos(ang) * dist * 6.8 * speedMult;
+        const vy = -Math.sin(ang) * dist * 6.8 * speedMult;
+        if (vy > -115) return;
+
+        const dots = 7 + sling.aim * 3;
+        ctx.save();
+        for (let i = 1; i <= dots; i++) {
+          const t = i * 0.045;
+          const px = pos.x + vx * t;
+          const py = (pos.y - 16) + vy * t + 0.5 * 460 * t * t;
+          if (py < 40 || px < 0 || px > W) break;
+          ctx.globalAlpha = Math.max(0.15, 1 - i / (dots + 2));
+          ctx.fillStyle = elem.color;
+          ctx.strokeStyle = '#0f172a';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.arc(px, py, 4.5 - (i / dots) * 1.5, 0, Math.PI * 2);
+          ctx.fill(); ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function drawProjectile(p) {
+        const elem = ELEMENTS[p.elemIdx];
+        p.trail.forEach((pt, idx) => {
+          ctx.save();
+          ctx.globalAlpha = (idx + 1) / (p.trail.length * 1.6);
+          ctx.fillStyle = elem.glow;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, p.r * ((idx + 1) / p.trail.length) * 0.85, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+        ctx.save();
+        ctx.fillStyle = elem.color;
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#fff';
+        ctx.beginPath();
+        ctx.arc(p.x - 3, p.y - 3, 3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawMonster(m) {
+        ctx.save();
+        ctx.translate(m.x, m.y);
+
+        const sprite = Assets.get(m.spriteKey);
+        if (sprite) {
+          if (m.hitFlash > 0) ctx.filter = 'brightness(2)';
+          const sz = m.radius * 2.35;
+          ctx.drawImage(sprite, -sz / 2, -sz / 2, sz, sz);
+          ctx.filter = 'none';
+        } else {
+          ctx.fillStyle = m.hitFlash > 0 ? '#ffffff' : m.color;
+          ctx.strokeStyle = '#0f172a';
+          ctx.lineWidth = 3;
+
+          if (!m.isHybrid && m.elemIdx === 3) {
+            const flap = Math.sin(state.time * 16 + m.wobblePhase) * 8;
+            ctx.beginPath();
+            ctx.moveTo(-m.radius * 0.6, 0); ctx.lineTo(-m.radius * 1.65, -10 + flap); ctx.lineTo(-m.radius, 10); ctx.closePath();
+            ctx.moveTo(m.radius * 0.6, 0); ctx.lineTo(m.radius * 1.65, -10 + flap); ctx.lineTo(m.radius, 10); ctx.closePath();
+            ctx.fill(); ctx.stroke();
+          }
+
+          ctx.beginPath();
+          ctx.arc(0, 0, m.radius, 0, Math.PI * 2);
+          ctx.fill(); ctx.stroke();
+
+          if (m.isHybrid || m.elemIdx === 0 || m.elemIdx === 2) {
+            ctx.fillStyle = m.light;
+            ctx.beginPath();
+            ctx.moveTo(-12, -m.radius + 4); ctx.lineTo(-18, -m.radius - 10); ctx.lineTo(-4, -m.radius + 2); ctx.closePath();
+            ctx.moveTo(12, -m.radius + 4); ctx.lineTo(18, -m.radius - 10); ctx.lineTo(4, -m.radius + 2); ctx.closePath();
+            ctx.fill(); ctx.stroke();
+          }
+
+          ctx.fillStyle = '#fff';
+          ctx.beginPath();
+          ctx.arc(-7, -3, 5.5, 0, Math.PI * 2);
+          ctx.arc(7, -3, 5.5, 0, Math.PI * 2);
+          ctx.fill(); ctx.stroke();
+
+          ctx.fillStyle = '#0f172a';
+          ctx.beginPath();
+          ctx.arc(-7, -2, 2.5, 0, Math.PI * 2);
+          ctx.arc(7, -2, 2.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(0, 6, 6, 0, Math.PI);
+          ctx.stroke();
+        }
+
+        // HP Bar
+        const barW = m.radius * 2;
+        const barY = -m.radius - 14;
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(-barW / 2 - 1, barY - 1, barW + 2, 7);
+        ctx.fillStyle = '#334155';
+        ctx.fillRect(-barW / 2, barY, barW, 5);
+        ctx.fillStyle = m.color;
+        ctx.fillRect(-barW / 2, barY, barW * Math.max(0, m.hp / m.maxHp), 5);
+
+        // Level & Hybrid Badges
+        ctx.font = '700 11px Fredoka, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#0f172a';
+        if (m.isHybrid) {
+          const e0 = ELEMENTS[m.reqColors[0]];
+          const e1 = ELEMENTS[m.reqColors[1]];
+          const iconStr = `${m.primed[0] ? '✅' : e0.icon}+${m.primed[1] ? '✅' : e1.icon}`;
+          ctx.strokeText(`Lv.${m.lv}`, 0, barY - 4);
+          ctx.fillStyle = '#fde047';
+          ctx.fillText(`Lv.${m.lv}`, 0, barY - 4);
+          ctx.font = '700 13px sans-serif';
+          ctx.fillText(iconStr, 0, barY - 17);
+        } else {
+          ctx.strokeText(`Lv.${m.lv}`, 0, barY - 4);
+          ctx.fillStyle = '#fff';
+          ctx.fillText(`Lv.${m.lv}`, 0, barY - 4);
+        }
+
+        ctx.restore();
+      }
+
+      // ----- INPUT HANDLING -----
+      function getCanvasCoords(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        return { x: clientX - rect.left, y: clientY - rect.top };
+      }
+
+      canvas.addEventListener('pointerdown', e => {
+        if (state.mode !== 'PLAYING') return;
+        e.preventDefault();
+        AudioSys.init();
+        const pt = getCanvasCoords(e.clientX, e.clientY);
+
+        if (Math.hypot(pt.x - 36, pt.y - (H - 134)) < 36 && state.daniCharge >= 100) {
+          triggerDaniSkill();
+          return;
+        }
+
+        if (pt.y > H - 175) {
+          let bestIdx = -1, bestDist = 66;
+          for (let i = 0; i < 4; i++) {
+            const pos = getSlingPos(i);
+            const d = Math.hypot(pt.x - pos.x, pt.y - pos.y);
+            if (d < bestDist) { bestDist = d; bestIdx = i; }
+          }
+          if (bestIdx !== -1) {
+            drag.active = true;
+            drag.slingIdx = bestIdx;
+            drag.pointerId = e.pointerId;
+            drag.curX = pt.x;
+            drag.curY = pt.y;
+            AudioSys.stretch();
+          }
+        }
+      }, { passive: false });
+
+      window.addEventListener('pointermove', e => {
+        if (!drag.active || e.pointerId !== drag.pointerId) return;
+        e.preventDefault();
+        const pt = getCanvasCoords(e.clientX, e.clientY);
+        drag.curX = pt.x;
+        drag.curY = pt.y;
+      }, { passive: false });
+
+      const finishDrag = e => {
+        if (!drag.active || e.pointerId !== drag.pointerId) return;
+        e.preventDefault();
+        const pos = getSlingPos(drag.slingIdx);
+        const dx = drag.curX - pos.x;
+        const dy = drag.curY - (pos.y - 18);
+        const dist = Math.min(72, Math.hypot(dx, dy));
+        if (dist > 14) {
+          const ang = Math.atan2(dy, dx);
+          fireSlingshot(drag.slingIdx, Math.cos(ang) * dist, Math.sin(ang) * dist);
+        }
+        drag.active = false;
+        drag.slingIdx = -1;
+        drag.pointerId = null;
+      };
+      window.addEventListener('pointerup', finishDrag, { passive: false });
+      window.addEventListener('pointercancel', finishDrag, { passive: false });
+
+      // ----- SHOP & MODALS -----
+      function hideAllModals() {
+        [modalStart, modalShop, modalAdSim, modalLevelComplete, modalGameOver, modalSettings]
+          .forEach(m => m.classList.add('hidden'));
+      }
+
+      function openShop(slingIdx = null) {
+        if (slingIdx !== null) selectedShopSling = slingIdx;
+        if (state.mode !== 'SHOP') state.prevMode = state.mode;
+        state.mode = 'SHOP';
+        hideAllModals();
+        modalShop.classList.remove('hidden');
+        renderShop();
+      }
+
+      function closeShop() {
+        modalShop.classList.add('hidden');
+        state.mode = state.prevMode === 'START' ? 'START' : 'PLAYING';
+        if (state.mode === 'START') modalStart.classList.remove('hidden');
+      }
+
+      function renderShop() {
+        document.getElementById('shopCoins').textContent = saveData.coins;
+        document.getElementById('shopGems').textContent = saveData.gems;
+
+        // Tab 1: Slingshots
+        document.querySelectorAll('.sling-select-btn').forEach(btn => {
+          btn.classList.toggle('selected', Number(btn.dataset.idx) === selectedShopSling);
+        });
+        const sling = saveData.slings[selectedShopSling];
+        const slingStats = [
+          { key: 'power', label: '💥 Power (Damage)', val: sling.power },
+          { key: 'speed', label: '⚡ Fire Speed', val: sling.speed },
+          { key: 'aim', label: '🎯 Aim Guide Arc', val: sling.aim },
+          { key: 'explosion', label: '🔥 Explosion Radius', val: sling.explosion }
+        ];
+        const sList = document.getElementById('slingUpgradeList');
+        sList.innerHTML = '';
+        slingStats.forEach(st => {
+          const cost = 40 + st.val * 35;
+          const maxed = st.val >= 10;
+          const row = document.createElement('div');
+          row.className = 'upgrade-row';
+          row.innerHTML = `
+            <div class="upgrade-info">
+              <span class="upgrade-name">${st.label}</span>
+              <span class="upgrade-lv">Level ${st.val} / 10</span>
+            </div>
+            <button class="buy-btn" ${maxed || saveData.coins < cost ? 'disabled' : ''}>${maxed ? 'MAX' : `🪙 ${cost}`}</button>
+          `;
+          row.querySelector('button').addEventListener('click', () => {
+            if (maxed || saveData.coins < cost) return;
+            saveData.coins -= cost;
+            sling[st.key]++;
+            persistSave(); updateHUD(); renderShop(); AudioSys.coin();
+            showToast(`${ELEMENTS[selectedShopSling].name} Slingshot Upgraded!`);
+          });
+          sList.appendChild(row);
+        });
+
+        // Tab 2: Dani Hero Gear
+        const tier = getDaniTier();
+        document.getElementById('daniTierName').textContent = tier.name;
+        document.getElementById('daniTierIcon').textContent = tier.icon;
+
+        const daniItems = [
+          { key: 'outfit', label: '🛡️ Armor / Outfit (+Max HP)', val: saveData.dani.outfit, max: 6, base: 60 },
+          { key: 'sword', label: '⚔️ Hero Sword (+Strike DMG)', val: saveData.dani.sword, max: 6, base: 65 },
+          { key: 'shield', label: '🔰 Shield (Block & Reduction)', val: saveData.dani.shield, max: 6, base: 65 },
+          { key: 'helmet', label: '👑 Helmet (+CRIT Chance)', val: saveData.dani.helmet, max: 6, base: 70 },
+          { key: 'horse', label: '🐎 Warhorse Mount (Mounted Charge)', val: saveData.dani.horse, max: 3, base: 180 }
+        ];
+        const dList = document.getElementById('daniGearList');
+        dList.innerHTML = '';
+        daniItems.forEach(it => {
+          const cost = it.base + it.val * 55;
+          const maxed = it.val >= it.max;
+          const row = document.createElement('div');
+          row.className = 'upgrade-row';
+          row.innerHTML = `
+            <div class="upgrade-info">
+              <span class="upgrade-name">${it.label}</span>
+              <span class="upgrade-lv">Level ${it.val} / ${it.max}</span>
+            </div>
+            <button class="buy-btn" ${maxed || saveData.coins < cost ? 'disabled' : ''}>${maxed ? 'MAX' : `🪙 ${cost}`}</button>
+          `;
+          row.querySelector('button').addEventListener('click', () => {
+            if (maxed || saveData.coins < cost) return;
+            saveData.coins -= cost;
+            saveData.dani[it.key]++;
+            state.maxHp = getDaniMaxHp();
+            state.hp = Math.min(state.maxHp, state.hp + 35);
+            persistSave(); updateHUD(); renderShop(); AudioSys.win();
+            showToast(`Hero Dani Gear Upgraded!`);
+          });
+          dList.appendChild(row);
+        });
+
+        // Tab 3: Packs status
+        const starterBtn = document.getElementById('buyStarterPack');
+        starterBtn.textContent = saveData.starterOwned ? 'OWNED' : '$2.99 (Demo)';
+        starterBtn.disabled = saveData.starterOwned;
+
+        const skinBtn = document.getElementById('buySkinPack');
+        skinBtn.textContent = saveData.skinGold ? 'EQUIPPED' : '💎 25';
+        skinBtn.disabled = saveData.skinGold;
+
+        const bpBtn = document.getElementById('buyBattlePass');
+        bpBtn.textContent = saveData.battlePass ? 'ACTIVE' : '$4.99 (Demo)';
+        bpBtn.disabled = saveData.battlePass;
+        document.getElementById('battlePassStatus').textContent = saveData.battlePass
+          ? `Active • Tier ${saveData.level} (+60 Coins & +2 Gems/Level)`
+          : `Tier ${saveData.level} • Bonus Coins & Gems every level`;
+
+        const noAdsBtn = document.getElementById('buyNoAds');
+        noAdsBtn.textContent = saveData.noAds ? 'ACTIVE' : '$1.99 (Demo)';
+        noAdsBtn.disabled = saveData.noAds;
+      }
+
+      // ----- REWARDED AD SIMULATOR -----
+      function playRewardedAd(returnModal, rewardCallback) {
+        hideAllModals();
+        modalAdSim.classList.remove('hidden');
+        let sec = 3;
+        const txt = document.getElementById('adCountdownText');
+        txt.textContent = `Watching ad... ${sec}s remaining`;
+        const iv = setInterval(() => {
+          sec--;
+          if (sec <= 0) {
+            clearInterval(iv);
+            modalAdSim.classList.add('hidden');
+            if (returnModal) returnModal.classList.remove('hidden');
+            rewardCallback();
+          } else {
+            txt.textContent = `Watching ad... ${sec}s remaining`;
+          }
+        }, 1000);
+      }
+
+      // ----- EVENT WIRING -----
+      document.getElementById('btnStartPlay').addEventListener('click', () => { AudioSys.init(); startLevel(); });
+      document.getElementById('btnStartShop').addEventListener('click', () => openShop(0));
+      btnShop.addEventListener('click', () => openShop());
+      document.getElementById('pillCoins').addEventListener('click', () => openShop());
+      document.getElementById('pillGems').addEventListener('click', () => openShop());
+      document.getElementById('btnCloseShop').addEventListener('click', closeShop);
+
+      document.querySelectorAll('.sling-lv-btn').forEach(b => {
+        b.addEventListener('click', () => openShop(Number(b.dataset.sling)));
+      });
+
+      const tabs = [
+        { btn: document.getElementById('tabSlings'), panel: document.getElementById('panelSlings') },
+        { btn: document.getElementById('tabDani'), panel: document.getElementById('panelDani') },
+        { btn: document.getElementById('tabPacks'), panel: document.getElementById('panelPacks') }
+      ];
+      tabs.forEach((t, idx) => {
+        t.btn.addEventListener('click', () => {
+          tabs.forEach((o, j) => {
+            o.btn.classList.toggle('active', idx === j);
+            o.panel.style.display = idx === j ? 'flex' : 'none';
+          });
+        });
+      });
+
+      document.querySelectorAll('.sling-select-btn').forEach(b => {
+        b.addEventListener('click', () => { selectedShopSling = Number(b.dataset.idx); renderShop(); });
+      });
+
+      // Monetization Purchases
+      document.getElementById('buyStarterPack').addEventListener('click', () => {
+        window.GooglePlayBilling.purchase('dani_knight_starter_pack', () => {
+          saveData.starterOwned = true;
+          saveData.skinGold = true;
+          saveData.coins += 1500;
+          saveData.gems += 80;
+          persistSave(); updateHUD(); renderShop(); AudioSys.win();
+          showToast('👑 Dani Knight Starter Pack unlocked!');
+        });
+      });
+
+      document.getElementById('buySkinPack').addEventListener('click', () => {
+        if (saveData.gems < 25) { showToast('Not enough Gems!'); return; }
+        saveData.gems -= 25;
+        saveData.skinGold = true;
+        persistSave(); updateHUD(); renderShop(); AudioSys.win();
+        showToast('✨ Golden Slingshot Skins equipped!');
+      });
+
+      document.getElementById('buyBattlePass').addEventListener('click', () => {
+        window.GooglePlayBilling.purchase('dani_season_pass', () => {
+          saveData.battlePass = true;
+          persistSave(); updateHUD(); renderShop(); AudioSys.win();
+          showToast('🎖️ Dani Season Pass activated!');
+        });
+      });
+
+      document.getElementById('buyNoAds').addEventListener('click', () => {
+        window.GooglePlayBilling.purchase('dani_vip_no_ads', () => {
+          saveData.noAds = true;
+          saveData.coins += 500;
+          persistSave(); updateHUD(); renderShop(); AudioSys.coin();
+          showToast('🚫 Ads Removed + 500 Bonus Coins!');
+        });
+      });
+
+      document.getElementById('buyPowerBundle').addEventListener('click', () => {
+        if (saveData.gems < 10) { showToast('Not enough Gems!'); return; }
+        saveData.gems -= 10;
+        saveData.powerups.boost += 2;
+        saveData.powerups.explosion += 2;
+        saveData.powerups.multi += 2;
+        persistSave(); updateHUD(); renderShop(); AudioSys.coin();
+        showToast('🚀 Power-Up Bundle added!');
+      });
+
+      document.getElementById('buyCoinPack').addEventListener('click', () => {
+        window.GooglePlayBilling.purchase('dani_coins_gems_pouch', () => {
+          saveData.coins += 1000;
+          saveData.gems += 20;
+          persistSave(); updateHUD(); renderShop(); AudioSys.coin();
+          showToast('🪙 +1,000 Coins & +20 Gems added!');
+        });
+      });
+
+      document.getElementById('btnAdCoins').addEventListener('click', () => {
+        playRewardedAd(modalShop, () => {
+          saveData.coins += 150;
+          persistSave(); updateHUD(); renderShop(); AudioSys.coin();
+          showToast('🪙 +150 Free Coins earned!');
+        });
+      });
+
+      document.getElementById('btnAdRevive').addEventListener('click', () => {
+        playRewardedAd(null, () => {
+          state.hp = state.maxHp;
+          monsters = [];
+          state.mode = 'PLAYING';
+          updateHUD();
+          AudioSys.win();
+          showToast('🐱 Dani Revived with Full HP!');
+        });
+      });
+
+      // Power-ups & Dani Skill
+      btnDaniSkill.addEventListener('click', triggerDaniSkill);
+      btnBoost.addEventListener('click', activateBoost);
+      btnExplosion.addEventListener('click', activateExplosion);
+      btnMulti.addEventListener('click', activateMulti);
+
+      // Sound, Pause, Settings, Local Assets, Hybrid Test
+      btnSound.addEventListener('click', () => {
+        AudioSys.muted = !AudioSys.muted;
+        btnSound.textContent = AudioSys.muted ? '🔇' : '🔊';
+      });
+
+      const openSettings = () => {
+        if (state.mode !== 'PAUSED') state.prevMode = state.mode;
+        state.mode = 'PAUSED';
+        renderAssetStatus();
+        modalSettings.classList.remove('hidden');
+      };
+      const closeSettings = () => {
+        modalSettings.classList.add('hidden');
+        state.mode = state.prevMode;
+      };
+      btnSettings.addEventListener('click', openSettings);
+      btnPause.addEventListener('click', openSettings);
+      document.getElementById('btnCloseSettings').addEventListener('click', closeSettings);
+      document.getElementById('btnSettingsResume').addEventListener('click', closeSettings);
+
+      document.getElementById('btnLoadLocalAssets').addEventListener('click', () => {
+        localAssetInput.click();
+      });
+      localAssetInput.addEventListener('change', e => {
+        if (e.target.files && e.target.files.length > 0) {
+          Assets.loadFromLocalFiles(e.target.files);
+        }
+      });
+
+      document.getElementById('btnTestHybrid').addEventListener('click', () => {
+        closeSettings();
+        if (state.mode === 'START') startLevel();
+        state.forceHybridWave = true;
+        monsters = [];
+        setupWave(state.wave);
+        showToast('👾 Hybrid Wave Test Activated!');
+      });
+
+      document.getElementById('btnResetProgress').addEventListener('click', () => {
+        saveData = defaultSave();
+        persistSave();
+        state.score = 0;
+        closeSettings();
+        startLevel();
+        showToast('Saved progress reset!');
+      });
+
+      document.getElementById('btnNextLevel').addEventListener('click', startLevel);
+      document.getElementById('btnLcShop').addEventListener('click', () => { state.prevMode = 'PLAYING'; openShop(); });
+      document.getElementById('btnRetry').addEventListener('click', () => { state.score = 0; startLevel(); });
+      document.getElementById('btnGoShop').addEventListener('click', () => { state.prevMode = 'PLAYING'; openShop(); });
+
+      // ----- GAME LOOP -----
+      let lastTime = 0;
+      function loop(ts) {
+        const dt = Math.min(0.05, (ts - lastTime) / 1000 || 0.016);
+        lastTime = ts;
+        update(dt);
+        draw();
+        requestAnimationFrame(loop);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      window.onload = () => {
+        loadSave();
+        Assets.loadAll();
+        resizeCanvas();
+        state.maxHp = getDaniMaxHp();
+        state.hp = state.maxHp;
+        updateHUD();
+        requestAnimationFrame(loop);
+      };
+    })();
+  </script>
+</body>
+</html>
