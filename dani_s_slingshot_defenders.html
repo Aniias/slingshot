@@ -369,10 +369,11 @@
       width: 100%;
       max-width: 400px;
       max-height: 88dvh;
-      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-      border: 4px solid var(--ink);
+      background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+      border: 5px solid #78350f;
+      outline: 3px solid var(--ink);
       border-radius: 24px;
-      box-shadow: 0 12px 0 var(--ink), 0 20px 44px rgba(0,0,0,0.55);
+      box-shadow: inset 0 0 0 2.5px #facc15, 0 12px 0 var(--ink), 0 20px 44px rgba(0,0,0,0.6);
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -385,10 +386,10 @@
     }
 
     .modal-header {
-      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
-      color: #fff;
-      padding: 12px 14px;
-      border-bottom: 3px solid var(--ink);
+      background: linear-gradient(180deg, #b45309 0%, #78350f 100%);
+      color: #fef08a;
+      padding: 11px 14px;
+      border-bottom: 3px solid #facc15;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -408,46 +409,96 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      color: #1e293b;
+      color: #3f210a;
     }
 
     .btn-primary {
-      background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+      background: url('assets/ui/btn_green.png') center/100% 100% no-repeat;
       color: #fff;
-      border: 3px solid var(--ink);
-      border-radius: 16px;
-      padding: 11px 16px;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 18px;
       font-family: 'Fredoka', sans-serif;
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 4px 0 var(--ink);
-      text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+      filter: drop-shadow(0 4px 0 rgba(15, 23, 42, 0.7));
+      text-shadow: 0 2px 2px rgba(0,0,0,0.65);
     }
 
     .btn-primary:active {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 var(--ink);
+      transform: translateY(2px) scale(0.97);
     }
 
     .btn-secondary {
-      background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+      background: url('assets/ui/btn_orange.png') center/100% 100% no-repeat;
       color: #fff;
-      border: 3px solid var(--ink);
+      border: none;
       border-radius: 14px;
-      padding: 9px 14px;
+      padding: 11px 16px;
       font-family: 'Fredoka', sans-serif;
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 4px 0 var(--ink);
-      text-shadow: 0 1px 2px rgba(0,0,0,0.35);
+      filter: drop-shadow(0 4px 0 rgba(15, 23, 42, 0.7));
+      text-shadow: 0 2px 2px rgba(0,0,0,0.65);
     }
 
     .btn-secondary:active {
-      transform: translateY(2px);
-      box-shadow: 0 2px 0 var(--ink);
+      transform: translateY(2px) scale(0.97);
     }
+
+    .btn-danger-img {
+      background: url('assets/ui/btn_red.png') center/100% 100% no-repeat;
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      filter: drop-shadow(0 3px 0 rgba(15, 23, 42, 0.7));
+      text-shadow: 0 2px 2px rgba(0,0,0,0.65);
+    }
+
+    .mini-icon {
+      width: 18px;
+      height: 18px;
+      object-fit: contain;
+      vertical-align: middle;
+    }
+
+    .upg-icon {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .medal-power-btn {
+      pointer-events: auto;
+      position: relative;
+      width: 58px;
+      height: 58px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+    .medal-power-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 2px rgba(15, 23, 42, 0.65));
+    }
+    .medal-power-btn:active { transform: scale(0.92) translateY(2px); }
+    .medal-power-btn.disabled { filter: grayscale(0.85) brightness(0.72); }
+    .medal-power-btn.active-glow img { filter: drop-shadow(0 0 12px #fde047); }
 
     /* Shop Tabs & Cards */
     .shop-tabs {
@@ -703,8 +754,8 @@
 
     /* Full-Screen Main Menu */
     #modalStart.main-menu-screen {
-      background: linear-gradient(180deg, rgba(15, 23, 42, 0.32) 0%, rgba(15, 23, 42, 0.65) 100%);
-      backdrop-filter: blur(2px);
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.14) 0%, rgba(15, 23, 42, 0.38) 100%), url('assets/menu_bg.jpg') center/cover no-repeat;
+      backdrop-filter: none;
       padding: 12px 14px;
       align-items: stretch;
       justify-content: space-between;
@@ -837,13 +888,13 @@
 
       <div class="hud-row">
         <div class="dani-hud-hp" title="Hero Dani HP">
-          <span>🐱</span>
+          <img src="assets/ui/hud_heart.png" class="mini-icon" alt="HP" />
           <div class="hp-track"><div class="hp-fill" id="daniHpFill"></div></div>
           <span id="daniHpText">120/120</span>
         </div>
         <div class="currency-group">
-          <div class="currency-pill" id="pillCoins">🪙 <span id="hudCoins">200</span></div>
-          <div class="currency-pill" id="pillGems">💎 <span id="hudGems">15</span></div>
+          <div class="currency-pill" id="pillCoins"><img src="assets/ui/hud_coin.png" class="mini-icon" alt="Coins" /> <span id="hudCoins">200</span></div>
+          <div class="currency-pill" id="pillGems"><img src="assets/ui/hud_gem.png" class="mini-icon" alt="Gems" /> <span id="hudGems">15</span></div>
         </div>
       </div>
 
@@ -852,10 +903,10 @@
       </div>
     </div>
 
-    <!-- Left Floating Controls: Boost + Bold Framed Hero Dani & Dina Card -->
+    <!-- Left Floating Controls: Boost Medal + Bold Framed Hero Dani & Dina Card -->
     <div class="side-controls side-left" style="bottom: 130px;">
-      <button class="power-btn power-boost" id="btnBoost" title="2x Speed & Power (10s)">
-        🚀
+      <button class="medal-power-btn" id="btnBoost" title="2x Speed & Power (10s)">
+        <img src="assets/ui/power_boost.png" alt="BOOST" />
         <span class="power-count" id="countBoost">2</span>
         <span class="power-label">BOOST</span>
       </button>
@@ -866,15 +917,15 @@
       </div>
     </div>
 
-    <!-- Right Floating Controls: Color Bomb, Multi-Shot, Custom Shop Icon -->
+    <!-- Right Floating Controls: Color Bomb Medal, Multi-Shot Medal, Custom Shop Icon -->
     <div class="side-controls side-right" style="bottom: 148px;">
-      <button class="power-btn power-explosion" id="btnExplosion" title="Screen-Wide Color Bomb">
-        💥
+      <button class="medal-power-btn" id="btnExplosion" title="Screen-Wide Color Bomb">
+        <img src="assets/ui/power_bomb.png" alt="COLOR BOMB" />
         <span class="power-count" id="countExplosion">2</span>
         <span class="power-label">COLOR BOMB</span>
       </button>
-      <button class="power-btn power-multi" id="btnMulti" title="Triple Shot (10s)">
-        🏹
+      <button class="medal-power-btn" id="btnMulti" title="Triple Shot (10s)">
+        <img src="assets/ui/power_multi.png" alt="MULTI-SHOT" />
         <span class="power-count" id="countMulti">2</span>
         <span class="power-label">MULTI-SHOT</span>
       </button>
@@ -886,16 +937,16 @@
     <!-- Bottom Slingshot Quick-Upgrade Badges -->
     <div class="slingshot-labels">
       <div class="sling-badge-wrap">
-        <button class="sling-lv-btn lv-red" data-sling="0">🔥 <span id="lvLabel0">Lv.1</span></button>
+        <button class="sling-lv-btn lv-red" data-sling="0"><img src="assets/ui/elem_fire.png" class="mini-icon" alt="Fire" /> <span id="lvLabel0">Lv.1</span></button>
       </div>
       <div class="sling-badge-wrap">
-        <button class="sling-lv-btn lv-blue" data-sling="1">❄️ <span id="lvLabel1">Lv.1</span></button>
+        <button class="sling-lv-btn lv-blue" data-sling="1"><img src="assets/ui/elem_ice.png" class="mini-icon" alt="Ice" /> <span id="lvLabel1">Lv.1</span></button>
       </div>
       <div class="sling-badge-wrap">
-        <button class="sling-lv-btn lv-green" data-sling="2">🌿 <span id="lvLabel2">Lv.1</span></button>
+        <button class="sling-lv-btn lv-green" data-sling="2"><img src="assets/ui/elem_nature.png" class="mini-icon" alt="Nature" /> <span id="lvLabel2">Lv.1</span></button>
       </div>
       <div class="sling-badge-wrap">
-        <button class="sling-lv-btn lv-yellow" data-sling="3">⚡ <span id="lvLabel3">Lv.1</span></button>
+        <button class="sling-lv-btn lv-yellow" data-sling="3"><img src="assets/ui/elem_lightning.png" class="mini-icon" alt="Bolt" /> <span id="lvLabel3">Lv.1</span></button>
       </div>
     </div>
 
@@ -1053,13 +1104,13 @@
     <!-- REWARDED AD SIMULATOR MODAL -->
     <div id="modalAdSim" class="modal-backdrop hidden">
       <div class="modal-card" style="text-align:center;">
-        <div class="modal-header" style="background:linear-gradient(180deg,#fb923c,#ea580c); justify-content:center;">
-          <h2 class="modal-title">🎬 Rewarded Ad (Sandbox)</h2>
+        <div class="modal-header" style="justify-content:center;">
+          <h2 class="modal-title">Rewarded Bonus</h2>
         </div>
         <div class="modal-body">
-          <div style="font-size:44px;">📺</div>
+          <img src="assets/ui/emblem_revive.png" alt="Bonus" style="width:116px;height:116px;object-fit:contain;margin:0 auto;" />
           <p id="adCountdownText" style="font-size:15px; font-weight:800; margin:0;">Watching ad... 3s remaining</p>
-          <p style="font-size:11.5px; color:#64748b; margin:0;">100% Optional • Ready for Google AdMob Rewarded Video SDK</p>
+          <p style="font-size:11.5px; color:#78350f; margin:0;">100% Optional • Ready for Google AdMob Rewarded Video SDK</p>
         </div>
       </div>
     </div>
@@ -1067,14 +1118,14 @@
     <!-- LEVEL COMPLETE MODAL -->
     <div id="modalLevelComplete" class="modal-backdrop hidden">
       <div class="modal-card" style="text-align:center;">
-        <div class="modal-header" style="background:linear-gradient(180deg,#4ade80,#16a34a); justify-content:center;">
-          <h2 class="modal-title" id="lcTitle">🎉 Level 1 Complete!</h2>
+        <div class="modal-header" style="justify-content:center;">
+          <h2 class="modal-title" id="lcTitle">Level 1 Complete!</h2>
         </div>
         <div class="modal-body">
-          <div style="font-size:44px;">🏆</div>
-          <p id="lcRewards" style="font-size:15px; font-weight:800; margin:0;">+120 🪙 Coins • +5 💎 Gems</p>
-          <button class="btn-primary" id="btnNextLevel">▶ NEXT LEVEL</button>
-          <button class="btn-secondary" id="btnLcShop">⬆️ UPGRADE SLINGSHOTS & DANI</button>
+          <img src="assets/ui/emblem_victory.png" alt="Victory" style="width:128px;height:128px;object-fit:contain;margin:0 auto;" />
+          <p id="lcRewards" style="font-size:15px; font-weight:800; margin:0;">+120 Coins • +5 Gems</p>
+          <button class="btn-primary" id="btnNextLevel">NEXT LEVEL</button>
+          <button class="btn-secondary" id="btnLcShop">UPGRADE SLINGSHOTS &amp; DANI</button>
         </div>
       </div>
     </div>
@@ -1082,15 +1133,15 @@
     <!-- GAME OVER MODAL -->
     <div id="modalGameOver" class="modal-backdrop hidden">
       <div class="modal-card" style="text-align:center;">
-        <div class="modal-header" style="background:linear-gradient(180deg,#f87171,#dc2626); justify-content:center;">
-          <h2 class="modal-title">💥 Defense Breached!</h2>
+        <div class="modal-header" style="background:linear-gradient(180deg,#dc2626,#7f1d1d); justify-content:center;">
+          <h2 class="modal-title">Defense Breached!</h2>
         </div>
         <div class="modal-body">
-          <div style="font-size:42px;">🛡️</div>
+          <img src="assets/ui/emblem_gameover.png" alt="Defense Breached" style="width:124px;height:124px;object-fit:contain;margin:0 auto;" />
           <p id="goStats" style="font-size:14px; font-weight:800; margin:0;">Score: 0 • Best: 0</p>
-          <button class="btn-secondary" id="btnAdRevive" style="background:linear-gradient(180deg,#fb923c,#ea580c);">🎬 Watch Ad for Free Revive (Full HP)</button>
-          <button class="btn-primary" id="btnRetry">🔄 RETRY LEVEL</button>
-          <button class="btn-secondary" id="btnGoShop">🎁 OPEN SHOP</button>
+          <button class="btn-secondary" id="btnAdRevive">WATCH AD FOR FREE REVIVE</button>
+          <button class="btn-primary" id="btnRetry">RETRY LEVEL</button>
+          <button class="btn-secondary" id="btnGoShop">OPEN SHOP</button>
         </div>
       </div>
     </div>
@@ -1099,29 +1150,29 @@
     <div id="modalSettings" class="modal-backdrop hidden">
       <div class="modal-card">
         <div class="modal-header">
-          <h2 class="modal-title">⚙️ Settings & Assets</h2>
+          <h2 class="modal-title">Settings &amp; Assets</h2>
           <button class="icon-btn" id="btnCloseSettings" style="width:30px;height:30px;background:#ef4444;">✕</button>
         </div>
         <div class="modal-body">
           <div style="display:flex; gap:6px;">
-            <button class="btn-secondary" id="btnLoadLocalAssets" style="flex:1; font-size:12.5px; padding:8px;">📂 Load Local Assets</button>
-            <button class="btn-secondary" id="btnTestHybrid" style="flex:1; font-size:12.5px; padding:8px; background:linear-gradient(180deg,#a855f7,#7e22ce);">👾 Test Hybrid Wave</button>
+            <button class="btn-secondary" id="btnLoadLocalAssets" style="flex:1; font-size:12px; padding:9px;">Load Assets</button>
+            <button class="btn-secondary" id="btnTestHybrid" style="flex:1; font-size:12px; padding:9px;">Test Hybrid Wave</button>
           </div>
 
           <div>
-            <strong style="font-size:12px;">Sprite Asset Status (36 files in <code>assets/</code>):</strong>
+            <strong style="font-size:12px;">Sprite Asset Status (39 files in <code>assets/</code>):</strong>
             <div class="asset-list" id="assetStatusList">Loading...</div>
           </div>
 
-          <div class="notice-box" style="background:#f0fdf4; border-color:#86efac; color:#14532d;">
+          <div class="notice-box" style="background:#fffbeb; border-color:#facc15; color:#78350f;">
             <strong>Privacy Policy & Google Play Families Compliance:</strong><br/>
             • Family-Friendly (Everyone / PEGI 3+): No realistic violence, no data collection.<br/>
             • All game progress is stored locally on your device via <code>localStorage</code>.<br/>
             • In-App Purchases use the standard <code>window.GooglePlayBilling.purchase(sku)</code> hook and run in safe Sandbox Demo mode on web.
           </div>
 
-          <button class="btn-primary" id="btnSettingsResume">▶ RESUME GAME</button>
-          <button class="buy-btn" id="btnResetProgress" style="background:#ef4444; padding:9px;">🗑️ Reset Saved Progress</button>
+          <button class="btn-primary" id="btnSettingsResume">RESUME GAME</button>
+          <button class="btn-danger-img" id="btnResetProgress">RESET SAVED PROGRESS</button>
         </div>
       </div>
     </div>
@@ -1187,7 +1238,10 @@
         dani_lv7: 'assets/dani_lv7.png',
         dani_lv8: 'assets/dani_lv8.png',
         dani_lv9: 'assets/dani_lv9.png',
-        dani_lv10: 'assets/dani_lv10.png'
+        dani_lv10: 'assets/dani_lv10.png',
+        vfx_explosions: 'assets/vfx/vfx_explosions.png',
+        vfx_enemy_primary: 'assets/vfx/vfx_enemy_primary.png',
+        vfx_enemy_hybrid: 'assets/vfx/vfx_enemy_hybrid.png'
       };
 
       const Assets = {
@@ -1522,7 +1576,7 @@
         slingRecoil: [0, 0, 0, 0]
       };
 
-      let clouds = [], islands = [], monsters = [], rockPlatforms = [], enemyHazards = [], projectiles = [], particles = [], explosionFlashes = [], floatingTexts = [], shockwaves = [];
+      let clouds = [], islands = [], monsters = [], rockPlatforms = [], enemyHazards = [], projectiles = [], particles = [], explosionFlashes = [], spriteAnims = [], floatingTexts = [], shockwaves = [];
       const drag = { active: false, slingIdx: -1, curX: 0, curY: 0, pointerId: null };
       let selectedShopSling = 0;
 
@@ -1796,6 +1850,16 @@
         }
       }
 
+      function spawnSpriteAnim(sheetKey, row, x, y, size = 96, dur = 0.42, additive = false, startCol = 0, endCol = 3) {
+        spriteAnims.push({
+          sheetKey, row, x, y, size,
+          startCol, endCol,
+          life: dur, maxLife: dur,
+          additive,
+          rot: (Math.random() - 0.5) * 0.5
+        });
+      }
+
       function spawnExplosion(x, y, elemIdx = 0, scale = 1.0) {
         const palettes = [
           { core: '#fef08a', mid: '#f97316', outer: '#dc2626', smoke: 'rgba(51, 65, 85, 0.72)' },   // Fire
@@ -1805,77 +1869,38 @@
         ];
         const pal = palettes[elemIdx] || palettes[0];
 
-        // 1. Bright expanding radial flash core
+        // 1. Hand-painted 4-frame cartoon explosion + smoke + elemental shockburst sprite animations!
+        spawnSpriteAnim('vfx_explosions', 1, x, y - 6 * scale, 108 * scale, 0.52, false, 0, 3); // Cartoon Smoke Cloud
+        spawnSpriteAnim('vfx_explosions', elemIdx === 0 ? 0 : 2, x, y, 114 * scale, 0.40, true, 0, 3); // Fireball or Magic Burst
+        if (scale >= 1.1) {
+          spawnSpriteAnim('vfx_explosions', 0, x + (Math.random() - 0.5) * 18, y + (Math.random() - 0.5) * 14, 92 * scale, 0.44, true, 0, 3);
+        }
+
+        // 2. Subtle radial flash + crisp fast sparks
         explosionFlashes.push({
           x, y,
-          r: 10 * scale,
-          maxR: 48 * scale,
+          r: 8 * scale,
+          maxR: 42 * scale,
           core: pal.core,
           mid: pal.mid,
           outer: pal.outer,
-          life: 0.28,
-          maxLife: 0.28
+          life: 0.22,
+          maxLife: 0.22
         });
 
-        // 2. Double cartoon shockwave ring
-        shockwaves.push({ x, y, r: 6 * scale, maxR: 54 * scale, color: pal.mid, life: 0.30 });
-        shockwaves.push({ x, y, r: 4 * scale, maxR: 36 * scale, color: pal.core, life: 0.22 });
-
-        // 3. Billowing rising smoke clouds
-        const smokeCount = Math.round(7 * scale);
-        for (let i = 0; i < smokeCount; i++) {
-          const ang = Math.random() * Math.PI * 2;
-          const sp = (18 + Math.random() * 48) * scale;
-          const life = 0.55 + Math.random() * 0.45;
-          particles.push({
-            kind: 'smoke',
-            x: x + (Math.random() - 0.5) * 14 * scale,
-            y: y + (Math.random() - 0.5) * 14 * scale,
-            vx: Math.cos(ang) * sp,
-            vy: Math.sin(ang) * sp - 28 * scale,
-            r: (8 + Math.random() * 9) * scale,
-            grow: 20 * scale,
-            gravity: -28,
-            color: pal.smoke,
-            life,
-            maxLife: life
-          });
-        }
-
-        // 4. Blazing fire / elemental puffs
-        const flameCount = Math.round(12 * scale);
-        for (let i = 0; i < flameCount; i++) {
-          const ang = Math.random() * Math.PI * 2;
-          const sp = (35 + Math.random() * 105) * scale;
-          const life = 0.28 + Math.random() * 0.26;
-          particles.push({
-            kind: 'flame',
-            x, y,
-            vx: Math.cos(ang) * sp,
-            vy: Math.sin(ang) * sp - 18,
-            r: (6 + Math.random() * 7) * scale,
-            grow: -10 * scale,
-            gravity: -40,
-            color: i % 3 === 0 ? pal.core : (i % 3 === 1 ? pal.mid : pal.outer),
-            life,
-            maxLife: life
-          });
-        }
-
-        // 5. High-speed glowing sparks / embers
-        const sparkCount = Math.round(14 * scale);
+        const sparkCount = Math.round(9 * scale);
         for (let i = 0; i < sparkCount; i++) {
           const ang = Math.random() * Math.PI * 2;
-          const sp = (90 + Math.random() * 190) * scale;
-          const life = 0.32 + Math.random() * 0.30;
+          const sp = (85 + Math.random() * 170) * scale;
+          const life = 0.28 + Math.random() * 0.26;
           particles.push({
             kind: 'streak',
             x, y,
             vx: Math.cos(ang) * sp,
-            vy: Math.sin(ang) * sp - 30,
-            r: 2.4 + Math.random() * 2.2,
+            vy: Math.sin(ang) * sp - 25,
+            r: 2.2 + Math.random() * 1.8,
             grow: 0,
-            gravity: 340,
+            gravity: 300,
             color: i % 2 === 0 ? pal.core : pal.mid,
             life,
             maxLife: life
@@ -2164,13 +2189,12 @@
         state.daniCharge = Math.min(100, state.daniCharge + chargeGain);
 
         persistSave();
-        // Destroy monster AND shatter its rock platform underneath!
+        // Destroy monster AND shatter its rock platform underneath with 4-frame rock shatter animation!
         if (m.rock) {
           m.rock.hp = 0;
-          spawnParticles(m.x, m.y + m.radius * 0.7, '#94a3b8', 16, 170);
-          spawnParticles(m.x, m.y + m.radius * 0.7, '#475569', 10, 140);
+          spawnSpriteAnim('vfx_explosions', 3, m.x, m.y + m.radius * 0.7, 130, 0.50, false, 0, 3);
           if (m.rock.effects && m.rock.effects.onBreakShardsDamage > 0) {
-            dealDaniHazardDamage(m.rock.effects.onBreakShardsDamage, m.x, getDangerLineY() - 12, '❄️ SHARDS');
+            dealDaniHazardDamage(m.rock.effects.onBreakShardsDamage, m.x, getDangerLineY() - 12, 'SHARDS');
           }
         }
         spawnExplosion(m.x, m.y + 6, m.isHybrid ? 0 : m.elemIdx, m.isHybrid ? 1.45 : 1.15);
@@ -2353,14 +2377,22 @@
             const mev = m.unit.update(dt);
             m.hp = m.unit.hp;
             if (mev && mev.event === 'monsterAttack' && enemyHazards.length < 5) {
+              const hybridRowMap = { purple: 0, orange: 1, cyan: 2, lime: 3 };
+              const sheetKey = m.isHybrid ? 'vfx_enemy_hybrid' : 'vfx_enemy_primary';
+              const vfxRow = m.isHybrid ? (hybridRowMap[m.hybridKey] ?? 0) : (m.elemIdx ?? 0);
+              const launchY = m.y + m.radius * 0.6;
+              // State 1: Launch Muzzle Flash (Column 0)
+              spawnSpriteAnim(sheetKey, vfxRow, m.x, launchY, 64, 0.20, true, 0, 0);
               enemyHazards.push({
                 x: m.x,
-                y: m.y + m.radius * 0.6,
-                vy: 155,
-                r: 8,
+                y: launchY,
+                vy: 175,
+                r: 12,
                 damage: Math.max(4, Math.round(mev.damage * 0.42)),
                 type: mev.abilities[0] || 'bolt',
-                color: m.color
+                color: m.color,
+                sheetKey,
+                vfxRow
               });
             }
           }
@@ -2370,17 +2402,23 @@
             if (revs) {
               revs.forEach(ev => {
                 if (ev.event === 'autoAttack' && enemyHazards.length < 6) {
+                  const sheetKey = ev.type === 'plasma_lava' ? 'vfx_enemy_hybrid' : 'vfx_enemy_primary';
+                  const vfxRow = ev.type === 'plasma_lava' ? 1 : 0;
+                  const launchY = m.y + m.radius * 0.8;
+                  spawnSpriteAnim(sheetKey, vfxRow, m.x, launchY, 68, 0.22, true, 0, 0);
                   enemyHazards.push({
                     x: m.x,
-                    y: m.y + m.radius * 0.8,
-                    vy: 165,
-                    r: 9.5,
+                    y: launchY,
+                    vy: 180,
+                    r: 13,
                     damage: Math.max(5, Math.round(ev.damage * 0.45)),
                     type: ev.type,
-                    color: ev.type === 'plasma_lava' ? '#fb923c' : '#ef4444'
+                    color: ev.type === 'plasma_lava' ? '#fb923c' : '#ef4444',
+                    sheetKey,
+                    vfxRow
                   });
                 } else if (ev.event === 'aoeShock') {
-                  shockwaves.push({ x: m.x, y: m.y + 12, r: 10, maxR: 110, color: '#facc15', life: 0.35 });
+                  spawnSpriteAnim('vfx_explosions', 2, m.x, m.y + 12, 120, 0.36, true, 0, 3);
                   dealDaniHazardDamage(Math.max(5, Math.round(ev.damage * 0.45)), m.x, dangerY - 12, '⚡ SHOCK');
                 }
               });
@@ -2395,13 +2433,17 @@
           if (r.hitFlash > 0) r.hitFlash -= dt;
         }
 
-        // Enemy Hazard Projectiles (from Monsters & Rock Mortars)
+        // Enemy Hazard Projectiles (4-state: Launch -> Fly -> Impact -> Explosion)
         for (let i = enemyHazards.length - 1; i >= 0; i--) {
           const hz = enemyHazards[i];
           hz.y += hz.vy * dt;
           if (hz.y + hz.r >= dangerY) {
             enemyHazards.splice(i, 1);
-            dealDaniHazardDamage(hz.damage, hz.x, dangerY - 10, '💥');
+            // States 3 & 4: Impact Splash (Col 2) -> Full Explosion Burst (Col 3)
+            if (hz.sheetKey) {
+              spawnSpriteAnim(hz.sheetKey, hz.vfxRow || 0, hz.x, dangerY - 6, 98, 0.36, true, 2, 3);
+            }
+            dealDaniHazardDamage(hz.damage, hz.x, dangerY - 10, '');
           }
         }
 
@@ -2477,6 +2519,10 @@
           fl.r += (fl.maxR - fl.r) * Math.min(1, dt * 15);
           fl.life -= dt;
           if (fl.life <= 0) explosionFlashes.splice(i, 1);
+        }
+        for (let i = spriteAnims.length - 1; i >= 0; i--) {
+          spriteAnims[i].life -= dt;
+          if (spriteAnims[i].life <= 0) spriteAnims.splice(i, 1);
         }
         for (let i = floatingTexts.length - 1; i >= 0; i--) {
           const ft = floatingTexts[i];
@@ -2582,6 +2628,29 @@
           ctx.beginPath();
           ctx.arc(fl.x, fl.y, fl.r, 0, Math.PI * 2);
           ctx.fill();
+          ctx.restore();
+        });
+
+        // Animated 4-frame Cartoon VFX Sprites (Explosions, Smoke, Rock Shatter, Enemy Impacts)
+        spriteAnims.forEach(an => {
+          const sheet = Assets.get(an.sheetKey);
+          if (!sheet) return;
+          const progress = Math.max(0, Math.min(0.999, 1 - an.life / an.maxLife));
+          const span = (an.endCol - an.startCol) + 1;
+          const col = an.startCol + Math.floor(progress * span);
+          const cellW = sheet.width / 4;
+          const cellH = sheet.height / 4;
+          const fadeOut = an.life < an.maxLife * 0.25 ? (an.life / (an.maxLife * 0.25)) : 1;
+          ctx.save();
+          ctx.translate(an.x, an.y);
+          ctx.rotate(an.rot || 0);
+          if (an.additive) ctx.globalCompositeOperation = 'lighter';
+          ctx.globalAlpha = Math.max(0, fadeOut);
+          ctx.drawImage(
+            sheet,
+            col * cellW, an.row * cellH, cellW, cellH,
+            -an.size / 2, -an.size / 2, an.size, an.size
+          );
           ctx.restore();
         });
 
@@ -2773,20 +2842,34 @@
 
       function drawEnemyHazards() {
         enemyHazards.forEach(hz => {
-          ctx.save();
-          ctx.fillStyle = hz.color;
-          ctx.strokeStyle = '#0f172a';
-          ctx.lineWidth = 2.5;
-          ctx.shadowColor = hz.color;
-          ctx.shadowBlur = 10;
-          ctx.beginPath();
-          ctx.arc(hz.x, hz.y, hz.r, 0, Math.PI * 2);
-          ctx.fill(); ctx.stroke();
-          ctx.fillStyle = '#fef08a';
-          ctx.beginPath();
-          ctx.arc(hz.x - 2, hz.y - 2, 3.5, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
+          const sheet = hz.sheetKey ? Assets.get(hz.sheetKey) : null;
+          if (sheet) {
+            const cellW = sheet.width / 4;
+            const cellH = sheet.height / 4;
+            const sz = hz.r * 4.4;
+            ctx.save();
+            ctx.translate(hz.x, hz.y);
+            ctx.globalCompositeOperation = 'lighter';
+            // Rotate sprite slightly so diagonal comet points straight down toward Dani
+            ctx.rotate(Math.PI * 0.25);
+            ctx.drawImage(sheet, cellW * 1, (hz.vfxRow || 0) * cellH, cellW, cellH, -sz / 2, -sz / 2, sz, sz);
+            ctx.restore();
+          } else {
+            ctx.save();
+            ctx.fillStyle = hz.color;
+            ctx.strokeStyle = '#0f172a';
+            ctx.lineWidth = 2.5;
+            ctx.shadowColor = hz.color;
+            ctx.shadowBlur = 10;
+            ctx.beginPath();
+            ctx.arc(hz.x, hz.y, hz.r, 0, Math.PI * 2);
+            ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#fef08a';
+            ctx.beginPath();
+            ctx.arc(hz.x - 2, hz.y - 2, 3.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
         });
       }
 
@@ -3299,10 +3382,10 @@
         });
         const sling = saveData.slings[selectedShopSling];
         const slingStats = [
-          { key: 'power', label: '💥 Power (Damage)', val: sling.power },
-          { key: 'speed', label: '⚡ Fire Speed', val: sling.speed },
-          { key: 'aim', label: '🎯 Aim Guide Arc', val: sling.aim },
-          { key: 'explosion', label: '🔥 Explosion Radius', val: sling.explosion }
+          { key: 'power', icon: 'assets/ui/upg_power.png', label: 'Power (Damage)', val: sling.power },
+          { key: 'speed', icon: 'assets/ui/upg_speed.png', label: 'Fire Speed', val: sling.speed },
+          { key: 'aim', icon: 'assets/ui/upg_aim.png', label: 'Aim Guide Line', val: sling.aim },
+          { key: 'explosion', icon: 'assets/ui/upg_radius.png', label: 'Explosion Radius', val: sling.explosion }
         ];
         const sList = document.getElementById('slingUpgradeList');
         sList.innerHTML = '';
@@ -3312,11 +3395,14 @@
           const row = document.createElement('div');
           row.className = 'upgrade-row';
           row.innerHTML = `
-            <div class="upgrade-info">
-              <span class="upgrade-name">${st.label}</span>
-              <span class="upgrade-lv">Level ${st.val} / 10</span>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <img src="${st.icon}" class="upg-icon" alt="" />
+              <div class="upgrade-info">
+                <span class="upgrade-name">${st.label}</span>
+                <span class="upgrade-lv">Level ${st.val} / 10</span>
+              </div>
             </div>
-            <button class="buy-btn" ${maxed || saveData.coins < cost ? 'disabled' : ''}>${maxed ? 'MAX' : `🪙 ${cost}`}</button>
+            <button class="buy-btn" ${maxed || saveData.coins < cost ? 'disabled' : ''}>${maxed ? 'MAX' : `<img src="assets/ui/hud_coin.png" class="mini-icon" /> ${cost}`}</button>
           `;
           row.querySelector('button').addEventListener('click', () => {
             if (maxed || saveData.coins < cost) return;
@@ -3344,11 +3430,14 @@
         const evolveRow = document.createElement('div');
         evolveRow.className = 'upgrade-row featured';
         evolveRow.innerHTML = `
-          <div class="upgrade-info">
-            <span class="upgrade-name">${heroMaxed ? '🌌 Eternal Cosmic Ascendants (MAX)' : `⬆️ Evolve → Lv.${nextHeroLv} ${nextHeroData.name}`}</span>
-            <span class="upgrade-lv">${heroMaxed ? `HP ${hero.maxHp} • ATK ${hero.attackPower} • DEF ${Math.round(hero.defense * 100)}%` : `Next: HP ${nextHeroData.stats.maxHp} • ATK ${nextHeroData.stats.attackPower} • DEF ${Math.round(nextHeroData.stats.defense * 100)}%`}</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <img src="assets/ui/power_strike.png" class="upg-icon" alt="" />
+            <div class="upgrade-info">
+              <span class="upgrade-name">${heroMaxed ? 'Eternal Cosmic Ascendants (MAX)' : `Evolve → Lv.${nextHeroLv} ${nextHeroData.name}`}</span>
+              <span class="upgrade-lv">${heroMaxed ? `HP ${hero.maxHp} • ATK ${hero.attackPower} • DEF ${Math.round(hero.defense * 100)}%` : `Next: HP ${nextHeroData.stats.maxHp} • ATK ${nextHeroData.stats.attackPower} • DEF ${Math.round(nextHeroData.stats.defense * 100)}%`}</span>
+            </div>
           </div>
-          <button class="buy-btn" ${heroMaxed || saveData.coins < evolveCost ? 'disabled' : ''}>${heroMaxed ? 'MAX' : `🪙 ${evolveCost}`}</button>
+          <button class="buy-btn" ${heroMaxed || saveData.coins < evolveCost ? 'disabled' : ''}>${heroMaxed ? 'MAX' : `<img src="assets/ui/hud_coin.png" class="mini-icon" /> ${evolveCost}`}</button>
         `;
         evolveRow.querySelector('button').addEventListener('click', () => {
           if (heroMaxed || saveData.coins < evolveCost) return;
@@ -3356,16 +3445,16 @@
           saveData.dani.heroLevel = nextHeroLv;
           syncHeroUnit(false);
           persistSave(); updateHUD(); renderShop(); AudioSys.win();
-          showToast(`✨ Evolved to Lv.${nextHeroLv} ${nextHeroData.name}!`);
+          showToast(`Evolved to Lv.${nextHeroLv} ${nextHeroData.name}!`);
         });
         dList.appendChild(evolveRow);
 
         const daniItems = [
-          { key: 'outfit', label: '🛡️ Armor / Outfit (+Max HP)', val: saveData.dani.outfit, max: 6, base: 60 },
-          { key: 'sword', label: '⚔️ Hero Sword (+Strike DMG)', val: saveData.dani.sword, max: 6, base: 65 },
-          { key: 'shield', label: '🔰 Shield (Block & Reduction)', val: saveData.dani.shield, max: 6, base: 65 },
-          { key: 'helmet', label: '👑 Helmet (+CRIT Chance)', val: saveData.dani.helmet, max: 6, base: 70 },
-          { key: 'horse', label: '🐎 Warhorse Mount (Mounted Charge)', val: saveData.dani.horse, max: 3, base: 180 }
+          { key: 'outfit', icon: 'assets/ui/upg_armor.png', label: 'Armor / Outfit (+Max HP)', val: saveData.dani.outfit, max: 6, base: 60 },
+          { key: 'sword', icon: 'assets/ui/upg_sword.png', label: 'Hero Sword (+Strike DMG)', val: saveData.dani.sword, max: 6, base: 65 },
+          { key: 'shield', icon: 'assets/ui/upg_shield.png', label: 'Shield (Block & Reduction)', val: saveData.dani.shield, max: 6, base: 65 },
+          { key: 'helmet', icon: 'assets/ui/power_crit.png', label: 'Helmet (+CRIT Chance)', val: saveData.dani.helmet, max: 6, base: 70 },
+          { key: 'horse', icon: 'assets/ui/upg_horse.png', label: 'Warhorse Mount (Charge)', val: saveData.dani.horse, max: 3, base: 180 }
         ];
         daniItems.forEach(it => {
           const cost = it.base + it.val * 55;
@@ -3373,11 +3462,14 @@
           const row = document.createElement('div');
           row.className = 'upgrade-row';
           row.innerHTML = `
-            <div class="upgrade-info">
-              <span class="upgrade-name">${it.label}</span>
-              <span class="upgrade-lv">Level ${it.val} / ${it.max}</span>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <img src="${it.icon}" class="upg-icon" alt="" />
+              <div class="upgrade-info">
+                <span class="upgrade-name">${it.label}</span>
+                <span class="upgrade-lv">Level ${it.val} / ${it.max}</span>
+              </div>
             </div>
-            <button class="buy-btn" ${maxed || saveData.coins < cost ? 'disabled' : ''}>${maxed ? 'MAX' : `🪙 ${cost}`}</button>
+            <button class="buy-btn" ${maxed || saveData.coins < cost ? 'disabled' : ''}>${maxed ? 'MAX' : `<img src="assets/ui/hud_coin.png" class="mini-icon" /> ${cost}`}</button>
           `;
           row.querySelector('button').addEventListener('click', () => {
             if (maxed || saveData.coins < cost) return;
