@@ -94,24 +94,24 @@
 
     .badge-pill {
       pointer-events: auto;
-      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+      background: url('assets/ui/hud_level_frame.png') center/100% 100% no-repeat;
       color: #fff;
-      border: 2.5px solid var(--ink);
-      border-radius: 13px;
-      padding: 3px 10px;
+      border: none;
+      border-radius: 10px;
+      padding: 6px 14px;
       font-family: 'Fredoka', sans-serif;
       font-weight: 700;
-      font-size: 12px;
-      box-shadow: 0 3px 0 var(--ink);
-      text-shadow: 0 1px 2px rgba(0,0,0,0.45);
+      font-size: 11.5px;
+      box-shadow: none;
+      text-shadow: 0 1.5px 2px rgba(15, 23, 42, 0.85);
       white-space: nowrap;
+      text-align: center;
     }
 
     .badge-wave {
-      background: linear-gradient(180deg, #64748b 0%, #334155 100%);
-      font-size: 10.5px;
-      padding: 2px 8px;
-      border-radius: 10px;
+      font-size: 10px;
+      padding: 4px 12px;
+      filter: hue-rotate(-14deg) brightness(0.95);
     }
 
     .score-box {
@@ -140,23 +140,24 @@
     .currency-group {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
     }
 
     .currency-pill {
       pointer-events: auto;
-      background: rgba(15, 23, 42, 0.78);
-      border: 2px solid var(--ink);
+      background: url('assets/ui/hud_currency_frame.png') center/100% 100% no-repeat;
+      border: none;
       border-radius: 999px;
-      padding: 3px 8px 3px 6px;
+      padding: 6px 12px 6px 9px;
       color: #fff;
       font-family: 'Fredoka', sans-serif;
       font-size: 12px;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
       cursor: pointer;
+      text-shadow: 0 1.5px 2px rgba(15, 23, 42, 0.85);
     }
 
     .icon-btn {
@@ -185,21 +186,22 @@
     .dani-hud-hp {
       display: flex;
       align-items: center;
-      gap: 5px;
-      background: rgba(15, 23, 42, 0.75);
-      border: 2px solid var(--ink);
+      gap: 6px;
+      background: url('assets/ui/hud_hp_frame.png') center/100% 100% no-repeat;
+      border: none;
       border-radius: 999px;
-      padding: 3px 8px;
+      padding: 7px 14px;
       color: #fff;
       font-family: 'Fredoka', sans-serif;
       font-size: 11px;
       font-weight: 700;
+      text-shadow: 0 1.5px 2px rgba(15, 23, 42, 0.85);
     }
 
     .hp-track {
-      width: 78px;
+      width: 74px;
       height: 10px;
-      background: #334155;
+      background: #1e293b;
       border-radius: 999px;
       overflow: hidden;
       border: 1.5px solid #0f172a;
@@ -1155,6 +1157,7 @@
         </div>
         <div class="modal-body">
           <button class="btn-primary" id="btnSettingsResume" style="min-height:46px;">RESUME GAME</button>
+          <button class="btn-secondary" id="btnCycleBiome" style="min-height:44px;">SWITCH SKY BIOME (DAY / SUNSET / NIGHT)</button>
           <button class="btn-secondary" id="btnSettingsHome" style="min-height:44px;">MAIN MENU</button>
           <button class="btn-secondary" id="btnTestHybrid" style="min-height:44px;">TEST HYBRID WAVE</button>
           <button class="btn-danger-img" id="btnResetProgress" style="min-height:42px;">RESET SAVED PROGRESS</button>
@@ -1235,7 +1238,13 @@
         dani_lv10: 'assets/dani_lv10.png',
         vfx_explosions: 'assets/vfx/vfx_explosions.png',
         vfx_enemy_primary: 'assets/vfx/vfx_enemy_primary.png',
-        vfx_enemy_hybrid: 'assets/vfx/vfx_enemy_hybrid.png'
+        vfx_enemy_hybrid: 'assets/vfx/vfx_enemy_hybrid.png',
+        vfx_aim_sheet: 'assets/vfx/vfx_aim_sheet.png',
+        sling_pouch: 'assets/ui/sling_pouch.png',
+        bg_sunset: 'assets/bg_sunset.jpg',
+        bg_forest: 'assets/bg_forest.jpg',
+        bg_night: 'assets/bg_night.jpg',
+        bg_volcano: 'assets/bg_volcano.jpg'
       };
 
       const Assets = {
@@ -2537,8 +2546,12 @@
           ctx.translate((Math.random() - 0.5) * state.shakeMag * 2, (Math.random() - 0.5) * state.shakeMag * 2);
         }
 
-        // 1. Background
-        const bgImg = Assets.get('bg');
+        // 1. Dynamic 5-Biome Background (Day -> Sunset -> Forest -> Night -> Volcano)
+        const BIOMES = ['bg', 'bg_sunset', 'bg_forest', 'bg_night', 'bg_volcano'];
+        const activeBiomeKey = state.customBiomeIdx != null
+          ? BIOMES[state.customBiomeIdx % BIOMES.length]
+          : BIOMES[(saveData.level - 1) % BIOMES.length];
+        const bgImg = Assets.get(activeBiomeKey) || Assets.get('bg');
         if (bgImg) {
           const imgRatio = bgImg.width / bgImg.height;
           const viewRatio = W / H;
@@ -3079,6 +3092,14 @@
             ctx.arc(pouchX - 3.5, pouchY - 3.5, 3, 0, Math.PI * 2);
             ctx.fill();
           }
+
+          // Stitched leather pouch cradling the bottom of the orb when pulling back
+          const pouchImg = Assets.get('sling_pouch');
+          if (isDragging && pouchImg) {
+            const pw = 36;
+            const ph = pw * (pouchImg.height / pouchImg.width);
+            ctx.drawImage(pouchImg, pouchX - pw / 2, pouchY + 2, pw, ph);
+          }
         }
 
         ctx.restore();
@@ -3099,29 +3120,79 @@
         const vy = -Math.sin(ang) * dist * 13.5 * speedMult;
         if (vy > -120) return;
 
-        // Sleek tapered glowing energy dots + pulsing target reticle
-        const maxLen = H * (0.58 + sling.aim * 0.035);
+        const maxLen = H * (0.60 + sling.aim * 0.035);
         const dirMag = Math.hypot(vx, vy);
         const ux = vx / dirMag, uy = vy / dirMag;
-        const steps = 11 + sling.aim;
+        const flightAngle = Math.atan2(uy, ux);
+
+        // Find if the aim ray intersects any monster so the glowing reticle locks onto it!
+        let targetDist = maxLen;
+        let locked = false;
+        for (let i = 0; i < monsters.length; i++) {
+          const m = monsters[i];
+          const mx = m.x - pos.x;
+          const my = m.y - (pos.y - 16);
+          const proj = mx * ux + my * uy;
+          if (proj > 30 && proj < targetDist) {
+            const perp = Math.abs(mx * uy - my * ux);
+            if (perp < m.radius + 16) {
+              targetDist = proj;
+              locked = true;
+            }
+          }
+        }
+
+        const aimSheet = Assets.get('vfx_aim_sheet');
+        const steps = 7 + Math.floor(sling.aim / 2);
+        const scroll = (state.time * 2.2) % 1;
 
         ctx.save();
-        for (let i = 1; i <= steps; i++) {
-          const frac = i / steps;
-          const px = pos.x + ux * (maxLen * frac);
-          const py = (pos.y - 16) + uy * (maxLen * frac);
-          if (py < 60 || px < 10 || px > W - 10) break;
-          const rad = (5.2 - frac * 2.4);
-          ctx.globalAlpha = Math.max(0.2, 0.95 - frac * 0.65);
-          ctx.shadowColor = elem.glow;
-          ctx.shadowBlur = 10;
-          ctx.fillStyle = '#ffffff';
-          ctx.strokeStyle = elem.color;
-          ctx.lineWidth = 2.2;
-          ctx.beginPath();
-          ctx.arc(px, py, rad, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
+        if (aimSheet) {
+          const cellW = aimSheet.width / 4;
+          const cellH = aimSheet.height / 2;
+          ctx.globalCompositeOperation = 'lighter';
+
+          // Row 1: Marching glowing elemental aim beads (Fire chevron, Ice diamond, Nature leaf, Lightning bolt)
+          for (let i = 0; i < steps; i++) {
+            const frac = (i + scroll) / steps;
+            const d = targetDist * frac;
+            if (d < 28 || d > targetDist - 22) continue;
+            const px = pos.x + ux * d;
+            const py = (pos.y - 16) + uy * d;
+            if (py < 55 || px < 8 || px > W - 8) break;
+            const sz = 24 - frac * 7;
+            ctx.save();
+            ctx.translate(px, py);
+            ctx.rotate(flightAngle);
+            ctx.globalAlpha = Math.max(0.28, 0.95 - frac * 0.45);
+            ctx.drawImage(aimSheet, slingIdx * cellW, cellH, cellW, cellH, -sz / 2, -sz / 2, sz, sz);
+            ctx.restore();
+          }
+
+          // Row 0: Spinning glowing elemental Target Reticle Crosshair at aim endpoint / locked monster!
+          const tx = pos.x + ux * targetDist;
+          const ty = (pos.y - 16) + uy * targetDist;
+          const retSz = locked ? 58 + Math.sin(state.time * 12) * 5 : 44;
+          ctx.save();
+          ctx.translate(tx, ty);
+          ctx.rotate(state.time * 1.6);
+          ctx.globalAlpha = locked ? 0.98 : 0.78;
+          ctx.drawImage(aimSheet, slingIdx * cellW, 0, cellW, cellH, -retSz / 2, -retSz / 2, retSz, retSz);
+          ctx.restore();
+        } else {
+          for (let i = 1; i <= 10; i++) {
+            const frac = i / 10;
+            const px = pos.x + ux * (targetDist * frac);
+            const py = (pos.y - 16) + uy * (targetDist * frac);
+            if (py < 60 || px < 10 || px > W - 10) break;
+            ctx.globalAlpha = Math.max(0.2, 0.95 - frac * 0.65);
+            ctx.fillStyle = '#ffffff';
+            ctx.strokeStyle = elem.color;
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            ctx.arc(px, py, 5 - frac * 2.2, 0, Math.PI * 2);
+            ctx.fill(); ctx.stroke();
+          }
         }
         ctx.restore();
       }
@@ -3705,6 +3776,15 @@
       btnPause.addEventListener('click', openSettings);
       document.getElementById('btnCloseSettings').addEventListener('click', closeSettings);
       document.getElementById('btnSettingsResume').addEventListener('click', closeSettings);
+      const btnCycleBiome = document.getElementById('btnCycleBiome');
+      if (btnCycleBiome) {
+        const biomeNames = ['Sunny Meadow', 'Golden Sunset', 'Enchanted Forest', 'Starry Night', 'Crystal Volcano'];
+        btnCycleBiome.addEventListener('click', () => {
+          const cur = state.customBiomeIdx != null ? state.customBiomeIdx : (saveData.level - 1) % 5;
+          state.customBiomeIdx = (cur + 1) % 5;
+          showToast(`Sky Biome: ${biomeNames[state.customBiomeIdx]}`);
+        });
+      }
       const btnSettingsHome = document.getElementById('btnSettingsHome');
       if (btnSettingsHome) {
         btnSettingsHome.addEventListener('click', () => {
