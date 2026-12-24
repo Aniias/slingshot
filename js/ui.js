@@ -1,0 +1,155 @@
+// Menus, windows and the numbers over the battle.
+const $ = s => document.querySelector(s);
+const UI = {
+  at: '', cur: null, lastAd: 0, revived: {},
+  im: (n, c = '') => `<img src="assets/${n}.webp" class="${c}" alt="" draggable="false">`,
+  fmt: n => Math.round(n).toLocaleString('en-US'),
+  money() {const d = Save.d; return `<button class="pill" data-go="shop">${this.im('ui/hud_coin')}<span class="cn">${this.fmt(d.coins)}</span></button><button class="pill" data-go="shop">${this.im('ui/hud_gem')}<span class="gn">${this.fmt(d.gems)}</span></button>`},
+  screen(h, cls = '') {const s = $('#screen'); s.innerHTML = `<div class="scr ${cls}">${h}</div>`},
+  modal(h, o = {}) {$('#modal').innerHTML = `<div class="veil"><div class="wr">${o.x ? '<button class="x" data-do="x">✕</button>' : ''}<div class="win">${h}</div></div></div>`; this.onx = o.x || null},
+  shut() {$('#modal').innerHTML = ''; this.onx = null},
+  toast(t) {const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(this.tt); this.tt = setTimeout(() => e.classList.remove('on'), 2100)},
+  go(k, ...a) {this.shut(); this.from = this.at; this.at = k; View.show = k === 'play'; if (k !== 'play') {View.run = false; this.hud(false); $('#fxl').innerHTML = ''; Music.set(k === 'home' ? 'menu' : 'world')} this[k](...a)},
+  refresh() {if (this.at && this.at !== 'play' && !$('#modal').innerHTML) {const l = $('.list,.map'), y = l?.scrollTop; this[this.at](); const m = $('.list,.map'); if (m && y !== undefined) m.scrollTop = y}},
+  // ---------- home ----------
+  home() {
+    const d = Save.d, up = this.canUp(), gift = d.daily.d !== this.day(), h = HERO[d.hero];
+    this.screen(`<div class="bar">${this.money()}<span style="flex:1"></span><button class="ico" data-go="settings">${this.im('ui/i_settings')}</button></div>
+      <h1 class="logo"><b data-t="DANI">DANI</b><i data-t="SLINGSHOT">SLINGSHOT</i><em data-t="DEFENDERS">DEFENDERS</em></h1>
+      <div class="stage">${this.im('mon/yellow', 'm" style="left:4%;top:6%;width:9rem;animation-duration:2.2s')}${this.im('mon/blue', 'm" style="right:3%;top:2%;animation-delay:-1s')}${this.im('mon/red', 'm" style="right:4%;bottom:8%;width:9.5rem;height:9.5rem;animation-delay:-2s')}${this.im('hero/' + d.hero, 'd')}<span class="rank out" style="font-size:2rem">${h.n}</span></div>
+      <div class="foot"><button class="btn big beat" data-go="map">PLAY</button><div class="row">
+      <button class="ico" data-go="army">${this.im('ui/i_armory')}${up ? '<span class="dot">!</span>' : ''}</button><button class="ico" data-go="shop">${this.im('ui/i_shop')}</button><button class="ico" data-go="beast">${this.im('ui/i_monsters')}</button><button class="ico" data-do="daily" style="position:relative">${this.im('ui/emblem_shop')}${gift ? '<span class="dot">1</span>' : ''}</button></div></div>`, 'home');
+    if (gift && d.lvl > 1 && !this.asked) {this.asked = 1; setTimeout(() => this.at === 'home' && this.daily(), 500)}
+  },
+  day: (o = 0) => {const t = new Date(Date.now() + o * 864e5); return t.getFullYear() + '-' + (t.getMonth() + 1) + '-' + t.getDate()},
+  gives(g) {return g.gems && g.coins ? [this.im('ui/hud_gem'), `${g.coins} + ${g.gems}`] : g.coins ? [this.im('ui/hud_coin'), this.fmt(g.coins)] : g.gems ? [this.im('ui/hud_gem'), g.gems] : [this.im('ui/' + POW[g.pw].i), 'x1']},
+  daily() {
+    const a = Save.d.daily, got = a.d === this.day(), keep = got || a.d === this.day(-1), i = keep ? a.i % 7 : 0, now = got ? (a.i + 6) % 7 : i;
+    this.modal(`<h2>Daily Gift</h2><div class="days">${DAILY.map((g, k) => {const [p, t] = this.gives(g); return `<div class="${k < now || got && k === now ? 'got' : k === now ? 'now' : ''}">Day ${k + 1}${p}<span>${t}</span></div>`}).join('')}</div>${got ? '<p>Come back tomorrow for the next one!</p>' : '<button class="btn gold wide" data-do="take">TAKE IT!</button>'}`, {x: () => this.shut()});
+  },
+  take() {const a = Save.d.daily, i = a.d === this.day(-1) ? a.i % 7 : 0; if (a.d === this.day()) return; a.d = this.day(); a.i = i + 1; Save.give(DAILY[i]); Sound.play('win'); this.shut(); this.refresh(); this.toast('Gift added. See you tomorrow!')},
+  // ---------- map ----------
+  map() {
+    const d = Save.d, pos = i => ({x: 20 + Math.sin(i * 1.25 + .5) * 12.2, y: 64.5 - i * 5.75 - (i > 3 ? 1.7 : 0) - (i > 4 ? 1.7 : 0) - (i > 8 ? 1.7 : 0)});
+    let h = ''; for (let w = 4; w >= 0; w--) {
+      const lock = d.lvl <= w * 10; let p = '', q = ''; for (let i = 0; i < 10; i++) {const a = pos(i), L = w * 10 + i + 1; q += `${i ? 'L' : 'M'}${a.x} ${a.y}`; const bs = BOSS[L], s = d.stars[L] || 0, st = L === d.lvl ? 'cu' : L < d.lvl ? 'dn' : 'lk';
+        p += `<button class="nd ${st} ${bs ? 'bs' : ''}" style="left:${a.x}rem;top:${a.y}rem" data-lv="${L}">${bs ? this.im('mon/' + bs[0]) + `<span>${L}</span>` : L}${L === d.lvl ? this.im('hero/' + d.hero, 'me') : ''}${L < d.lvl ? `<span class="st">${[1, 2, 3].map(k => `<span class="star ${k <= s ? 'on' : ''}"></span>`).join('')}</span>` : ''}</button>`}
+      h += `<div class="wd ${lock ? 'lock' : ''}" style="background-image:url(assets/bg/${WORLDS[w].bg}.webp)"><svg viewBox="0 0 40 72" preserveAspectRatio="none"><path d="${q}" fill="none" stroke="#2a1530" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/><path d="${q}" fill="none" stroke="#fff3d6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray=".1 2.1"/></svg>${p}<h3 class="out">${w + 1}. ${WORLDS[w].name}</h3></div>`;
+    }
+    const e = d.lvl > 10; this.screen(`<div class="bar" style="background:linear-gradient(#1c1230,#1c1230cc)"><button class="ico" data-go="home">${this.im('ui/i_back')}</button><h2>★ ${Save.stars()}<span style="font-size:1.8rem">/150</span></h2>${this.money()}</div><div class="map">${h}</div><div style="position:absolute;right:1rem;top:calc(8rem + env(safe-area-inset-top));z-index:4;display:grid;gap:1rem;justify-items:end"><button class="btn vio sml ${e ? '' : 'off'}" data-do="endless">ENDLESS${e ? `<small>best ${d.endless}</small>` : '<small>after level 10</small>'}</button></div>`);
+    const c = $('.nd.cu') || $('.nd'), m = $('.map'); if (c) m.scrollTop = c.closest('.wd').offsetTop + c.offsetTop - m.clientHeight * .58;
+  },
+  // ---------- battle ----------
+  play(L, endless) {
+    $('#screen').innerHTML = ''; const d = Save.d; this.cur = {L, endless}; this.revived = {};
+    const b = new Battle({level: L, slings: d.sl, hero: d.hero, H: View.full, endless, seed: endless ? Date.now() % 1e6 : undefined}); const w = endless ? Math.floor(Math.random() * 5) : Math.floor((L - 1) / 10); View.begin(b, w); View.lastC = 0;
+    Music.set(BOSS[L] && b.waves === 1 ? 'boss' : L % 2 ? 'fight1' : 'fight2'); this.shout(endless ? 'ENDLESS' : 'LEVEL ' + L, 'wave', WORLDS[w].name);
+    if (!endless && L < 5 && L > 1 && d.lvl === L) setTimeout(() => {if (View.b === b) this.shout('NEW SLINGSHOT!', 'pow', ELN[L - 1] + ' is yours')}, 1500);
+  },
+  hud(on) {
+    const h = $('#hud'); h.hidden = !on; if (!on) return; const b = View.b, y = b.wallY / b.H * 100;
+    h.innerHTML = `<div class="top"><div class="hp"><u></u><i></i>${this.im('ui/hud_heart')}<b></b></div><span class="pill" id="cpill">${this.im('ui/hud_coin')}<span>0</span></span><button class="ico" data-do="pause" style="width:4.6rem;height:4.6rem">${this.im('ui/i_pause')}</button></div>
+      <div class="sub"><div><span class="tag">${b.endless ? 'ENDLESS <b id="wn"></b>' : 'LEVEL ' + b.L}</span><div class="wv">${b.endless ? '' : Array.from({length: b.waves}, (_, i) => `<s class="${i === b.waves - 1 && b.bossKeys ? 'bs' : ''}"></s>`).join('')}</div></div><span class="tag"><b id="sc">0</b></span></div>
+      <div id="boss" hidden><span class="tag"></span><div class="bb"><i></i><img></div></div><div id="combo"><b></b><div class="fv"><i></i></div></div>
+      ${Object.keys(POW).map((k, i) => `<button class="pw" data-pw="${k}" style="${i % 2 ? 'right' : 'left'}:.8rem;top:calc(${y}% - ${i < 2 ? 12.6 : 6}rem)">${this.im('ui/' + POW[k].i)}<span class="dot"></span></button>`).join('')}`;
+    this.q = {hp: h.querySelector('.hp i'), hu: h.querySelector('.hp u'), ht: h.querySelector('.hp b'), cn: h.querySelector('#cpill span'), sc: $('#sc'), wv: [...h.querySelectorAll('.wv s')], boss: $('#boss'), cb: $('#combo'), fv: h.querySelector('.fv i'), pw: [...h.querySelectorAll('.pw')], wn: $('#wn')}; this.o = {}; this.pwUp();
+  },
+  put(k, v, f) {if (this.o[k] !== v) {this.o[k] = v; f(v)}},
+  tick(b) {
+    const q = this.q; if (!q || $('#hud').hidden) return; const f = Math.max(0, b.hp / b.maxHp);
+    this.put('hp', Math.ceil(b.hp), v => {q.hp.style.width = q.hu.style.width = `calc(${f * 100}% - .56rem)`; q.hp.style.backgroundColor = f > .5 ? '#4fd04a' : f > .25 ? '#ffb21f' : '#ff4a3a'; q.ht.textContent = v});
+    this.put('sc', b.score, v => q.sc.textContent = this.fmt(v)); this.put('wv', b.wave, v => {q.wv.forEach((s, i) => {s.classList.toggle('on', i < v - 1); s.classList.toggle('now', i === v - 1)}); if (q.wn) q.wn.textContent = 'WAVE ' + v});
+    this.put('fv', Math.round((b.fever > 0 ? b.fever / 6 : b.feverN / 14) * 50), v => q.fv.style.width = v * 2 + '%');
+    this.put('bs', b.boss.map(m => m.id).join(), v => {q.boss.hidden = !v; if (v) q.boss.querySelector('.tag').textContent = b.boss.map(m => BOSSN[m.k]).join(' & ')}); $('#hud .sub').style.visibility = b.boss.length ? 'hidden' : '';
+    if (b.boss.length) {const hp = b.boss.reduce((a, m) => a + Math.max(0, m.hp), 0), mx = b.boss.reduce((a, m) => a + m.max, 0); this.put('bh', Math.round(hp / mx * 200), v => q.boss.querySelector('i').style.width = `calc(${v / 2}% - .4rem)`); this.put('be', b.boss[0].el, v => q.boss.querySelector('img').src = `assets/ui/${ELI[v]}.webp`)}
+    const t = [0, Math.ceil(b.triple), Math.ceil(b.boost), b.shield]; this.put('pt', t.join(), () => this.pwUp(t));
+  },
+  pwUp(t = [0, 0, 0, 0]) {Object.keys(POW).forEach((k, i) => {const e = this.q.pw[i], n = Save.d.pw[k], s = e.querySelector('.dot'); e.classList.toggle('live', t[i] > 0); e.classList.toggle('off', !n && !t[i]); s.textContent = t[i] > 0 ? t[i] + (k === 'shield' ? '' : 's') : n || '+'; s.classList.toggle('z', !n && !t[i])})},
+  power(k) {const b = View.b, d = Save.d; if (!View.run || b.on !== 'play') return; if (d.pw[k] < 1) {if (d.gems >= POW[k].g) {View.run = false; this.modal(`<h2>${POW[k].n}</h2>${this.im('ui/' + POW[k].i, 'emb')}<p>${POW[k].d}</p><button class="btn vio wide" data-do="buyuse" data-k="${k}">USE FOR ${this.im('ui/hud_gem')} ${POW[k].g}</button>`, {x: () => {this.shut(); View.run = true}})} else {this.toast('None left. Get more in the shop.'); Sound.play('no')} return} if (b.power(k)) {d.pw[k]--; Save.put(); this.pwUp()}},
+  bumpCoins(n) {const e = $('#cpill'); if (!e) return; this.q.cn.textContent = this.fmt(n); e.classList.remove('bump'); void e.offsetWidth; e.classList.add('bump')},
+  combo(n, big) {const c = this.q?.cb; if (!c) return; c.classList.toggle('on', n >= 3 || View.b.fever > 0); if (n >= 3) {c.firstChild.textContent = 'x' + n; c.classList.remove('hit'); void c.offsetWidth; c.classList.add('hit')}},
+  put2(h, ms) {const e = document.createElement('div'); e.innerHTML = h; const k = e.firstElementChild; $('#fxl').append(k); setTimeout(() => k.remove(), ms)},
+  shout(t, c = '', s = '') {$('#fxl').querySelectorAll('.shout').forEach(e => e.remove()); this.put2(`<div class="shout ${c}"><b>${t}</b><small>${s}</small></div>`, 1350)},
+  warn(ks) {this.put2(`<div class="warn"><b>BOSS!</b><small>${ks.map(k => BOSSN[k]).join(' & ')}</small></div>`, 2300)},
+  skill(h) {this.put2(`<div class="cut">${this.im('hero/' + Save.d.hero)}<b>${h.s}!</b></div>`, 850)},
+  meet(k) {const m = MON[k]; View.run = false; View.drags.clear(); this.modal(`<h2>New Monster!</h2>${this.im('mon/' + k, 'emb')}<h3 style="font-size:2.7rem">${m.name}</h3><div class="row">${m.need.map(e => `<span class="row" style="gap:.4rem;font:400 1.9rem Lilita">${this.im('ui/' + ELI[e], '" style="width:5rem')}${ELN[e]}</span>`).join('')}</div><p>${m.tip}</p><button class="btn gold wide" data-do="resume">GOT IT!</button>`)},
+  pause() {if (!View.run) return; View.run = false; View.drags.clear(); this.modal(`<h2>Paused</h2><button class="btn wide" data-do="resume">RESUME</button><button class="btn gold wide" data-do="retry">START AGAIN</button>${this.toggles()}<button class="btn red wide" data-do="quit">LEAVE LEVEL</button>`, {x: () => this.resume()})},
+  resume() {this.shut(); View.run = true; View.acc = 0},
+  over(b) {b.on === 'win' ? this.won(b) : this.lost(b)},
+  won(b) {
+    const d = Save.d, L = b.L, first = L === d.lvl, old = d.stars[L] || 0, gain = Math.max(0, b.stars - old), g = gain + (first && BOSS[L] ? 8 : 0), c = Math.round((b.coins + 60 + L * 14 + 20 * b.stars) * (first ? 1 : .6));
+    d.stars[L] = Math.max(old, b.stars); if (first) d.lvl = Math.min(LEVELS + 1, L + 1); d.ads.n++; Save.give({coins: c, gems: g}); this.prize = c; const up = this.canUp();
+    this.modal(`<h2>${first && BOSS[L] ? 'Boss Defeated!' : 'Victory!'}</h2><div class="bigst">${[0, 1, 2].map(i => `<span><span class="star ${i < b.stars ? 'on' : ''}" style="display:block;animation-delay:${.25 + i * .3}s"></span></span>`).join('')}</div>${this.im('ui/emblem_victory', 'emb')}<div class="loot"><span>${this.im('ui/hud_coin')}<span id="lc">0</span></span>${g ? `<span>${this.im('ui/hud_gem')}${g}</span>` : ''}</div><p>Score ${this.fmt(b.score)} · Best combo x${b.best} · ${Math.round(b.hitN / Math.max(1, b.shotN) * 100)}% hits</p>
+      <button class="btn vio wide" data-do="double">▶ WATCH AD: COINS x2</button><button class="btn wide" data-do="next">${L < LEVELS ? 'NEXT LEVEL' : 'THE END. MORE SOON!'}</button><div class="row"><button class="btn gold sml" data-do="toarmy">UPGRADE${up ? ' !' : ''}</button><button class="btn blue sml" data-do="tomap">MAP</button></div>`);
+    for (let i = 0; i < b.stars; i++) setTimeout(() => Sound.play('star', i), 450 + i * 300); const t0 = performance.now(), f = t => {const e = $('#lc'); if (!e) return; const q = Math.min(1, (t - t0) / 900); e.textContent = this.fmt(c * q); if (q < 1) requestAnimationFrame(f)}; requestAnimationFrame(f);
+  },
+  lost(b) {
+    const d = Save.d, c = Math.round(b.coins * (b.endless ? 1 : .5)); this.lossC = c; const rec = b.endless && b.wave - 1 > d.endless; const r = this.revived;
+    this.modal(`<h2>${b.endless ? 'Wave ' + b.wave : 'The wall fell!'}</h2>${this.im('ui/emblem_gameover', 'emb')}<p>${rec ? 'New record! ' : ''}Score ${this.fmt(b.score)}</p>${b.endless ? '' : `<p>${this.tipFor()}</p>`}
+      ${r.ad ? '' : '<button class="btn vio wide" data-do="revad">▶ WATCH AD: STAND UP</button>'}${r.gem ? '' : `<button class="btn blue wide" data-do="revgem">STAND UP FOR ${this.im('ui/hud_gem')} 10</button>`}<button class="btn wide" data-do="giveup" data-to="retry">TRY AGAIN</button><div class="row"><button class="btn gold sml" data-do="giveup" data-to="army">UPGRADE${this.canUp() ? ' !' : ''}</button><button class="btn blue sml" data-do="giveup" data-to="map">MAP</button></div>`);
+  },
+  tipFor() {const b = View.b, l = Math.min(...b.sl.slice(0, b.have)), i = b.sl.indexOf(l); return this.canUp() ? 'You can afford an upgrade. It will help!' : ['Match the colour: right hits do five times the damage.', `Your ${ELN[i]} slingshot is the weakest. Upgrade it next.`, 'Fourteen right hits in a row start FEVER.', 'Shoot the fireballs out of the air.'][Math.floor(Math.random() * 4)]},
+  stand() {this.shut(); View.b.revive(); View.run = true; View.endT = 0},
+  settle() {const b = View.b; if (!b || b.paid) return; b.paid = true; if (b.endless) Save.d.endless = Math.max(Save.d.endless, b.wave - 1); Save.d.ads.n++; Save.give({coins: this.lossC || 0})},
+  async pauseAd() {   // forced ads: rare, never in the first levels, never for those who paid
+    const d = Save.d, a = d.ads, now = Date.now(); if (d.noAds || d.lvl <= ADS.from || a.n < ADS.every || now - this.lastAd < ADS.gap * 1000 || !Native.here()) return; a.n = 0; this.lastAd = now; Save.put(); await Native.ad('interstitial');
+  },
+  sampleAd() {return new Promise(ok => {const old = $('#modal').innerHTML, x = this.onx; let n = 3; const f = () => {if (n) {this.modal(`<h2>Sample Ad</h2><p>In the Android app a real video plays here.</p><h2>${n}</h2>`); n--; setTimeout(f, 800)} else {$('#modal').innerHTML = old; this.onx = x; ok(true)}}; f()})},
+  // ---------- upgrades ----------
+  cost(i) {return COST.sling[Save.d.sl[i]]}, hcost() {return COST.hero[Save.d.hero]},
+  canUp() {const d = Save.d; return d.sl.some((_, i) => i < slingsAt(d.lvl) && this.cost(i) <= d.coins) || this.hcost() <= d.coins},
+  price(c) {const ok = c <= Save.d.coins; return `class="btn sml ${ok ? '' : 'off'}"`},
+  army() {
+    const d = Save.d, h = HERO[d.hero], n = HERO[d.hero + 1], hc = this.hcost();
+    this.screen(`<div class="bar"><button class="ico" data-go="back">${this.im('ui/i_back')}</button><h2>Armory</h2>${this.money()}</div><div class="list">
+      <div class="card heroc"><h3 style="font-size:2.7rem">${h.n}</h3><div class="pics">${this.im('hero/' + d.hero, 'now')}${n ? `<span class="ar">➜</span>${this.im('hero/' + (d.hero + 1), 'nx')}` : ''}</div><div class="stat"><span>Wall ${heroHp(d.hero)}${n ? ` <em>+16</em>` : ''}</span><span>Skill ${Math.round(heroDmg(d.hero))}${n ? ` <em>+${Math.round(heroDmg(d.hero + 1) - heroDmg(d.hero))}</em>` : ''}</span></div><p style="margin:-.4rem 0 .6rem"><b>${h.s}:</b> ${h.d}</p>${n ? `<button ${this.price(hc)} style="min-width:20rem;min-height:4.8rem;font-size:2.1rem" data-up="h">${n.k !== h.k ? 'NEW SKILL' : 'LEVEL UP'} ${this.im('ui/hud_coin')} ${this.fmt(hc)}</button>` : '<p><b>The top. Nobody is stronger.</b></p>'}</div>
+      ${EL.map((e, i) => {const l = d.sl[i], c = this.cost(i), lock = i >= slingsAt(d.lvl); return `<div class="card ${lock ? 'dim' : ''}" style="--c:${ELC[i]}">${this.im(`sling/${e}${l}_full`, 'pic')}<div><h3>${ELN[i]} ${PERK[i].t}</h3><div class="pips">${Array.from({length: 10}, (_, k) => `<s class="${k < l ? 'on' : ''}"></s>`).join('')}</div><p>${lock ? `Opens at level ${i + 1}` : `${PERK[i].d}. Power <b>${Math.round(slingDmg(l))}</b>${l < 10 ? ` ➜ <b>${Math.round(slingDmg(l + 1))}</b>` : ''}, ${PERK[i].v(l)}`}</p></div>${lock ? '<span></span>' : l < 10 ? `<button ${this.price(c)} data-up="${i}">${this.im('ui/hud_coin')}${this.fmt(c)}</button>` : '<h3 style="padding:0 1.4rem">MAX</h3>'}</div>`}).join('')}</div>`, 'army');
+  },
+  up(k) {const d = Save.d, c = k === 'h' ? this.hcost() : this.cost(+k); if (!c) return; if (c > d.coins) {Sound.play('no'); this.toast(`${this.fmt(c - d.coins)} coins missing. Win levels to earn more!`); return} d.coins -= c; if (k === 'h') d.hero++; else d.sl[+k]++; Save.put(); Sound.play('buy'); this.refresh(); if (k === 'h') {Sound.play('win'); const h = HERO[d.hero]; this.modal(`<h2>Dani is now</h2>${this.im('hero/' + d.hero, '" style="height:24rem;max-width:100%;object-fit:contain')}<h3 style="font-size:3rem">${h.n}</h3><p><b>${h.s}:</b> ${h.d}</p><button class="btn gold wide" data-do="x">GREAT!</button>`, {x: () => this.shut()})} else {const p = document.querySelectorAll('.card .pic')[+k]; p?.animate([{transform: 'scale(1)'}, {transform: 'scale(1.35) rotate(-8deg)'}, {transform: 'scale(1)'}], 380)}},
+  // ---------- shop ----------
+  shop() {
+    const d = Save.d, a = d.ads, left = ADS.freeMax - (a.d === this.day() ? a.f : 0);
+    this.screen(`<div class="bar"><button class="ico" data-go="back">${this.im('ui/i_back')}</button><h2>Shop</h2>${this.money()}</div><div class="list">
+      <div class="card">${this.im('ui/emblem_revive', 'pic')}<div><h3>Free Gems</h3><p>Watch an ad, get ${ADS.freeGems} gems. ${left} left today.</p></div><button class="btn sml vio ${left ? '' : 'off'}" data-do="free">▶ ${ADS.freeGems}${this.im('ui/hud_gem')}</button></div>
+      <div class="sec">Powers</div>${Object.entries(POW).map(([k, p]) => `<div class="card">${this.im('ui/' + p.i, 'pic')}<div><h3>${p.n}</h3><p>${p.d}.<br>You have <b>${d.pw[k]}</b></p></div><button class="btn sml vio ${d.gems >= p.g ? '' : 'off'}" data-do="pow" data-k="${k}">${this.im('ui/hud_gem')}${p.g}</button></div>`).join('')}
+      <div class="card">${this.im('ui/hud_coin', 'pic')}<div><h3>Heap of Coins</h3><p>1,000 coins for upgrades</p></div><button class="btn sml vio ${d.gems >= 25 ? '' : 'off'}" data-do="c4g">${this.im('ui/hud_gem')}25</button></div>
+      <div class="sec">Packs</div>${PACKS.map(p => `<div class="card">${p.tag ? `<span class="tagr">${p.tag}</span>` : ''}${this.im(p.id === 'remove_ads' ? 'ui/emblem_gameover' : p.give.gems >= 300 || p.id === 'starter_pack' ? 'ui/emblem_shop' : 'ui/hud_gem', 'pic')}<div><h3>${p.n}</h3><p>${p.d}</p></div>${p.once && d.own[p.id] ? '<h3 style="padding:0 1rem">OWNED</h3>' : `<button class="btn sml blue" data-buy="${p.id}">${p.p}</button>`}</div>`).join('')}</div>`, 'shopb');
+  },
+  async buy(id) {if (this.busy) return; this.busy = 1; const r = await Native.buy(id); this.busy = 0; if (r === 'web') this.toast('Packs are sold in the Android app.'); else if (r) {Sound.play('win'); this.toast('Thank you! It is yours now.')} else this.toast('Nothing was bought.'); this.refresh()},
+  // ---------- monsters ----------
+  beast() {const s = Save.d.seen; this.screen(`<div class="bar"><button class="ico" data-go="back">${this.im('ui/i_back')}</button><h2>Monsters</h2></div><div class="list">${ORDER.map(k => {const m = MON[k], ok = s[k]; return `<div class="card ${ok ? '' : 'dim'}" style="grid-template-columns:10rem 1fr">${this.im('mon/' + k, 'pic" style="width:10rem;height:10rem;' + (ok ? '' : 'filter:brightness(0) opacity(.6)'))}<div><h3>${ok ? m.name : '???'}</h3><div class="row" style="justify-content:start;gap:.4rem;margin:.4rem 0">${ok ? m.need.map(e => this.im('ui/' + ELI[e], '" style="width:3.6rem')).join('') : ''}</div><p>${ok ? m.tip : 'You have not met this one yet.'}</p></div></div>`}).join('')}</div>`, 'beast')},
+  // ---------- settings ----------
+  toggles() {const s = Save.d.set; return [['mus', 'Music'], ['sfx', 'Sounds'], ['vib', 'Vibration']].map(([k, n]) => `<div class="sw">${n}<button class="tg ${s[k] ? 'on' : ''}" data-tg="${k}" aria-label="${n}"></button></div>`).join('')},
+  settings() {this.modal(`<h2>Settings</h2>${this.toggles()}<button class="btn blue wide sml" data-do="policy">PRIVACY POLICY</button>${Native.privacyNeeded() ? '<button class="btn blue wide sml" data-do="adpriv">AD PRIVACY</button>' : ''}<button class="lk2" data-do="wipe">Delete my progress</button><p style="font-size:1.2rem">Dani: Slingshot Defenders<br>by ANIAS · theaniastudio@gmail.com</p>`, {x: () => this.shut()})},
+  back() {   // the phone's back button: true when the page used it
+    if (this.at === 'play') {if (View.run) this.pause(); else if ($('#modal').innerHTML && this.onx) this.onx(); return true} if ($('#modal').innerHTML) {if (this.onx) this.onx(); return true} if (this.at !== 'home') {this.go(this.at === 'map' ? 'home' : this.from === 'map' || this.from === 'play' ? 'map' : 'home'); return true} return false;
+  },
+  acts: {
+    x() {UI.onx?.()}, daily() {UI.daily()}, take() {UI.take()}, pause() {UI.pause()}, resume() {UI.resume()}, policy() {Native.policy()}, adpriv() {Native.privacy()},
+    retry() {const c = UI.cur; UI.go('play', c.L, c.endless)}, quit() {UI.go('map')}, tomap() {UI.after('map')}, toarmy() {UI.after('army')},
+    next() {UI.after(UI.cur.L < LEVELS ? 'play' : 'map', UI.cur.L + 1)},
+    async double(e) {if (e.dataset.off) return; e.dataset.off = 1; if (await Native.ad('rewarded')) {Save.give({coins: UI.prize}); Sound.play('win'); UI.lastAd = Date.now(); const b = $('[data-do=double]'), l = $('#lc'); if (l) l.textContent = UI.fmt(UI.prize * 2); b?.remove()} else {delete e.dataset.off; UI.toast('No video ready. Try again in a moment.')}},
+    async revad(e) {if (e.dataset.off) return; e.dataset.off = 1; if (await Native.ad('rewarded')) {UI.revived.ad = 1; UI.lastAd = Date.now(); UI.stand()} else {delete e.dataset.off; UI.toast('No video ready. Try again in a moment.')}},
+    revgem() {const d = Save.d; if (d.gems < 10) {Sound.play('no'); UI.toast('Not enough gems.'); return} d.gems -= 10; Save.put(); UI.revived.gem = 1; UI.stand()},
+    giveup(e) {UI.settle(); const t = e.dataset.to; UI.after(t === 'retry' ? 'play' : t, UI.cur.L, UI.cur.endless)},
+    endless() {if (Save.d.lvl > 10) UI.go('play', 1, true); else {Sound.play('no'); UI.toast('Win level 10 to open Endless.')}},
+    async free() {const a = Save.d.ads; if (a.d !== UI.day()) {a.d = UI.day(); a.f = 0} if (a.f >= ADS.freeMax) {UI.toast('More tomorrow!'); return} if (await Native.ad('rewarded')) {a.f++; Save.give({gems: ADS.freeGems}); UI.lastAd = Date.now(); Sound.play('buy'); UI.refresh()} else UI.toast('No video ready. Try again in a moment.')},
+    pow(e) {const d = Save.d, k = e.dataset.k; if (d.gems < POW[k].g) {Sound.play('no'); UI.toast('Not enough gems.'); return} d.gems -= POW[k].g; d.pw[k]++; Save.put(); Sound.play('buy'); UI.refresh()},
+    c4g() {const d = Save.d; if (d.gems < 25) {Sound.play('no'); UI.toast('Not enough gems.'); return} d.gems -= 25; Save.give({coins: 1000}); Sound.play('buy'); UI.refresh()},
+    buyuse(e) {const d = Save.d, k = e.dataset.k; d.gems -= POW[k].g; d.pw[k]++; Save.put(); UI.resume(); UI.power(k)},
+    wipe() {UI.modal('<h2>Delete everything?</h2><p>Levels, stars, coins and upgrades will be gone. What you bought stays.</p><button class="btn red wide" data-do="wipe2">DELETE</button><button class="btn wide" data-do="x">KEEP IT</button>', {x: () => UI.shut()})}, wipe2() {Save.wipe(); UI.go('home')},
+  },
+  async after(k, ...a) {if (this.busy) return; this.busy = 1; await this.pauseAd(); this.busy = 0; this.go(k, ...a)},
+  tap(e) {
+    const t = e.target.closest('[data-go],[data-do],[data-lv],[data-up],[data-buy],[data-tg],[data-pw]'); if (!t) return; Sound.wake(); const D = t.dataset;
+    if (D.pw) return this.power(D.pw); if (D.lv) {if (+D.lv > Save.d.lvl) {Sound.play('no'); return} Sound.play('click'); return this.go('play', +D.lv)} if (D.up) return this.up(D.up); if (D.buy) {Sound.play('click'); return this.buy(D.buy)}
+    if (D.tg) {const s = Save.d.set; s[D.tg] = !s[D.tg]; Save.put(); t.classList.toggle('on', s[D.tg]); Music.sync(); Sound.play('click'); return}
+    Sound.play(D.go === 'back' || D.do === 'x' ? 'back' : 'click'); if (D.go === 'settings') return this.settings(); if (D.go === 'back') return this.back(); if (D.go) {if (D.go !== this.at) this.go(D.go); return} this.acts[D.do](t);
+  },
+  async start() {
+    document.addEventListener('click', e => this.tap(e)); document.addEventListener('contextmenu', e => e.preventDefault()); document.addEventListener('pointerdown', () => Sound.wake(), {once: true});
+    View.init(); const bar = $('#lbar'); await Promise.all([document.fonts.load('20px Lilita'), document.fonts.load('800 20px Nunito'), View.loadAll(f => bar.style.width = 6 + f * 94 + '%'), ...['bg/menu', 'hero/' + Save.d.hero].map(p => View.need(p).decode().catch(() => {}))]).catch(() => {});
+    this.go('home'); if (Save.d.lvl === 1) this.go('play', 1); const l = $('#load'); l.style.opacity = 0; setTimeout(() => l.remove(), 420); this.ready = true;
+  },
+};
+addEventListener('load', () => UI.start());

@@ -1,0 +1,53 @@
+plugins { id 'com.android.application' }
+
+// Ad ids of the store build. As long as ids.properties is empty, Google's test ads are used.
+def ids = new Properties()
+def idFile = rootProject.file('ids.properties')
+if (idFile.exists()) idFile.withInputStream { ids.load(it) }
+def realAds = ['admob_app', 'admob_full', 'admob_reward'].every { ids[it] }
+
+// The game itself is the web project one folder up; it is copied into the app at build time.
+def web = tasks.register('copyWeb', Copy) {
+    into layout.buildDirectory.dir('web')
+    from(rootProject.file('..')) { include 'index.html', 'js/**', 'css/**', 'assets/**' }
+}
+
+android {
+    namespace 'com.aniias.danislingshot'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.aniias.danislingshot'   // cannot change any more after the first upload to Google Play
+        minSdk 24
+        targetSdk 36
+        versionCode ((System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int)
+        versionName '1.0.' + versionCode
+        buildConfigField 'String', 'AD_FULL', '"ca-app-pub-3940256099942544/1033173712"'      // Google's test units
+        buildConfigField 'String', 'AD_REWARD', '"ca-app-pub-3940256099942544/5224354917"'
+        manifestPlaceholders = [admobApp: 'ca-app-pub-3940256099942544~3347511713']
+    }
+    signingConfigs { test { storeFile rootProject.file('test.keystore'); storePassword 'danitest'; keyAlias 'test'; keyPassword 'danitest' } }   // for test builds only, never for the store
+    buildTypes {
+        debug { applicationIdSuffix '.test'; signingConfig signingConfigs.test }   // always test ads and the test shop
+        release {   // signed on its own, outside GitHub: the key is not in the project
+            if (realAds) {
+                buildConfigField 'String', 'AD_FULL', '"' + ids.admob_full + '"'
+                buildConfigField 'String', 'AD_REWARD', '"' + ids.admob_reward + '"'
+                manifestPlaceholders = [admobApp: ids.admob_app]
+            } else versionNameSuffix '-testads'
+        }
+    }
+    buildFeatures { buildConfig true }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    sourceSets { main { assets.srcDir layout.buildDirectory.dir('web') } }
+    androidResources { noCompress += ['webp', 'mp3'] }
+    lint { checkReleaseBuilds false; abortOnError false }
+}
+tasks.configureEach { if (name.startsWith('merge') && name.endsWith('Assets') || name.contains('Lint') || name.contains('lint')) dependsOn(web) }
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.13.0'
+    implementation 'androidx.activity:activity:1.10.1'
+    implementation 'com.google.android.gms:play-services-ads:24.4.0'
+    implementation 'com.google.android.ump:user-messaging-platform:3.2.0'
+    implementation 'com.android.billingclient:billing:8.3.0'
+}
