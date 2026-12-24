@@ -63,4 +63,15 @@ const PACKS = [   // ids must be the same as the products in the Play Console; p
 ];
 const DAILY = [{coins: 150}, {gems: 5}, {pw: 'triple'}, {coins: 400}, {pw: 'bomb'}, {gems: 12}, {coins: 1000, gems: 15}];
 const ADS = {from: 5, every: 2, gap: 150, freeMax: 3, freeGems: 6};   // forced ads: from level 5, after every 2nd level, never closer than 150 seconds
+const MISSIONS = {   // three of these every day; n grows a little with the level reached
+  kill: {n: 'Defeat # monsters', a: 40, i: 'mon/red'}, win: {n: 'Win # levels', a: 3, i: 'ui/hud_trophy'}, pop: {n: 'Shoot down # fireballs', a: 10, i: 'orb/red'},
+  skill: {n: "Use Dani's skill # times", a: 4, i: 'ui/i_armory'}, fever: {n: 'Start FEVER # times', a: 3, i: 'ui/power_bomb'}, combo: {n: 'Reach a combo of #', a: 15, i: 'ui/power_multi', max: 1}, three: {n: 'Win # levels with 3 stars', a: 2, i: 'ui/emblem_victory'},
+};
+const TROPHIES = [
+  {k: 'kill', n: 'Monster Hunter', d: 'Defeat # monsters', t: [100, 500, 2000, 8000], i: 'mon/green'}, {k: 'boss', n: 'Giant Slayer', d: 'Bosses defeated: #', t: [1, 5, 10, 25], i: 'mon/purple'},
+  {k: 'combo', n: 'Sharp Eye', d: 'Reach a combo of #', t: [15, 30, 60, 100], i: 'ui/power_multi'}, {k: 'pop', n: 'Sky Cleaner', d: 'Shoot down # fireballs', t: [25, 150, 600, 2000], i: 'orb/red'},
+  {k: 'fever', n: 'Hot Paws', d: 'Start FEVER # times', t: [5, 25, 100, 300], i: 'ui/power_bomb'}, {k: 'skill', n: 'Hero Time', d: "Use Dani's skill # times", t: [10, 50, 200, 600], i: 'hero/5'},
+  {k: 'stars', n: 'Star Collector', d: 'Own # stars', t: [15, 45, 90, 150], i: 'ui/emblem_victory'},
+];
+const TIPS = ['Match the colour: a right hit does five times the damage.', 'Bounce a stone off the side for a BANK SHOT bonus.', 'Fourteen right hits in a row start FEVER.', 'Fireballs can be shot out of the air.', 'Pull two slingshots at once with two fingers!', 'Tap Dani when his bar is full.', 'Six right hits make a boss stagger.'];
 if (typeof module !== 'undefined') module.exports = {EL, MON, ORDER, WORLDS, LEVELS, BOSS, HERO, COST, chainN, slingDmg, slingCd, heroHp, heroDmg, POW};

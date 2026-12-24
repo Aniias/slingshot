@@ -31,7 +31,9 @@ class Battle {
     this.cd = [0, 0, 0, 0]; this.jam = [0, 0, 0, 0]; this.combo = 0; this.best = 0; this.fever = 0; this.feverN = 0; this.charge = 0; this.score = 0; this.coins = 0; this.kills = 0; this.shotN = 0; this.hitN = 0;
     this.triple = 0; this.boost = 0; this.shield = 0; this.skill = null; this.wave = 0; this.boss = [];
     this.bossKeys = this.endless ? null : BOSS[this.L]; this.waves = this.endless ? 9999 : this.L < 3 ? 2 : this.L < 12 ? 3 : 4;
-    this.have = this.endless ? 4 : slingsAt(this.L); this.nextWave();
+    this.have = this.endless ? 4 : slingsAt(this.L);
+    this.plans = this.endless ? [] : Array.from({length: this.waves}, (_, i) => this.bossKeys && i === this.waves - 1 ? [] : planWave(this.L, Math.min(i, 4), this.waves, rngOf((o.seed ?? this.L * 7919 + 13) * 31 + i)));   // known beforehand, for the level card
+    this.nextWave();
   }
   get lv() {return this.endless ? 6 + this.wave * 1.6 : this.L}
   xs(i) {return 56 + 96 * i}
@@ -42,7 +44,7 @@ class Battle {
     if (last && (this.bossKeys || this.endless)) {
       const ks = this.bossKeys || [ORDER[Math.floor(this.R() * 8)]];
       ks.forEach((k, i) => this.addBoss(k, i, ks.length)); this.say('boss', {keys: ks});
-    } else {this.queue = planWave(Math.min(60, Math.round(this.lv)), Math.min(this.wave - 1, 4), this.waves, this.R); this.say('wave', {n: this.wave, of: this.endless ? 0 : this.waves, last})}
+    } else {this.queue = this.plans[this.wave - 1] || planWave(Math.min(60, Math.round(this.lv)), Math.min(this.wave - 1, 4), this.waves, this.R); this.say('wave', {n: this.wave, of: this.endless ? 0 : this.waves, last})}
   }
   add(k, x, y = -50, o = {}) {
     const d = MON[k], g = grow(this.lv), mini = o.mini ? .62 : 1, hp = d.hp * g * (o.mini ? .4 : 1);
@@ -52,7 +54,7 @@ class Battle {
     this.mon.push(m); return m;
   }
   addBoss(k, i, n) {
-    const m = this.add(k, n > 1 ? 110 + 180 * i : 200, -110); const duo = n > 1 ? .43 : 1;
+    const m = this.add(k, n > 1 ? 110 + 180 * i : 200, -110); const duo = n > 1 ? .33 : 1;
     m.boss = true; m.max = m.hp = (430 + 15 * Math.min(this.lv, 60)) * grow(this.lv) * duo * (this.L === 5 && !this.endless ? .8 : 1); m.r = n > 1 ? 52 : 64; m.h = (n > 1 ? 150 : 190) * (k === 'yellow' ? .8 : 1); m.arm = 0; m.tier = 2; m.need = null;
     m.pool = k === 'purple' || k === 'orange' || k === 'cyan' || k === 'lime' ? MON[k].need.slice() : [MON[k].need[0], (MON[k].need[0] + 1) % 4]; if (this.lv >= 40) m.pool = [0, 1, 2, 3];
     m.el = m.pool[0]; m.sw = 9; m.atk = 3.2; m.home = this.H * .24; m.side = i; m.duo = n > 1; m.stag = 0; this.boss.push(m); return m;

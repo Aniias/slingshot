@@ -1,7 +1,7 @@
 // Progress: kept in the browser's storage, and in the Android app a second copy in the app itself.
 const Save = {
   key: 'dani_slingshot_v3',
-  fresh: () => ({v: 3, n: 0, lvl: 1, stars: {}, coins: 200, gems: 10, sl: [1, 1, 1, 1], hero: 0, pw: {bomb: 2, triple: 2, boost: 2, shield: 2}, seen: {}, daily: {d: '', i: 0}, ads: {n: 0, t: 0, d: '', f: 0}, noAds: false, own: {}, tok: [], set: {mus: true, sfx: true, vib: true}, endless: 0, tut: 0}),
+  fresh: () => ({v: 3, n: 0, lvl: 1, stars: {}, coins: 200, gems: 10, sl: [1, 1, 1, 1], hero: 0, pw: {bomb: 2, triple: 2, boost: 2, shield: 2}, seen: {}, daily: {d: '', i: 0}, ads: {n: 0, t: 0, d: '', f: 0}, noAds: false, own: {}, tok: [], set: {mus: true, sfx: true, vib: true}, endless: 0, ms: {d: '', l: []}, st: {}, tr: {}}),
   load() {
     const read = t => {try {const o = JSON.parse(t); return o && o.v === 3 ? o : null} catch (e) {return null}};
     let a = null, b = null; try {a = read(localStorage.getItem(this.key))} catch (e) {} try {b = window.App ? read(App.loadText()) : null} catch (e) {}

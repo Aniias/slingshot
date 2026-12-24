@@ -86,7 +86,7 @@ for f in glob.glob(CUT + 'vfx/*.png'): save(load(f), 'fx/' + os.path.basename(f)
 # ---- interface
 for f in glob.glob(CUT + 'ui/*.png'):
     n = os.path.basename(f)[:-4]
-    if n in ('btn_orange', 'sling_pouch', 'modal_panel', 'hud_level_frame', 'hud_hp_frame', 'hud_currency_frame', 'btn_green', 'btn_red', 'hud_shield_badge') or n.startswith(('icon_', 'upg_')) or n in ('hud_trophy', 'power_crit', 'power_strike'): continue
+    if n in ('btn_orange', 'sling_pouch', 'modal_panel', 'hud_level_frame', 'hud_hp_frame', 'hud_currency_frame', 'btn_green', 'btn_red', 'hud_shield_badge') or n.startswith(('icon_', 'upg_')) or n in ('power_crit', 'power_strike'): continue
     a = np.array(load(f))
     if n.startswith(('hud', 'emblem')): a = unhalo(a, 120, 30, 30)
     if n == 'hud_coin': h, w = a.shape[:2]; y, x = np.mgrid[0:h, 0:w]; a[..., 3] = a[..., 3] * np.clip((1.0 - np.hypot((x - w * .5) / (w * .5), (y - h * .505) / (h * .5))) / .02, 0, 1)
@@ -100,7 +100,7 @@ def cells(f, names, cw, ch, y0, x0=0):
     n, lab, st, _ = cv2.connectedComponentsWithStats(m)
     big = sorted([st[i] for i in range(1, n) if st[i, 4] > 30000], key=lambda s: (round(s[1] / 400), s[0]))
     for s, name in zip(big, names):
-        if name in ('armory', 'monsters', 'shop', 'settings', 'back', 'pause'): save(fit(sh.crop((s[0], s[1], s[0] + s[2], s[1] + s[3])), 300), 'ui/i_' + name, 90)
+        if name in ('armory', 'monsters', 'shop', 'settings', 'back', 'pause', 'info', 'play', 'home'): save(fit(sh.crop((s[0], s[1], s[0] + s[2], s[1] + s[3])), 300), 'ui/i_' + name, 90)
     return len(big)
 print(cells('Gemini_Generated_Image_so2407so2407so24.png', ['play', 'armory', 'slingshots', 'monsters', 'shop', 'skills'], 0, 0, 0),
       cells('Gemini_Generated_Image_z8r7n7z8r7n7z8r7.png', ['settings', 'back', 'sound', 'menu', 'pause', 'home', 'retry', 'info'], 0, 0, 0))

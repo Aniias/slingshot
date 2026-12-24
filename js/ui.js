@@ -9,17 +9,49 @@ const UI = {
   modal(h, o = {}) {$('#modal').innerHTML = `<div class="veil"><div class="wr">${o.x ? '<button class="x" data-do="x">✕</button>' : ''}<div class="win">${h}</div></div></div>`; this.onx = o.x || null},
   shut() {$('#modal').innerHTML = ''; this.onx = null},
   toast(t) {const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(this.tt); this.tt = setTimeout(() => e.classList.remove('on'), 2100)},
-  go(k, ...a) {this.shut(); this.from = this.at; this.at = k; View.show = k === 'play'; if (k !== 'play') {View.run = false; this.hud(false); $('#fxl').innerHTML = ''; Music.set(k === 'home' ? 'menu' : 'world')} this[k](...a)},
+  go(k, ...a) {this.shut(); this.wipe(); this.from = this.at; this.at = k; View.show = k === 'play'; if (k !== 'play') {View.run = false; this.hud(false); $('#fxl').innerHTML = ''; Music.set(k === 'home' || k === 'title' ? 'menu' : 'world')} this[k](...a)},
   refresh() {if (this.at && this.at !== 'play' && !$('#modal').innerHTML) {const l = $('.list,.map'), y = l?.scrollTop; this[this.at](); const m = $('.list,.map'); if (m && y !== undefined) m.scrollTop = y}},
-  // ---------- home ----------
+  wipe() {const w = $('#wipe'); w.classList.remove('on'); void w.offsetWidth; w.classList.add('on')},
+  // ---------- start page and main menu ----------
+  sky() {return `<div class="rays"></div>${[0, 1, 2].map(i => `<div class="cloud" style="top:${[9, 25, 40][i]}%;animation-duration:${[46, 62, 38][i]}s;animation-delay:-${[10, 40, 22][i]}s;--z:${[1, .65, .8][i]}"></div>`).join('')}${Array.from({length: 14}, (_, i) => `<i class="spk" style="left:${(i * 37 + 8) % 100}%;animation-delay:-${i * .9}s;animation-duration:${7 + i % 5}s"></i>`).join('')}`},
+  logo: '<h1 class="logo"><b data-t="DANI">DANI</b><i data-t="SLINGSHOT">SLINGSHOT</i><em data-t="DEFENDERS">DEFENDERS</em></h1>',
+  title() {
+    this.screen(`<div class="ttl" data-do="enter">${this.sky()}<div class="tl">${this.logo}<p class="out">Guard the wall. Save the sky.</p></div>
+      <div class="cast">${this.im('mon/purple', 'c1')}${this.im('mon/orange', 'c2')}${this.im('mon/yellow', 'c3')}${this.im('mon/blue', 'c4')}${this.im('hero/' + Math.max(5, Save.d.hero), 'ch')}${this.im('mon/red', 'c5')}${this.im('mon/green', 'c6')}</div><div class="tap out">TAP TO START</div></div>`, 'home');
+  },
   home() {
-    const d = Save.d, up = this.canUp(), gift = d.daily.d !== this.day(), h = HERO[d.hero];
-    this.screen(`<div class="bar">${this.money()}<span style="flex:1"></span><button class="ico" data-go="settings">${this.im('ui/i_settings')}</button></div>
-      <h1 class="logo"><b data-t="DANI">DANI</b><i data-t="SLINGSHOT">SLINGSHOT</i><em data-t="DEFENDERS">DEFENDERS</em></h1>
-      <div class="stage">${this.im('mon/yellow', 'm" style="left:4%;top:6%;width:9rem;animation-duration:2.2s')}${this.im('mon/blue', 'm" style="right:3%;top:2%;animation-delay:-1s')}${this.im('mon/red', 'm" style="right:4%;bottom:8%;width:9.5rem;height:9.5rem;animation-delay:-2s')}${this.im('hero/' + d.hero, 'd')}<span class="rank out" style="font-size:2rem">${h.n}</span></div>
-      <div class="foot"><button class="btn big beat" data-go="map">PLAY</button><div class="row">
-      <button class="ico" data-go="army">${this.im('ui/i_armory')}${up ? '<span class="dot">!</span>' : ''}</button><button class="ico" data-go="shop">${this.im('ui/i_shop')}</button><button class="ico" data-go="beast">${this.im('ui/i_monsters')}</button><button class="ico" data-do="daily" style="position:relative">${this.im('ui/emblem_shop')}${gift ? '<span class="dot">1</span>' : ''}</button></div></div>`, 'home');
-    if (gift && d.lvl > 1 && !this.asked) {this.asked = 1; setTimeout(() => this.at === 'home' && this.daily(), 500)}
+    const d = Save.d, gift = d.daily.d !== this.day(), h = HERO[d.hero], L = Math.min(d.lvl, LEVELS), done = this.claims();
+    const it = (go, img, n, dot) => `<button class="dk" ${go}>${this.im(img, img.includes('/i_') ? 'rb' : '')}<span>${n}</span>${dot ? `<b class="dot">${dot}</b>` : ''}</button>`;
+    this.screen(`${this.sky()}<div class="bar">${this.money()}<span style="flex:1"></span><button class="ico" data-go="settings">${this.im('ui/i_settings')}</button></div>${this.logo}
+      <div class="stage">${this.im('mon/yellow', 'm" style="left:3%;top:10%;width:8.4rem;animation-duration:2.2s')}${this.im('mon/blue', 'm" style="right:3%;top:16%;width:8.4rem;animation-delay:-1s')}<button class="hs" data-go="army">${this.im('hero/' + d.hero, 'd')}</button><button class="rank" data-go="army"><b>${h.n}</b><span>Rank ${d.hero + 1} of 11</span></button></div>
+      <div class="foot"><button class="btn big beat" data-do="card" data-l="${L}"><span>${d.lvl > 1 ? 'PLAY' : 'START'}<small>Level ${L} · ${WORLDS[Math.floor((L - 1) / 10)].name}</small></span></button>
+      <div class="row"><button class="btn blue sml" data-go="map">ALL LEVELS</button><button class="btn vio sml ${d.lvl > 10 ? '' : 'off'}" data-do="endless">ENDLESS</button><button class="btn gold sml" data-do="help">HOW TO PLAY</button></div></div>
+      <div class="dock">${it('data-go="army"', 'ui/i_armory', 'Armory', this.canUp() ? '!' : '')}${it('data-go="shop"', 'ui/i_shop', 'Shop')}${it('data-go="quests"', 'ui/hud_trophy', 'Missions', done || '')}${it('data-do="daily"', 'ui/emblem_shop', 'Gift', gift ? 1 : '')}${it('data-go="beast"', 'ui/i_monsters', 'Monsters')}</div>`, 'home menu');
+    if (gift && d.lvl > 1 && !this.asked) {this.asked = 1; setTimeout(() => this.at === 'home' && !$('#modal').innerHTML && this.daily(), 700)}
+  },
+  card(L) {   // what waits in this level
+    const d = Save.d, w = Math.floor((L - 1) / 10), b = new Battle({level: L, slings: d.sl, hero: d.hero, H: 860}), ks = [...new Set(b.plans.flat().map(q => q.k))].sort((p, q) => ORDER.indexOf(p) - ORDER.indexOf(q)), bs = BOSS[L], s = d.stars[L] || 0, weak = d.sl.slice(0, slingsAt(L)).some(l => l < 1 + L / 6.5);
+    this.modal(`<div class="chead" style="background-image:linear-gradient(#0000 40%,#2a1530aa),url(${AS(`assets/bg/${WORLDS[w].bg}.webp`)})"><h2>Level ${L}</h2><span class="out">${WORLDS[w].name}</span></div>
+      <div class="bigst sm">${[0, 1, 2].map(i => `<span><span class="star ${i < s ? 'on' : ''}" style="display:block"></span></span>`).join('')}</div>
+      ${bs ? `<div class="bossr">${bs.map(k => this.im('mon/' + k)).join('')}<div><b>BOSS FIGHT</b>${bs.map(k => BOSSN[k]).join(' & ')}</div></div>` : ''}<div class="who">${ks.map(k => `<div>${this.im('mon/' + k)}<p>${MON[k].need.map(e => this.im('ui/' + ELI[e])).join('')}</p></div>`).join('')}</div>
+      <p>${b.waves} waves${L > 4 && weak ? ' · <b style="color:#c4321f">Tip: upgrade your slingshots first</b>' : ''}</p><button class="btn wide" style="min-height:6.4rem;font-size:3.2rem" data-do="fight" data-l="${L}">FIGHT!</button>${L > 4 && weak ? '<button class="btn gold wide sml" data-go="army">UPGRADE</button>' : ''}`, {x: () => this.shut()});
+  },
+  help(i = 0) {
+    const P = [['Pull and let go', this.im('orb/red') + this.im('sling/red2_full'), 'Put a finger on a slingshot, pull down, aim and let go. Stones bounce off the sides.'], ['Match the colours', EL.map((e, k) => `<span class="mt">${this.im('ui/' + ELI[k])}${this.im('mon/' + e)}</span>`).join(''), 'Fire beats red, ice beats blue, nature beats green, storm beats yellow.'],
+      ['Two-coloured monsters', this.im('ui/elem_fire') + this.im('mon/purple') + this.im('ui/elem_ice'), 'They need both colours, one after the other. The signs next to the bar show what is missing.'], ['Tap Dani!', this.im('hero/5'), 'Right hits fill his bar. When it is full, tap him for his special skill.'], ['Hold the wall', this.im('ui/hud_heart') + this.im('ui/power_shield') + this.im('ui/power_bomb'), 'When the red bar is empty, the wall falls. Powers at the sides help when it gets tight.']], [t, pic, x] = P[i];
+    this.modal(`<h2 style="font-size:3rem">${t}</h2><div class="hp2">${pic}</div><p style="min-height:6.4rem">${x}</p><div class="dots">${P.map((_, k) => `<s class="${k === i ? 'on' : ''}"></s>`).join('')}</div><div class="row" style="width:100%">${i ? `<button class="btn blue" data-do="help" data-i="${i - 1}">BACK</button>` : ''}<button class="btn" style="flex:1" data-do="${i < P.length - 1 ? 'help' : 'x'}" data-i="${i + 1}">${i < P.length - 1 ? 'NEXT' : 'GOT IT!'}</button></div>`, {x: () => this.shut()});
+  },
+  // ---------- missions and trophies ----------
+  daily3() {   // today's three missions
+    const d = Save.d, t = this.day(); if (d.ms.d !== t) {const R = rngOf([...t].reduce((a, c) => a * 31 + c.charCodeAt(0) | 0, 7)), ks = Object.keys(MISSIONS).filter(k => d.lvl > 5 || k !== 'pop'), l = []; while (l.length < 3) {const k = ks.splice(Math.floor(R() * ks.length), 1)[0], m = MISSIONS[k]; l.push({k, n: Math.round(m.a * (1 + Math.min(d.lvl, 40) * (k === 'kill' ? .04 : k === 'combo' ? .015 : .012))), p: 0, g: 0})} d.ms = {d: t, l}; Save.put()} return d.ms.l;
+  },
+  track(k, n, max) {const d = Save.d; d.st[k] = max ? Math.max(d.st[k] || 0, n) : (d.st[k] || 0) + n; for (const m of this.daily3()) if (m.k === k && m.p < m.n) {m.p = Math.min(m.n, max ? Math.max(m.p, n) : m.p + n); if (m.p >= m.n) {this.toast('Mission done: ' + MISSIONS[k].n.replace('#', m.n)); Sound.play('buy')}}},
+  have(k) {return k === 'stars' ? Save.stars() : Save.d.st[k] || 0},
+  claims() {return this.daily3().filter(m => m.p >= m.n && !m.g).length + TROPHIES.filter(t => {const i = Save.d.tr[t.k] || 0; return i < t.t.length && this.have(t.k) >= t.t[i]}).length},
+  quests() {
+    const pb = (p, n) => `<div class="pb"><i style="width:${Math.min(100, p / n * 100)}%"></i><span>${this.fmt(Math.min(p, n))} / ${this.fmt(n)}</span></div>`;
+    this.screen(`<div class="bar"><button class="ico" data-go="back">${this.im('ui/i_back')}</button><h2>Missions</h2>${this.money()}</div><div class="list quest"><div class="sec">Today</div>${this.daily3().map((m, i) => `<div class="card ${m.g ? 'dim' : ''}">${this.im(MISSIONS[m.k].i, 'pic')}<div><h3>${MISSIONS[m.k].n.replace('#', m.n)}</h3>${pb(m.p, m.n)}</div>${m.g ? '<h3 style="padding:0 1rem">DONE</h3>' : `<button class="btn sml ${m.p >= m.n ? 'beat' : 'off'}" data-do="cm" data-i="${i}">${this.im('ui/hud_gem')}4</button>`}</div>`).join('')}
+      <div class="sec">Trophies</div>${TROPHIES.map((t, j) => {const i = Save.d.tr[t.k] || 0, n = t.t[i], h = this.have(t.k); return `<div class="card">${this.im(t.i, 'pic')}<div><h3>${t.n}</h3><div class="pips" style="--c:#ffb21f">${t.t.map((_, q) => `<s class="${q < i ? 'on' : ''}"></s>`).join('')}</div>${n ? `<p>${t.d.replace('#', this.fmt(n))}</p>${pb(h, n)}` : '<p>All four won!</p>'}</div>${n ? `<button class="btn sml ${h >= n ? 'beat' : 'off'}" data-do="ct" data-i="${j}">${this.im('ui/hud_gem')}${5 * (i + 1)}</button>` : this.im('ui/hud_trophy', '" style="width:6rem')}</div>`}).join('')}</div>`);
   },
   day: (o = 0) => {const t = new Date(Date.now() + o * 864e5); return t.getFullYear() + '-' + (t.getMonth() + 1) + '-' + t.getDate()},
   gives(g) {return g.gems && g.coins ? [this.im('ui/hud_gem'), `${g.coins} + ${g.gems}`] : g.coins ? [this.im('ui/hud_coin'), this.fmt(g.coins)] : g.gems ? [this.im('ui/hud_gem'), g.gems] : [this.im('ui/' + POW[g.pw].i), 'x1']},
@@ -73,20 +105,20 @@ const UI = {
   warn(ks) {this.put2(`<div class="warn"><b>BOSS!</b><small>${ks.map(k => BOSSN[k]).join(' & ')}</small></div>`, 2300)},
   skill(h) {this.put2(`<div class="cut">${this.im('hero/' + Save.d.hero)}<b>${h.s}!</b></div>`, 850)},
   meet(k) {const m = MON[k]; View.run = false; View.drags.clear(); this.modal(`<h2>New Monster!</h2>${this.im('mon/' + k, 'emb')}<h3 style="font-size:2.7rem">${m.name}</h3><div class="row">${m.need.map(e => `<span class="row" style="gap:.4rem;font:400 1.9rem Lilita">${this.im('ui/' + ELI[e], '" style="width:5rem')}${ELN[e]}</span>`).join('')}</div><p>${m.tip}</p><button class="btn gold wide" data-do="resume">GOT IT!</button>`)},
-  pause() {if (!View.run) return; View.run = false; View.drags.clear(); this.modal(`<h2>Paused</h2><button class="btn wide" data-do="resume">RESUME</button><button class="btn gold wide" data-do="retry">START AGAIN</button>${this.toggles()}<button class="btn red wide" data-do="quit">LEAVE LEVEL</button>`, {x: () => this.resume()})},
+  pause() {if (!View.run) return; View.run = false; View.drags.clear(); this.modal(`<h2>Paused</h2><button class="btn wide" data-do="resume">RESUME</button><button class="btn gold wide" data-do="retry">START AGAIN</button>${this.toggles()}<div class="row" style="width:100%"><button class="btn red" style="flex:1" data-do="quit">LEVELS</button><button class="btn blue" style="flex:1" data-do="home">MAIN MENU</button></div>`, {x: () => this.resume()})},
   resume() {this.shut(); View.run = true; View.acc = 0},
   over(b) {b.on === 'win' ? this.won(b) : this.lost(b)},
   won(b) {
     const d = Save.d, L = b.L, first = L === d.lvl, old = d.stars[L] || 0, gain = Math.max(0, b.stars - old), g = gain + (first && BOSS[L] ? 8 : 0), c = Math.round((b.coins + 60 + L * 14 + 20 * b.stars) * (first ? 1 : .6));
-    d.stars[L] = Math.max(old, b.stars); if (first) d.lvl = Math.min(LEVELS + 1, L + 1); d.ads.n++; Save.give({coins: c, gems: g}); this.prize = c; const up = this.canUp();
+    d.stars[L] = Math.max(old, b.stars); if (first) d.lvl = Math.min(LEVELS + 1, L + 1); d.ads.n++; this.track('win', 1); if (b.stars === 3) this.track('three', 1); Save.give({coins: c, gems: g}); this.prize = c; const up = this.canUp();
     this.modal(`<h2>${first && BOSS[L] ? 'Boss Defeated!' : 'Victory!'}</h2><div class="bigst">${[0, 1, 2].map(i => `<span><span class="star ${i < b.stars ? 'on' : ''}" style="display:block;animation-delay:${.25 + i * .3}s"></span></span>`).join('')}</div>${this.im('ui/emblem_victory', 'emb')}<div class="loot"><span>${this.im('ui/hud_coin')}<span id="lc">0</span></span>${g ? `<span>${this.im('ui/hud_gem')}${g}</span>` : ''}</div><p>Score ${this.fmt(b.score)} · Best combo x${b.best} · ${Math.round(b.hitN / Math.max(1, b.shotN) * 100)}% hits</p>
-      <button class="btn vio wide" data-do="double">▶ WATCH AD: COINS x2</button><button class="btn wide" data-do="next">${L < LEVELS ? 'NEXT LEVEL' : 'THE END. MORE SOON!'}</button><div class="row"><button class="btn gold sml" data-do="toarmy">UPGRADE${up ? ' !' : ''}</button><button class="btn blue sml" data-do="tomap">MAP</button></div>`);
+      <button class="btn vio wide" data-do="double">▶ WATCH AD: COINS x2</button><button class="btn wide" data-do="next">${L < LEVELS ? 'NEXT LEVEL' : 'THE END. MORE SOON!'}</button><div class="row"><button class="btn gold sml" data-do="toarmy">UPGRADE${up ? ' !' : ''}</button><button class="btn blue sml" data-do="tomap">LEVELS</button><button class="btn vio sml" data-do="tohome">MENU</button></div>`);
     for (let i = 0; i < b.stars; i++) setTimeout(() => Sound.play('star', i), 450 + i * 300); const t0 = performance.now(), f = t => {const e = $('#lc'); if (!e) return; const q = Math.min(1, (t - t0) / 900); e.textContent = this.fmt(c * q); if (q < 1) requestAnimationFrame(f)}; requestAnimationFrame(f);
   },
   lost(b) {
     const d = Save.d, c = Math.round(b.coins * (b.endless ? 1 : .5)); this.lossC = c; const rec = b.endless && b.wave - 1 > d.endless; const r = this.revived;
     this.modal(`<h2>${b.endless ? 'Wave ' + b.wave : 'The wall fell!'}</h2>${this.im('ui/emblem_gameover', 'emb')}<p>${rec ? 'New record! ' : ''}Score ${this.fmt(b.score)}</p>${b.endless ? '' : `<p>${this.tipFor()}</p>`}
-      ${r.ad ? '' : '<button class="btn vio wide" data-do="revad">▶ WATCH AD: STAND UP</button>'}${r.gem ? '' : `<button class="btn blue wide" data-do="revgem">STAND UP FOR ${this.im('ui/hud_gem')} 10</button>`}<button class="btn wide" data-do="giveup" data-to="retry">TRY AGAIN</button><div class="row"><button class="btn gold sml" data-do="giveup" data-to="army">UPGRADE${this.canUp() ? ' !' : ''}</button><button class="btn blue sml" data-do="giveup" data-to="map">MAP</button></div>`);
+      ${r.ad ? '' : '<button class="btn vio wide" data-do="revad">▶ WATCH AD: STAND UP</button>'}${r.gem ? '' : `<button class="btn blue wide" data-do="revgem">STAND UP FOR ${this.im('ui/hud_gem')} 10</button>`}<button class="btn wide" data-do="giveup" data-to="retry">TRY AGAIN</button><div class="row"><button class="btn gold sml" data-do="giveup" data-to="army">UPGRADE${this.canUp() ? ' !' : ''}</button><button class="btn blue sml" data-do="giveup" data-to="map">LEVELS</button><button class="btn vio sml" data-do="giveup" data-to="home">MENU</button></div>`);
   },
   tipFor() {const b = View.b, l = Math.min(...b.sl.slice(0, b.have)), i = b.sl.indexOf(l); return this.canUp() ? 'You can afford an upgrade. It will help!' : ['Match the colour: right hits do five times the damage.', `Your ${ELN[i]} slingshot is the weakest. Upgrade it next.`, 'Fourteen right hits in a row start FEVER.', 'Shoot the fireballs out of the air.'][Math.floor(Math.random() * 4)]},
   stand() {this.shut(); View.b.revive(); View.run = true; View.endT = 0},
@@ -120,13 +152,16 @@ const UI = {
   beast() {const s = Save.d.seen; this.screen(`<div class="bar"><button class="ico" data-go="back">${this.im('ui/i_back')}</button><h2>Monsters</h2></div><div class="list">${ORDER.map(k => {const m = MON[k], ok = s[k]; return `<div class="card ${ok ? '' : 'dim'}" style="grid-template-columns:10rem 1fr">${this.im('mon/' + k, 'pic" style="width:10rem;height:10rem;' + (ok ? '' : 'filter:brightness(0) opacity(.6)'))}<div><h3>${ok ? m.name : '???'}</h3><div class="row" style="justify-content:start;gap:.4rem;margin:.4rem 0">${ok ? m.need.map(e => this.im('ui/' + ELI[e], '" style="width:3.6rem')).join('') : ''}</div><p>${ok ? m.tip : 'You have not met this one yet.'}</p></div></div>`}).join('')}</div>`, 'beast')},
   // ---------- settings ----------
   toggles() {const s = Save.d.set; return [['mus', 'Music'], ['sfx', 'Sounds'], ['vib', 'Vibration']].map(([k, n]) => `<div class="sw">${n}<button class="tg ${s[k] ? 'on' : ''}" data-tg="${k}" aria-label="${n}"></button></div>`).join('')},
-  settings() {this.modal(`<h2>Settings</h2>${this.toggles()}<button class="btn blue wide sml" data-do="policy">PRIVACY POLICY</button>${Native.privacyNeeded() ? '<button class="btn blue wide sml" data-do="adpriv">AD PRIVACY</button>' : ''}<button class="lk2" data-do="wipe">Delete my progress</button><p style="font-size:1.2rem">Dani: Slingshot Defenders<br>by ANIAS · theaniastudio@gmail.com</p>`, {x: () => this.shut()})},
+  settings() {this.modal(`<h2>Settings</h2>${this.toggles()}<button class="btn blue wide sml" data-do="help">HOW TO PLAY</button><button class="btn blue wide sml" data-do="policy">PRIVACY POLICY</button>${Native.privacyNeeded() ? '<button class="btn blue wide sml" data-do="adpriv">AD PRIVACY</button>' : ''}<button class="lk2" data-do="wipe">Delete my progress</button><p style="font-size:1.2rem">Dani: Slingshot Defenders<br>by ANIAS · theaniastudio@gmail.com</p>`, {x: () => this.shut()})},
   back() {   // the phone's back button: true when the page used it
-    if (this.at === 'play') {if (View.run) this.pause(); else if ($('#modal').innerHTML && this.onx) this.onx(); return true} if ($('#modal').innerHTML) {if (this.onx) this.onx(); return true} if (this.at !== 'home') {this.go(this.at === 'map' ? 'home' : this.from === 'map' || this.from === 'play' ? 'map' : 'home'); return true} return false;
+    if (this.at === 'play') {if (View.run) this.pause(); else if ($('#modal').innerHTML && this.onx) this.onx(); return true} if ($('#modal').innerHTML) {if (this.onx) this.onx(); return true} if (this.at !== 'home' && this.at !== 'title') {this.go(this.at === 'map' ? 'home' : this.from === 'map' || this.from === 'play' ? 'map' : 'home'); return true} return false;
   },
   acts: {
+    enter() {UI.go('home')}, card(e) {UI.card(+e.dataset.l)}, fight(e) {UI.go('play', +e.dataset.l)}, help(e) {UI.help(+e.dataset.i || 0)}, home() {Save.put(); UI.go('home')},
+    cm(e) {const m = UI.daily3()[+e.dataset.i]; if (m.g || m.p < m.n) {Sound.play('no'); UI.toast('Not finished yet.'); return} m.g = 1; Save.give({gems: 4}); Sound.play('buy'); UI.refresh()},
+    ct(e) {const t = TROPHIES[+e.dataset.i], i = Save.d.tr[t.k] || 0; if (!t.t[i] || UI.have(t.k) < t.t[i]) {Sound.play('no'); UI.toast('Not finished yet.'); return} Save.d.tr[t.k] = i + 1; Save.give({gems: 5 * (i + 1)}); Sound.play('win'); UI.refresh()},
     x() {UI.onx?.()}, daily() {UI.daily()}, take() {UI.take()}, pause() {UI.pause()}, resume() {UI.resume()}, policy() {Native.policy()}, adpriv() {Native.privacy()},
-    retry() {const c = UI.cur; UI.go('play', c.L, c.endless)}, quit() {UI.go('map')}, tomap() {UI.after('map')}, toarmy() {UI.after('army')},
+    retry() {const c = UI.cur; UI.go('play', c.L, c.endless)}, quit() {Save.put(); UI.go('map')}, tomap() {UI.after('map')}, toarmy() {UI.after('army')}, tohome() {UI.after('home')},
     next() {UI.after(UI.cur.L < LEVELS ? 'play' : 'map', UI.cur.L + 1)},
     async double(e) {if (e.dataset.off) return; e.dataset.off = 1; if (await Native.ad('rewarded')) {Save.give({coins: UI.prize}); Sound.play('win'); UI.lastAd = Date.now(); const b = $('[data-do=double]'), l = $('#lc'); if (l) l.textContent = UI.fmt(UI.prize * 2); b?.remove()} else {delete e.dataset.off; UI.toast('No video ready. Try again in a moment.')}},
     async revad(e) {if (e.dataset.off) return; e.dataset.off = 1; if (await Native.ad('rewarded')) {UI.revived.ad = 1; UI.lastAd = Date.now(); UI.stand()} else {delete e.dataset.off; UI.toast('No video ready. Try again in a moment.')}},
@@ -142,14 +177,14 @@ const UI = {
   async after(k, ...a) {if (this.busy) return; this.busy = 1; await this.pauseAd(); this.busy = 0; this.go(k, ...a)},
   tap(e) {
     const t = e.target.closest('[data-go],[data-do],[data-lv],[data-up],[data-buy],[data-tg],[data-pw]'); if (!t) return; Sound.wake(); const D = t.dataset;
-    if (D.pw) return this.power(D.pw); if (D.lv) {if (+D.lv > Save.d.lvl) {Sound.play('no'); return} Sound.play('click'); return this.go('play', +D.lv)} if (D.up) return this.up(D.up); if (D.buy) {Sound.play('click'); return this.buy(D.buy)}
+    if (D.pw) return this.power(D.pw); if (D.lv) {if (+D.lv > Save.d.lvl) {Sound.play('no'); return} Sound.play('click'); return this.card(+D.lv)} if (D.up) return this.up(D.up); if (D.buy) {Sound.play('click'); return this.buy(D.buy)}
     if (D.tg) {const s = Save.d.set; s[D.tg] = !s[D.tg]; Save.put(); t.classList.toggle('on', s[D.tg]); Music.sync(); Sound.play('click'); return}
-    Sound.play(D.go === 'back' || D.do === 'x' ? 'back' : 'click'); if (D.go === 'settings') return this.settings(); if (D.go === 'back') return this.back(); if (D.go) {if (D.go !== this.at) this.go(D.go); return} this.acts[D.do](t);
+    Sound.play(D.go === 'back' || D.do === 'x' ? 'back' : 'click'); if (D.go === 'settings') return this.settings(); if (D.go === 'back') {this.shut(); return this.back()} if (D.go) {if (D.go !== this.at) this.go(D.go); return} this.acts[D.do](t);
   },
   async start() {
     document.addEventListener('click', e => this.tap(e)); document.addEventListener('contextmenu', e => e.preventDefault()); document.addEventListener('pointerdown', () => Sound.wake(), {once: true});
-    View.init(); const bar = $('#lbar'); await Promise.all([document.fonts.load('20px Lilita'), document.fonts.load('800 20px Nunito'), View.loadAll(f => bar.style.width = 6 + f * 94 + '%'), ...['bg/menu', 'hero/' + Save.d.hero].map(p => View.need(p).decode().catch(() => {}))]).catch(() => {});
-    this.go('home'); if (Save.d.lvl === 1) this.go('play', 1); const l = $('#load'); l.style.opacity = 0; setTimeout(() => l.remove(), 420); this.ready = true;
+    $('#tip').textContent = TIPS[Math.floor(Math.random() * TIPS.length)]; View.init(); const bar = $('#lbar'); await Promise.all([document.fonts.load('20px Lilita'), document.fonts.load('800 20px Nunito'), View.loadAll(f => bar.style.width = 6 + f * 94 + '%'), ...['bg/menu', 'hero/' + Save.d.hero].map(p => View.need(p).decode().catch(() => {}))]).catch(() => {});
+    this.go('title'); const l = $('#load'); l.style.opacity = 0; setTimeout(() => l.remove(), 420); this.ready = true;
   },
 };
 addEventListener('load', () => UI.start());

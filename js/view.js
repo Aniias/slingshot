@@ -19,7 +19,7 @@ const View = {
   },
   size() {
     const vw = innerWidth, vh = innerHeight, sh = document.getElementById('shell'); let w = vw, h = vh; if (w / h > .5625) w = Math.round(h * .5625); if (h / w > 2.35) h = Math.round(w * 2.35);
-    sh.style.width = w + 'px'; sh.style.height = h + 'px'; document.documentElement.style.fontSize = w / 40 + 'px'; sh.style.setProperty('--H', h + 'px'); const H = Math.round(W * h / w);
+    sh.style.width = w + 'px'; sh.style.height = h + 'px'; document.documentElement.style.fontSize = w / 40 + 'px'; sh.style.setProperty('--H', h + 'px'); sh.classList.toggle('short', h / w < 1.95); sh.style.setProperty('--k', Math.min(1, h / w / 2.1).toFixed(3)); const H = Math.round(W * h / w);
     const d = Math.min(devicePixelRatio || 1, 2.6, 1080 / w); if (this.cv.width !== Math.round(w * d) || this.cv.height !== Math.round(h * d)) {this.cv.width = Math.round(w * d); this.cv.height = Math.round(h * d); this.baked = {}} this.S = this.cv.width / W;
     this.full = H; this.H = this.b && this.show ? this.b.H : H; this.fitH();
   },
@@ -76,6 +76,8 @@ const View = {
   // ---------- what the battle tells ----------
   read() {
     const b = this.b, ev = b.ev; b.ev = []; const el = ELC, S = k => Sound.play(k);
+    for (const e of ev) {const k = {kill: 'kill', bossdead: 'boss', pop: 'pop', fever: 'fever', skill: 'skill'}[e.k]; if (k) UI.track(k, 1)}
+    if (b.combo > 2) UI.track('combo', b.combo, true);
     for (const e of ev) switch (e.k) {
       case 'fire': this.rec[e.i] = 1; Sound.play('fire', e.i); this.spray(e.x, e.y, el[e.i], 7, 130); this.heroHop = Math.max(this.heroHop, .5); break;
       case 'hit': Sound.play('hit', e.el); if (e.crit) {S('crit'); this.stopT = .045; this.jolt(6); this.pop(e.x + 24, e.y - 34, 'CRIT!', '#ffe14a', 22)} else this.jolt(2.6);
@@ -168,11 +170,12 @@ const View = {
     const tx = Math.min(24, w * .33), ty = -h * (l > 8 ? .74 : .87), jam = b.jam[n] > 0, cd = b.cd[n], ready = 1 - Math.max(0, cd) / ((b.cdMax && b.cdMax[n]) || .8);
     let px = 0, py = ty + 17; if (d) {px += d.dx * .62; py += Math.max(-6, d.dy * .62)} py -= wob * 15;
     const band = (sx, col, wd) => {c.strokeStyle = col; c.lineWidth = wd; c.lineCap = 'round'; c.beginPath(); c.moveTo(sx * tx, ty); c.quadraticCurveTo(sx * tx * .75 + px * .3, (ty + py) / 2 + (d ? 0 : 5), px + sx * 9, py + 2); c.stroke()};
-    if (!lock) {band(-1, '#3a2016', 5.6); band(-1, '#9a5b34', 3)} c.drawImage(i, -w / 2, -h, w, h); if (lock) {c.restore(); this.text('🔒', x, H - 58, 20, '#fff', .95); return} band(1, '#3a2016', 5.6); band(1, '#b06c40', 3);
+    if (!lock) {band(-1, '#3a2016', 5.6); band(-1, '#9a5b34', 3)} c.drawImage(i, -w / 2, -h, w, h); if (lock) {c.restore(); this.padlock(x, H - 56, n + 1); return} band(1, '#3a2016', 5.6); band(1, '#b06c40', 3);
     c.fillStyle = '#3a2016'; c.beginPath(); c.ellipse(px, py + 6, 14.5, 9.5, 0, 0, 7); c.fill(); c.fillStyle = '#7d4526'; c.beginPath(); c.ellipse(px, py + 5.5, 12.5, 7.5, 0, 0, 7); c.fill();
     const o = this.spr('orb/' + EL[n], 40); if (o && !jam) {const z = 31 * Math.pow(Math.max(0, Math.min(1, ready)), .6) * (1 + .05 * Math.sin(this.T * 5 + n)); if (z > 3) {const oh = n ? z : z * 1.35; if (ready >= 1) {c.globalAlpha = .7; const g = 62 + (d ? d.n * .3 : 0); c.drawImage(this.glow(ELC[n]), px - g / 2, py - g / 2, g, g)} c.globalAlpha = ready < 1 ? .75 : 1; c.drawImage(o, px - oh * o.u / 2, py + z / 2 - oh, oh * o.u, oh)}}
     c.restore(); if (jam) {this.zig(x - 22, H - 96, x + 22, H - 60, '#e4ff6b', 2.4); this.zig(x + 20, H - 98, x - 20, H - 50, '#ffffff', 1.6)}
   },
+  padlock(x, y, lv) {const c = this.c; c.lineWidth = 9; c.strokeStyle = '#2a1530'; c.beginPath(); c.arc(x, y - 8, 9, Math.PI, 0); c.stroke(); c.lineWidth = 4.5; c.strokeStyle = '#dfe6f2'; c.stroke(); c.fillStyle = '#2a1530'; c.beginPath(); c.roundRect(x - 17, y - 9, 34, 27, 8); c.fill(); c.fillStyle = '#ffc233'; c.beginPath(); c.roundRect(x - 14, y - 6, 28, 21, 6); c.fill(); this.text('LV ' + lv, x, y + 5, 11, '#fff')},
   zig(x, y, x2, y2, col, w) {const c = this.c, n = 7; c.strokeStyle = col; c.lineWidth = w; c.lineJoin = 'round'; c.beginPath(); c.moveTo(x, y); for (let i = 1; i < n; i++) c.lineTo(x + (x2 - x) * i / n + (Math.random() - .5) * 20, y + (y2 - y) * i / n + (Math.random() - .5) * 20); c.lineTo(x2, y2); c.stroke()},
   aim(d) {
     if (!d.ok) return; const c = this.c, b = this.b, v = this.dir(d); let x = b.xs(d.i), y = b.slingY, vx = v.x, vy = v.y, far = 300 + b.sl[d.i] * 45, hit = null; const col = b.canFire(d.i) ? ELC[d.i] : '#aeb4c0'; const off = this.T * 60 % 17;
@@ -185,7 +188,8 @@ const View = {
       const full = b.charge >= 100, hop = Math.sin(this.heroHop * Math.PI) * 9 + (full ? Math.abs(Math.sin(this.T * 5)) * 9 : 0), y = at.y - hop; const br = Math.sin(this.T * 2.6);
       if (full) {const z = 190 + 16 * Math.sin(this.T * 7); c.globalAlpha = .85; c.drawImage(this.glow('#ffd21f'), at.x - z / 2, y - h * .5 - z / 2, z, z); c.globalAlpha = 1}
       c.globalAlpha = .28; c.fillStyle = '#1a0d14'; c.beginPath(); c.ellipse(at.x, at.y - 2, 34, 7, 0, 0, 7); c.fill(); c.globalAlpha = 1; const flying = b.hero > 7, hh = b.hero === 7 ? h * .9 : h;
-      this.wavy(i, at.x, y - (flying ? 14 + br * 5 : 0), hh, br * (big ? .012 : .035), 1 - br * .012, 1 + br * .018); this.ringBar(at.x, at.y - 1, b.charge / 100, full); if (full && b.on === 'play') this.text('TAP ME!', at.x, y - hh - 12, 19 + Math.sin(this.T * 9) * 1.5, '#ffe14a');
+      let aim = 0; for (const d of this.drags.values()) if (d.ok) aim = this.dir(d).x; this.look = (this.look || 0) + (aim - (this.look || 0)) * .15;
+      this.wavy(i, at.x, y - (flying ? 14 + br * 5 : 0), hh, br * (big ? .012 : .035), 1 - br * .012, 1 + br * .018 - Math.abs(this.look) * .03, this.look * .16); this.ringBar(at.x, at.y - 1, b.charge / 100, full); if (full && b.on === 'play') this.text('TAP ME!', at.x, y - hh - 12, 19 + Math.sin(this.T * 9) * 1.5, '#ffe14a');
     } else {   // Dani on the move
       const t = K.t, w = h * 1.35; let x = 200, y = this.H * .4, a = 0;
       if (K.kind === 'fly') {const f = (t - .75) / 1.1; x = -60 + f * 520; y = 128 + Math.sin(f * 6) * 8; for (const q of K.hits) if (!q.done && t > q.at - .25) {const u = 1 - (q.at - t) / .25; c.fillStyle = '#33272f'; c.beginPath(); c.arc(q.m.x, 135 + (q.m.y - 135) * u * u, 9, 0, 7); c.fill()}}
