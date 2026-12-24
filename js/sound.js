@@ -57,6 +57,8 @@ const Sound = {
       lose() {[392, 349, 311, 233].forEach((f, i) => T(f, .5, {w: 'triangle', v: .18, at: i * .2, to: f * .94, r: 1}))},
       buy() {[660, 880, 1320].forEach((f, i) => T(f, .25, {w: 'triangle', v: .15, at: i * .07, r: 1})); N(.2, {f: 5000, v: .08, at: .1})},
       no() {T(200, .12, {w: 'square', v: .08}); T(150, .16, {w: 'square', v: .08, at: .1})},
+      throw() {N(.1, {f: 1800, to: 3200, v: .1}); T(520, .1, {w: 'triangle', v: .06, to: 820})},
+      heart() {T(62, .16, {v: .42, to: 44}); T(58, .18, {v: .34, to: 40, at: .2})},
       wave() {T(294, .3, {w: 'sawtooth', v: .08, r: 1}); T(440, .5, {w: 'sawtooth', v: .08, at: .16, r: 1})},
     })[k]?.();
   },

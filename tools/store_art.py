@@ -2,7 +2,7 @@
 import sys, os
 from playwright.sync_api import sync_playwright
 raw = os.path.abspath(sys.argv[1]); here = 'file://' + os.path.abspath('.') + '/'
-CAP = [(1, 'Pull, aim,<br>LET GO!', '#ff9d3c,#d8432c'), (2, 'Beat giant<br>BOSSES!', '#8b2fc9,#3a1370'), (3, 'Call in<br>SKY ACE DANI!', '#2fa36b,#0f4a4a'), (4, 'Catch the<br>FEVER!', '#ff5aa8,#7a2fd0'), (5, 'Upgrade your<br>HERO!', '#ffb21f,#d85a12'), (6, '50 levels,<br>5 WORLDS!', '#3aa0e8,#1c3f9a'), (7, 'Become<br>COSMIC!', '#6a4be0,#c0348a'), (8, 'Match their<br>COLOURS!', '#e0487a,#5a1f6a')]
+CAP = [(1, 'Pull, aim,<br>LET GO!', '#ff9d3c,#d8432c'), (2, 'Beat giant<br>BOSSES!', '#8b2fc9,#3a1370'), (3, 'Dani fights<br>BESIDE YOU!', '#2fa36b,#0f4a4a'), (4, 'Catch the<br>FEVER!', '#ff5aa8,#7a2fd0'), (5, 'Upgrade your<br>HERO!', '#ffb21f,#d85a12'), (6, '200 levels,<br>10 WORLDS!', '#3aa0e8,#1c3f9a'), (7, 'Choose your<br>GIFT!', '#6a4be0,#c0348a'), (8, 'Save the<br>KITTENS!', '#e0487a,#5a1f6a')]
 F = f"<style>@font-face{{font-family:Lilita;src:url({here}assets/fonts/lilita-one-latin-400-normal.woff2)}}*{{margin:0;box-sizing:border-box}}h1{{font:400 118px/1.02 Lilita;color:#fff;-webkit-text-stroke:24px #2a1530;paint-order:stroke;text-align:center}}</style>"
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox', '--allow-file-access-from-files']); pg = b.new_page(viewport={'width': 1080, 'height': 1920})

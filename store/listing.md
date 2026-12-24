@@ -18,14 +18,15 @@ FOUR SLINGSHOTS, FOUR TRICKS
 • Storm jumps from monster to monster
 Each one has 10 looks, from a plain stick to a golden phoenix.
 
-WATCH DANI GROW
-He starts with bare paws. Then come the wooden sword, the knight's armour, the golden horse, a home-made plane, a starfighter and more. New looks bring new skills: Claw Fury, Blade Dash, Royal Charge, Bombing Run and Cosmic Nova.
+DANI FIGHTS BESIDE YOU
+He starts with bare paws and a ball of yarn. Then come the wooden sword, the knight's armour, the golden horse, a home-made plane, a starfighter and more. Every rank makes him hit harder, faster and more monsters at once, and new looks bring new skills: Claw Fury, Blade Dash, Royal Charge, Bombing Run and Cosmic Nova.
 
-50 LEVELS, 5 WORLDS, 10 BOSS FIGHTS
-• Sunny Meadow, Golden Hills, Whisper Forest, Aurora Night, Fire & Ice Peaks
-• 8 kinds of monsters. Some need two colours, some split, some jam your slingshots
-• Bosses that change colour in the middle of the fight
-• Endless mode for your best score
+200 LEVELS, 10 WORLDS, 40 BOSS FIGHTS
+• Seven kinds of levels: battles, rushes, hordes, strong wind, treasure hunts, kitten rescues and giant bosses
+• 14 monsters: bombs that blow up their friends, phantoms that fade away, golems that grow their shell back, geckos that change colour
+• Choose one of three gifts in the middle of a fight, so no two tries are the same
+• Colour tricks: ice then storm makes SHATTER, fire then nature makes WILDFIRE
+• Endless mode for your best score, daily missions and trophies
 
 EASY TO START
 • One finger is enough
