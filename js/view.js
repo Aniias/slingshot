@@ -6,7 +6,7 @@ const View = {
     for (const k of ['red', 'purple']) for (let i = 1; i < 6; i++) f.push(`mon/${k}_${i}`);
     for (const k of EL) f.push('orb/' + k); f.push('fx/explosions', 'fx/enemy_primary', 'fx/enemy_hybrid', 'fx/aim_sheet', 'ui/hud_coin', ...ELI.map(e => 'ui/' + e), 'ui/hud_shield_badge0'.replace('hud_shield_badge0', 'power_shield')); return f;
   },
-  need(p) {let i = this.img[p]; if (!i) {i = this.img[p] = new Image(); i.src = `assets/${p}.webp`; i.decode?.().then(() => {i.ok = true}, () => {})} if (!i.ok && i.complete && i.naturalWidth) i.ok = true; return i},
+  need(p) {let i = this.img[p]; if (!i) {i = this.img[p] = new Image(); i.src = AS(`assets/${p}.webp`); i.decode?.().then(() => {i.ok = true}, () => {})} if (!i.ok && i.complete && i.naturalWidth) i.ok = true; return i},
   loadAll(cb) {const l = this.files(); let n = 0; return Promise.all(l.map(p => {const i = this.need(p); return i.decode().catch(() => {}).then(() => {i.ok = !!i.naturalWidth; cb?.(++n / l.length)})}))},
   init() {
     this.cv = document.getElementById('cv'); this.c = this.cv.getContext('2d', {alpha: false}); this.size(); addEventListener('resize', () => this.size());

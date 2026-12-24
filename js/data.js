@@ -1,4 +1,5 @@
 // All numbers of the game in one place.
+const AS = p => globalThis.PACK?.[p] || p;   // the web preview carries its pictures in one file
 const EL = ['red', 'blue', 'green', 'yellow'];
 const ELN = ['Fire', 'Ice', 'Nature', 'Storm'];
 const ELC = ['#ff5a2c', '#46b8ff', '#58d64a', '#ffd21f'];

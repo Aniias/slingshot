@@ -2,7 +2,7 @@
 const $ = s => document.querySelector(s);
 const UI = {
   at: '', cur: null, lastAd: 0, revived: {},
-  im: (n, c = '') => `<img src="assets/${n}.webp" class="${c}" alt="" draggable="false">`,
+  im: (n, c = '') => `<img src="${AS(`assets/${n}.webp`)}" class="${c}" alt="" draggable="false">`,
   fmt: n => Math.round(n).toLocaleString('en-US'),
   money() {const d = Save.d; return `<button class="pill" data-go="shop">${this.im('ui/hud_coin')}<span class="cn">${this.fmt(d.coins)}</span></button><button class="pill" data-go="shop">${this.im('ui/hud_gem')}<span class="gn">${this.fmt(d.gems)}</span></button>`},
   screen(h, cls = '') {const s = $('#screen'); s.innerHTML = `<div class="scr ${cls}">${h}</div>`},
@@ -34,7 +34,7 @@ const UI = {
     let h = ''; for (let w = 4; w >= 0; w--) {
       const lock = d.lvl <= w * 10; let p = '', q = ''; for (let i = 0; i < 10; i++) {const a = pos(i), L = w * 10 + i + 1; q += `${i ? 'L' : 'M'}${a.x} ${a.y}`; const bs = BOSS[L], s = d.stars[L] || 0, st = L === d.lvl ? 'cu' : L < d.lvl ? 'dn' : 'lk';
         p += `<button class="nd ${st} ${bs ? 'bs' : ''}" style="left:${a.x}rem;top:${a.y}rem" data-lv="${L}">${bs ? this.im('mon/' + bs[0]) + `<span>${L}</span>` : L}${L === d.lvl ? this.im('hero/' + d.hero, 'me') : ''}${L < d.lvl ? `<span class="st">${[1, 2, 3].map(k => `<span class="star ${k <= s ? 'on' : ''}"></span>`).join('')}</span>` : ''}</button>`}
-      h += `<div class="wd ${lock ? 'lock' : ''}" style="background-image:url(assets/bg/${WORLDS[w].bg}.webp)"><svg viewBox="0 0 40 72" preserveAspectRatio="none"><path d="${q}" fill="none" stroke="#2a1530" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/><path d="${q}" fill="none" stroke="#fff3d6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray=".1 2.1"/></svg>${p}<h3 class="out">${w + 1}. ${WORLDS[w].name}</h3></div>`;
+      h += `<div class="wd ${lock ? 'lock' : ''}" style="background-image:url(${AS(`assets/bg/${WORLDS[w].bg}.webp`)})"><svg viewBox="0 0 40 72" preserveAspectRatio="none"><path d="${q}" fill="none" stroke="#2a1530" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/><path d="${q}" fill="none" stroke="#fff3d6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray=".1 2.1"/></svg>${p}<h3 class="out">${w + 1}. ${WORLDS[w].name}</h3></div>`;
     }
     const e = d.lvl > 10; this.screen(`<div class="bar" style="background:linear-gradient(#1c1230,#1c1230cc)"><button class="ico" data-go="home">${this.im('ui/i_back')}</button><h2>★ ${Save.stars()}<span style="font-size:1.8rem">/150</span></h2>${this.money()}</div><div class="map">${h}</div><div style="position:absolute;right:1rem;top:calc(8rem + env(safe-area-inset-top));z-index:4;display:grid;gap:1rem;justify-items:end"><button class="btn vio sml ${e ? '' : 'off'}" data-do="endless">ENDLESS${e ? `<small>best ${d.endless}</small>` : '<small>after level 10</small>'}</button></div>`);
     const c = $('.nd.cu') || $('.nd'), m = $('.map'); if (c) m.scrollTop = c.closest('.wd').offsetTop + c.offsetTop - m.clientHeight * .58;
@@ -61,7 +61,7 @@ const UI = {
     this.put('sc', b.score, v => q.sc.textContent = this.fmt(v)); this.put('wv', b.wave, v => {q.wv.forEach((s, i) => {s.classList.toggle('on', i < v - 1); s.classList.toggle('now', i === v - 1)}); if (q.wn) q.wn.textContent = 'WAVE ' + v});
     this.put('fv', Math.round((b.fever > 0 ? b.fever / 6 : b.feverN / 14) * 50), v => q.fv.style.width = v * 2 + '%');
     this.put('bs', b.boss.map(m => m.id).join(), v => {q.boss.hidden = !v; if (v) q.boss.querySelector('.tag').textContent = b.boss.map(m => BOSSN[m.k]).join(' & ')}); $('#hud .sub').style.visibility = b.boss.length ? 'hidden' : '';
-    if (b.boss.length) {const hp = b.boss.reduce((a, m) => a + Math.max(0, m.hp), 0), mx = b.boss.reduce((a, m) => a + m.max, 0); this.put('bh', Math.round(hp / mx * 200), v => q.boss.querySelector('i').style.width = `calc(${v / 2}% - .4rem)`); this.put('be', b.boss[0].el, v => q.boss.querySelector('img').src = `assets/ui/${ELI[v]}.webp`)}
+    if (b.boss.length) {const hp = b.boss.reduce((a, m) => a + Math.max(0, m.hp), 0), mx = b.boss.reduce((a, m) => a + m.max, 0); this.put('bh', Math.round(hp / mx * 200), v => q.boss.querySelector('i').style.width = `calc(${v / 2}% - .4rem)`); this.put('be', b.boss[0].el, v => q.boss.querySelector('img').src = AS(`assets/ui/${ELI[v]}.webp`))}
     const t = [0, Math.ceil(b.triple), Math.ceil(b.boost), b.shield]; this.put('pt', t.join(), () => this.pwUp(t));
   },
   pwUp(t = [0, 0, 0, 0]) {Object.keys(POW).forEach((k, i) => {const e = this.q.pw[i], n = Save.d.pw[k], s = e.querySelector('.dot'); e.classList.toggle('live', t[i] > 0); e.classList.toggle('off', !n && !t[i]); s.textContent = t[i] > 0 ? t[i] + (k === 'shield' ? '' : 's') : n || '+'; s.classList.toggle('z', !n && !t[i])})},
