@@ -23,6 +23,6 @@ adb shell input swipe 200 1000 215 1110 400; sleep 1; shot 6_shot; page 'JSON.st
 page '(async()=>{let n=0;const t=performance.now();await new Promise(r=>{const f=()=>{n++;performance.now()-t>4000?r():requestAnimationFrame(f)};f()});return "frames per second "+(n/4)})()'
 adb shell input keyevent 4; sleep 2; shot 7_back; page 'UI.at+" running "+View.run'
 page 'window.__r="open";Native.ad("rewarded").then(x=>window.__r="closed "+x);"ad asked"'; sleep 12; shot 8_ad; adb shell input keyevent 4; sleep 4; page 'window.__r'
-page 'UI.go("shop"),1'; sleep 3; page 'const g0=Save.d.gems;UI.buy("gems_small").then(()=>window.__g=Save.d.gems-g0);1'; sleep 2; page 'window.__g'; shot 9_shop
+page 'UI.go("shop"),1'; sleep 3; page 'const g0=Save.d.gems;UI.buy("gems_small").then(()=>window.__g=Save.d.gems-g0);1'; sleep 2; page 'window.__g'; sleep 6; shot 9_shop; page 'window.__r+" at "+UI.at'; page 'UI.go("army"),1'; sleep 6; shot a_army
 cp /tmp/live.txt /tmp/all.txt; kill %1 %2; grep -E "ANR in|aniias|danislingshot|FATAL|AndroidRuntime|DEBUG   |lowmemory|lmkd|Killing" /tmp/all.txt | head -120 >> shots/log.txt; gzip -c /tmp/all.txt > shots/all.txt.gz
 true
