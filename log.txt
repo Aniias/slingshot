@@ -1,0 +1,139 @@
+5545
+    topResumedActivity=ActivityRecord{b181028 u0 com.aniias.danislingshot.test/com.aniias.danislingshot.MainActivity t8}
+      state=RESUMED delayedResume=false finishing=false
+  Resumed activities in task display areas (from top to bottom):
+"{\"ua\":\"Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Mobile Safari/537.36\",\"w\":412,\"h\":824,\"dpr\":1.3125,\"app\":true,\"ready\":true,\"at\":\"title\"}"
+573
+"[12,573]"
+1
+1
+"{\"shots\":1,\"hp\":180,\"mon\":1}"
+"frames per second 1.5"
+"play running false"
+"ad asked"
+"closed true"
+1
+1
+80
+"closed true at shop"
+1
+12-25 00:36:50.106  1086  1086 D CarrierSvcBindHelper: onPackageAdded: com.aniias.danislingshot.test
+12-25 00:36:50.114   866   866 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: com.aniias.danislingshot.test, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+12-25 00:36:50.124   533   836 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10192, mPackageName='com.aniias.danislingshot.test, mAppProcessToken='null'}
+12-25 00:36:50.132   533   533 V GameManagerService: Package configuration not found for com.aniias.danislingshot.test
+12-25 00:36:50.154  1716  1716 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.aniias.danislingshot.test], userId:[0], reason:[package is added.].
+12-25 00:36:50.234  1086  1380 D ImsResolver: maybeAddedImsService, packageName: com.aniias.danislingshot.test
+12-25 00:36:50.253  1086  1086 D CarrierSvcBindHelper: onPackageModified: com.aniias.danislingshot.test
+12-25 00:36:50.287   533  2159 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.aniias.danislingshot.test/com.aniias.danislingshot.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-25 00:36:50.322   533   562 I ActivityManager: Start proc 5545:com.aniias.danislingshot.test/u0a192 for next-top-activity {com.aniias.danislingshot.test/com.aniias.danislingshot.MainActivity}
+12-25 00:36:50.323  1716  1716 I AiAiEcho: AppFetcherImpl onPackageChanged com.aniias.danislingshot.test.
+12-25 00:36:50.349  1716  3373 I AiAiEcho: AppIndexer Package:[com.aniias.danislingshot.test] UserProfile:[0] Enabled:[true].
+12-25 00:36:50.349  1716  3373 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.aniias.danislingshot.test], userId:[0], reason:[package is updated.].
+12-25 00:36:50.372  1086  1380 D ImsResolver: maybeAddedImsService, packageName: com.aniias.danislingshot.test
+12-25 00:36:50.404   533   940 D CoreBackPreview: Window{bcc5992 u0 Splash Screen com.aniias.danislingshot.test}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@93bcd51, mPriority=0, mIsAnimationCallback=false}
+12-25 00:36:50.515  5545  5545 W ziparchive: Unable to open '/data/app/~~1iCR0uYPdG81HyFuOSSKGQ==/com.aniias.danislingshot.test-uhIMy5X5zYyGBoi3xyMAiQ==/base.dm': No such file or directory
+12-25 00:36:50.515  5545  5545 W ziparchive: Unable to open '/data/app/~~1iCR0uYPdG81HyFuOSSKGQ==/com.aniias.danislingshot.test-uhIMy5X5zYyGBoi3xyMAiQ==/base.dm': No such file or directory
+12-25 00:36:50.523   533   550 V WindowManager:     info={id=8 t=CHANGE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CHANGE f=TRANSLUCENT|FLAG_IS_SYSTEM_WINDOW p=WCT{RemoteToken{7a4371b Display{#0 state=ON size=540x1140 ROTATION_0}}} leash=Surface(name=WindowToken{a7152f type=2024 android.os.BinderProxy@fcc270e})/@0x3001cd8 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 540, 1140) d=0},{null m=CHANGE f=TRANSLUCENT|FLAG_IS_SYSTEM_WINDOW p=WCT{RemoteToken{7a4371b Display{#0 state=ON size=540x1140 ROTATION_0}}} leash=Surface(name=WindowToken{16afe9d type=2024 android.os.BinderProxy@8dd3974})/@0xe154fbb sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 540, 1140) d=0},{null m=CHANGE f=TRANSLUCENT|FLAG_IS_SYSTEM_WINDOW p=WCT{RemoteToken{7a4371b Display{#0 state=ON size=540x1140 ROTATION_0}}} leash=Surface(name=WindowToken{d7abc0f type=2000 android.os.BinderProxy@303bce9})/@0x333c44a sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 540, 1140) d=0},{WCT{RemoteToken{bf2c97 Task{fc17f34 #8 type=standard A=10192:com.aniias.danislingshot.test}}} m=OPEN f=MOVE_TO_TOP p=WCT{RemoteToken{4c62e84 DefaultTaskDisplayArea@23216154}} leash=Surface(name=Task=8)/@0xa8e05b5 sb=Rect(0, 0 - 540, 1140) eb=Rect(0, 0 - 540, 1140) d=0},{WCT{RemoteToken{8a6366d Task{3c3117d #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER p=WCT{RemoteToken{4c62e84 DefaultTaskDisplayArea@23216154}} leash=Surface(name=Task=1)/@0x2dfe96a sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 540, 1140) d=0},{WCT{RemoteToken{4c62e84 DefaultTaskDisplayArea@23216154}} m=CHANGE f=SHOW_WALLPAPER p=WCT{RemoteToken{7a4371b Display{#0 state=ON size=540x1140 ROTATION_0}}} leash=Surface(name=DefaultTaskDisplayArea)/@0x3ad0b55 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 540, 1140) d=0},{null m=TO_BACK f=IS_WALLPAPER p=WCT{RemoteToken{7a4371b Display{#0 state=ON size=540x1140 ROTATION_0}}} leash=Surface(name=WallpaperWindowToken{6edbe67 token=android.os.Binder@7b5226})/@0xb8a0dec sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 540, 1140) d=0},{WCT{RemoteToken{7a4371b Display{#0 state=ON size=540x1140 ROTATION_0}}} m=CHANGE f=SHOW_WALLPAPER|IS_DISPLAY leash=Surface(name=WindowedMagnification:0:31)/@0x810c429 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 540, 1140) d=0}]}
+12-25 00:36:50.750  5545  5545 D nativeloader: Configuring clns-6 for other apk /data/app/~~1iCR0uYPdG81HyFuOSSKGQ==/com.aniias.danislingshot.test-uhIMy5X5zYyGBoi3xyMAiQ==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~1iCR0uYPdG81HyFuOSSKGQ==/com.aniias.danislingshot.test-uhIMy5X5zYyGBoi3xyMAiQ==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.aniias.danislingshot.test
+12-25 00:36:50.763  5545  5545 V GraphicsEnvironment: ANGLE GameManagerService for com.aniias.danislingshot.test: false
+12-25 00:36:50.763  5545  5545 V GraphicsEnvironment: com.aniias.danislingshot.test is not listed in per-application setting
+12-25 00:36:50.846  4950  5588 I ProximityAuth: [RecentAppsMediator] Package added: (user=UserHandle{0}) com.aniias.danislingshot.test
+12-25 00:36:50.894  5020  5572 I BlockstoreStorage: Clearing Blockstore Data for package com.aniias.danislingshot.test [CONTEXT service_id=258 ]
+12-25 00:36:50.944   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{484e172 com.android.cts.priv.ctsshim/10171} BLOCKED
+12-25 00:36:50.944   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{970e9c3 com.google.android.youtube/10138} BLOCKED
+12-25 00:36:50.944   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{c1f2240 com.android.internal.display.cutout.emulation.corner/10022} BLOCKED
+12-25 00:36:50.944   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{3314579 com.android.internal.display.cutout.emulation.double/10048} BLOCKED
+12-25 00:36:50.944   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{3bba2be com.google.android.googlequicksearchbox/10132} BLOCKED
+12-25 00:36:50.944   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{f6e5f1f com.google.android.onetimeinitializer/10127} BLOCKED
+12-25 00:36:50.944   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{3f4226c com.google.android.ext.shared/10100} BLOCKED
+12-25 00:36:50.944   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{cf7c035 com.android.internal.systemui.navbar.gestural_wide_back/10004} BLOCKED
+12-25 00:36:50.944   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{b2cca com.android.virtualmachine.res/10180} BLOCKED
+12-25 00:36:50.944   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{aa3ce3b com.google.android.federatedcompute/10187} BLOCKED
+12-25 00:36:50.944   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{d36f958 com.android.managedprovisioning.auto_generated_rro_product__/10021} BLOCKED
+12-25 00:36:50.944   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{2712ab1 com.android.carrierconfig.auto_generated_rro_vendor__/10080} BLOCKED
+12-25 00:36:50.944   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{b174b96 com.android.systemui.emulation.pixel_3_xl/10031} BLOCKED
+12-25 00:36:50.944   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{df71317 com.android.systemui.emulation.pixel_4_xl/10059} BLOCKED
+12-25 00:36:50.944   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{4ce5304 com.android.systemui.emulation.pixel_fold/10006} BLOCKED
+12-25 00:36:50.944   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{23cc0ed com.android.simappdialog.auto_generated_rro_product__/10027} BLOCKED
+12-25 00:36:50.944   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{af48b22 com.android.htmlviewer/10115} BLOCKED
+12-25 00:36:50.944   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{acfc9b3 com.google.android.health.connect.backuprestore/10182} BLOCKED
+12-25 00:36:50.944   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{d5f9b70 com.android.systemui.auto_generated_rro_product__/10028} BLOCKED
+12-25 00:36:50.944   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{bb17ee9 com.google.android.soundpicker/10136} BLOCKED
+12-25 00:36:50.944   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{74376e com.google.android.marvin.talkbackoverlay/10075} BLOCKED
+12-25 00:36:50.944   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{7734e0f com.google.android.configupdater/10129} BLOCKED
+12-25 00:36:50.944   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{c7afe9c com.android.internal.emulation.pixel_3a_xl/10044} BLOCKED
+12-25 00:36:50.944   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{29a20a5 com.android.internal.emulation.pixel_6_pro/10015} BLOCKED
+12-25 00:36:50.944   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{6305c7a com.android.internal.emulation.pixel_7_pro/10002} BLOCKED
+12-25 00:36:50.944   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{f20bc2b com.android.internal.emulation.pixel_8_pro/10058} BLOCKED
+12-25 00:36:50.944   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{e876888 com.android.internal.emulation.pixel_3a/10053} BLOCKED
+12-25 00:36:50.944   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{2b12221 com.android.internal.emulation.pixel_4a/10008} BLOCKED
+12-25 00:36:50.944   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{457c646 com.android.internal.emulation.pixel_6a/10020} BLOCKED
+12-25 00:36:50.944   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{7ecf007 com.android.internal.emulation.pixel_7a/10030} BLOCKED
+12-25 00:36:50.944   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{d6e8534 com.google.android.overlay.googlewebview/10049} BLOCKED
+12-25 00:36:50.944   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{edcbf5d com.google.android.hotspot2.osulogin/10191} BLOCKED
+12-25 00:36:50.944   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{53a00d2 com.android.simappdialog/10112} BLOCKED
+12-25 00:36:50.944   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{a5e85a3 com.android.internal.display.cutout.emulation.hole/10073} BLOCKED
+12-25 00:36:50.944   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{608c0a0 com.android.internal.display.cutout.emulation.tall/10065} BLOCKED
+12-25 00:36:50.944   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{82af459 com.android.internal.systemui.navbar.threebutton/10068} BLOCKED
+12-25 00:36:50.944   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{693581e com.android.camera2/10144} BLOCKED
+12-25 00:36:50.944   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{6c9d8ff com.android.systemui.auto_generated_rro_vendor__/10081} BLOCKED
+12-25 00:36:50.944   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{84946cc com.google.android.deskclock/10152} BLOCKED
+12-25 00:36:50.944   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{88d7d15 com.android.internal.systemui.navbar.twobutton/10017} BLOCKED
+12-25 00:36:50.944   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{398d82a com.google.android.as/10125} BLOCKED
+12-25 00:36:50.944   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{46d061b com.google.android.gm/10140} BLOCKED
+12-25 00:36:50.944   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{e2a03b8 com.android.internal.systemui.navbar.gestural_extra_wide_back/10045} BLOCKED
+12-25 00:36:50.944   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{d55d591 com.android.systemui.emulation.pixel_3/10012} BLOCKED
+12-25 00:36:50.944   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{3c44cf6 com.android.systemui.emulation.pixel_4/10035} BLOCKED
+12-25 00:36:50.944   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{64be8f7 com.android.systemui.emulation.pixel_5/10071} BLOCKED
+12-25 00:36:50.944   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{557a364 com.android.systemui.emulation.pixel_6/10074} BLOCKED
+12-25 00:36:50.944   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{d7139cd com.android.systemui.emulation.pixel_7/10072} BLOCKED
+12-25 00:36:50.944   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{a604282 com.android.systemui.emulation.pixel_8/10069} BLOCKED
+12-25 00:36:50.944   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{1cc1d93 com.android.nfc.auto_generated_rro_product__/10024} BLOCKED
+12-25 00:36:50.944   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{79d91d0 com.android.printspooler/10103} BLOCKED
+12-25 00:36:50.944   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{764a5c9 com.android.emergency.auto_generated_rro_product__/10041} BLOCKED
+12-25 00:36:50.945   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{2d404ce com.google.android.connectivity.resources.goldfish.overlay/10077} BLOCKED
+12-25 00:36:50.945   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{310ffef com.android.dreams.basic/10104} BLOCKED
+12-25 00:36:50.945   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{e11fafc com.google.android.networkstack.tethering.emulator/10019} BLOCKED
+12-25 00:36:50.945   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{308d585 com.android.providers.settings.auto_generated_rro_product__/10001} BLOCKED
+12-25 00:36:50.945   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{5af9fda com.google.android.as.oss/10122} BLOCKED
+12-25 00:36:50.945   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{b17ac0b com.android.traceur.auto_generated_rro_product__/10009} BLOCKED
+12-25 00:36:50.945   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{b01cae8 com.google.android.devicelockcontroller/10176} BLOCKED
+12-25 00:36:50.945   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{3064501 com.android.internal.emulation.pixel_3/10043} BLOCKED
+12-25 00:36:50.945   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{277dfa6 com.android.internal.emulation.pixel_4/10060} BLOCKED
+12-25 00:36:50.945   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{392fde7 com.android.internal.emulation.pixel_5/10033} BLOCKED
+12-25 00:36:50.945   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{69cad94 com.android.internal.emulation.pixel_6/10038} BLOCKED
+12-25 00:36:50.945   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{211303d com.android.internal.emulation.pixel_7/10067} BLOCKED
+12-25 00:36:50.945   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{a325032 com.android.internal.emulation.pixel_8/10039} BLOCKED
+12-25 00:36:50.945   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{4879183 com.google.android.captiveportallogin/10113} BLOCKED
+12-25 00:36:50.945   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{a610f00 com.android.musicfx/10088} BLOCKED
+12-25 00:36:50.945   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{c15e10f com.google.android.apps.maps/10153} BLOCKED
+12-25 00:36:50.945   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{7e59339 com.google.android.modulemetadata/10146} BLOCKED
+12-25 00:36:50.945   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{6b13d7e com.google.android.markup/10135} BLOCKED
+12-25 00:36:50.945   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{7a7c2df com.android.providers.settings.auto_generated_rro_vendor__/10078} BLOCKED
+12-25 00:36:50.945   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{7481b2c com.google.android.rkpdapp/10173} BLOCKED
+12-25 00:36:50.945   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{20329f5 com.google.android.contacts/10155} BLOCKED
+12-25 00:36:50.945   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{a9fb38a com.android.server.telecom.auto_generated_rro_product__/10029} BLOCKED
+12-25 00:36:50.945   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{56fadfb com.google.android.overlay.googleconfig/10055} BLOCKED
+12-25 00:36:50.945   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{2b1be18 com.android.bips.auto_generated_rro_product__/10032} BLOCKED
+12-25 00:36:50.945   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{c297071 com.google.android.apps.customization.pixel/10143} BLOCKED
+12-25 00:36:50.945   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{64d7e56 com.google.android.tag/10082} BLOCKED
+12-25 00:36:50.945   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{8012ed7 com.google.android.overlay.permissioncontroller/10016} BLOCKED
+12-25 00:36:50.945   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{610a3c4 com.google.android.partnersetup/10124} BLOCKED
+12-25 00:36:50.945   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{493a2ad com.google.android.apps.wallpaper.nexus/10141} BLOCKED
+12-25 00:36:50.945   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{d3b29e2 com.google.android.apps.nexuslauncher/10169} BLOCKED
+12-25 00:36:50.945   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{fbfe173 com.google.android.nearby.halfsheet/10179} BLOCKED
+12-25 00:36:50.945   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{d563830 com.android.theme.font.notoserifsource/10066} BLOCKED
+12-25 00:36:50.945   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{7f4bca9 com.google.android.safetycenter.resources/10185} BLOCKED
+12-25 00:36:50.945   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{866022e com.android.internal.display.cutout.emulation.waterfall/10040} BLOCKED
+12-25 00:36:50.945   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{5ad21cf com.android.internal.systemui.navbar.transparent/10026} BLOCKED
+12-25 00:36:50.945   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{1ea75c com.google.android.connectivity.resources/10178} BLOCKED
+12-25 00:36:50.945   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{1337a65 com.android.providers.contacts.auto_generated_rro_product__/10036} BLOCKED
+12-25 00:36:50.945   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{154133a com.google.android.feedback/10162} BLOCKED
+12-25 00:36:50.945   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{7840beb com.google.android.printservice.recommendation/10109} BLOCKED
+12-25 00:36:50.945   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{19cdd48 com.google.android.apps.photos/10142} BLOCKED
+12-25 00:36:50.945   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{8e657e1 com.google.android.documentsui/10098} BLOCKED
+12-25 00:36:50.945   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{1e02906 com.android.systemui.emulation.pixel_3a_xl/10018} BLOCKED
+12-25 00:36:50.945   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{9957bc7 com.android.systemui.emulation.pixel_6_pro/10063} BLOCKED
+12-25 00:36:50.945   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{34685f4 com.android.systemui.emulation.pixel_7_pro/10054} BLOCKED
+12-25 00:36:50.945   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{8f911d com.android.systemui.emulation.pixel_8_pro/10000} BLOCKED
+12-25 00:36:50.945   533  2583 I AppsFilter: interaction: PackageSetting{73a3e7d com.aniias.danislingshot.test/10192} -> PackageSetting{4c5cf92 com.google.mainline.telemetry/10151} BLOCKED
