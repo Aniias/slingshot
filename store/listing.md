@@ -40,7 +40,7 @@ Free to play. Contains ads and optional purchases.
 **Pictures:** store/icon-512.png, store/feature-graphic.png, store/screenshot-1.png to screenshot-8.png
 
 ## Answers for the Play Console forms
-- Ads: yes. In-app purchases: yes ($0.99 to $6.99).
+- Ads: yes. In-app purchases: yes ($0.99 to $14.99).
 - Target age: 13 and over (as in the privacy policy). The game looks cute, so Google may ask whether it appeals to children; the ads are limited to the "G" rating already.
 - Content rating: cartoon fantasy violence, no blood, no chat, no user content, no gambling.
 - Data safety: collected by AdMob: approximate location, device or other IDs, app interactions, diagnostics; for advertising and fraud prevention; encrypted in transit. The game itself sends nothing.
@@ -48,8 +48,11 @@ Free to play. Contains ads and optional purchases.
 ## Products (Monetise, One-time products). The ids must be exactly these
 | id | price | what |
 |---|---|---|
-| starter_pack | $2.99 | 3,000 coins, 60 gems, 3 of every power (once) |
-| remove_ads | $3.99 | no forced ads, 30 gems (once) |
+| starter_pack | $1.99 | 3,000 coins, 60 gems, 3 of every power (once) |
+| double_coins | $4.99 | twice the coins for every level, for ever (once) |
+| remove_ads | $3.99 | no forced ads, 30 gems, 6 ad rewards a day without watching (once) |
+| piggy_bank | $1.99 | the gems saved up by playing, 80 to 240 |
 | gems_small | $0.99 | 80 gems |
-| gems_medium | $2.99 | 300 gems |
-| gems_large | $6.99 | 900 gems |
+| gems_medium | $2.99 | 280 gems |
+| gems_large | $6.99 | 750 gems |
+| gems_huge | $14.99 | 1,800 gems |

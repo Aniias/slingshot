@@ -85,20 +85,32 @@ const slingDmg = l => 24 / 1.165 * up2(l, 1.165, 1.062), slingCd = l => .78 * Ma
 const heroHp = l => 100 + Math.min(l, 10) * 16 + Math.max(0, l - 10) * 14, heroDmg = l => 62 * up2(l, 1.185, 1.065);
 const heroAtk = l => 11 * up2(l, 1.17, 1.065), heroEvery = l => 2.5 - Math.min(l, 10) * .125, heroHits = l => l > 9 ? 4 : l > 7 ? 3 : l > 3 ? 2 : 1;
 const POW = {
-  bomb: {n: 'Rainbow Bomb', d: 'Blows up everything in sight', i: 'power_bomb', g: 6},
-  triple: {n: 'Triple Shot', d: 'Three stones per shot for 10 seconds', i: 'power_multi', g: 5},
-  boost: {n: 'Rocket Boost', d: 'Double power, quick reload for 10 seconds', i: 'power_boost', g: 5},
-  shield: {n: 'Paw Shield', d: 'Stops the next 4 hits on the wall', i: 'power_shield', g: 4},
+  bomb: {n: 'Rainbow Bomb', d: 'Blows up everything in sight', i: 'power_bomb', g: 9},
+  triple: {n: 'Triple Shot', d: 'Three stones per shot for 10 seconds', i: 'power_multi', g: 7},
+  boost: {n: 'Rocket Boost', d: 'Double power, quick reload for 10 seconds', i: 'power_boost', g: 8},
+  shield: {n: 'Paw Shield', d: 'Stops the next 4 hits on the wall', i: 'power_shield', g: 6},
 };
 const PACKS = [   // ids must be the same as the products in the Play Console; prices there win
-  {id: 'starter_pack', n: 'Starter Chest', d: '3,000 coins, 60 gems and 3 of every power', p: '$2.99', once: 1, give: {coins: 3000, gems: 60, pw: 3}, tag: 'BEST START'},
-  {id: 'remove_ads', n: 'No Forced Ads', d: 'No more ads between levels, plus 30 gems', p: '$3.99', once: 1, give: {noAds: 1, gems: 30}},
-  {id: 'gems_small', n: 'Pouch of Gems', d: '80 gems', p: '$0.99', give: {gems: 80}},
-  {id: 'gems_medium', n: 'Bag of Gems', d: '300 gems', p: '$2.99', give: {gems: 300}, tag: 'POPULAR'},
-  {id: 'gems_large', n: 'Chest of Gems', d: '900 gems', p: '$6.99', give: {gems: 900}, tag: 'BEST VALUE'},
+  {id: 'starter_pack', n: 'Starter Chest', d: '3,000 coins, 60 gems and 3 of every power. Only once!', p: '$1.99', once: 1, give: {coins: 3000, gems: 60, pw: 3}, tag: 'BEST START', i: 'ui/emblem_shop'},
+  {id: 'double_coins', n: 'Double Coins', d: 'Twice the coins for every level, for ever', p: '$4.99', once: 1, give: {dbl: 1}, tag: 'FOR EVER', i: 'ui/hud_coin'},
+  {id: 'remove_ads', n: 'No Forced Ads', d: 'No ads between levels, and 6 ad rewards a day without watching', p: '$3.99', once: 1, give: {noAds: 1, gems: 30}, i: 'ui/emblem_gameover'},
+  {id: 'gems_small', n: 'Pouch of Gems', d: '80 gems', p: '$0.99', give: {gems: 80}, i: 'ui/hud_gem'},
+  {id: 'gems_medium', n: 'Bag of Gems', d: '280 gems', p: '$2.99', give: {gems: 280}, tag: 'POPULAR', i: 'ui/hud_gem'},
+  {id: 'gems_large', n: 'Chest of Gems', d: '750 gems', p: '$6.99', give: {gems: 750}, i: 'ui/emblem_shop'},
+  {id: 'gems_huge', n: 'Mountain of Gems', d: '1,800 gems', p: '$14.99', give: {gems: 1800}, tag: 'BEST VALUE', i: 'ui/emblem_shop'},
+  {id: 'piggy_bank', n: 'Piggy Bank', d: 'Everything you saved up', p: '$1.99', give: {pig: 1}, hide: 1},
 ];
-const DAILY = [{coins: 150}, {gems: 5}, {pw: 'triple'}, {coins: 400}, {pw: 'bomb'}, {gems: 12}, {coins: 1000, gems: 15}];
-const ADS = {from: 5, every: 2, gap: 150, freeMax: 3, freeGems: 6};   // forced ads: from level 5, after every 2nd level, never closer than 150 seconds
+const DAILY = [{coins: 200}, {gems: 4}, {pw: 'triple'}, {coins: 500}, {pw: 'bomb'}, {gems: 6}, {coins: 1000, gems: 12}];
+// The economy. Why the numbers are as they are: docs/economy.md; what they do over time: node tools/economy.js
+const ADS = {from: 8, every: 3, gap: 180, gems: 5, gemMax: 3, powMax: 2, chestMax: 3, skips: 6};   // forced ads: from level 8, only after every 3rd WIN, never within 3 minutes of the start or of another ad
+const GEMS = {perfect: 1, boss: 5, mission: 2, all3: 4, trophy: 3, revive: 15, heap: 20};
+const PIG = {win: 3, again: 1, min: 80, cap: 240};   // saves gems with every win; opening it is a purchase
+const CHEST = {hours: 4, coins: .9, turns: [{gems: 2}, {pw: 1}, {gems: 3}, {pw: 1}]};   // what is inside is shown before it is opened
+const heap = L => Math.round(prize(Math.min(L, LEVELS)) * 3 / 100) * 100;
+const HELP = n => n < 2 ? 0 : Math.min(.4, (n - 1) * .1);   // after two lost tries at a level Dani helps a little more each time
+const TRAILS = [   // looks for the stones; each one owned adds a little to all level coins
+  {k: 'spark', n: 'Sparks', g: 0}, {k: 'bubble', n: 'Bubbles', g: 60}, {k: 'heart', n: 'Hearts', g: 120}, {k: 'rainbow', n: 'Rainbow', g: 220}, {k: 'galaxy', n: 'Galaxy', g: 400},
+];
 const MISSIONS = {   // three of these every day; n grows a little with the level reached
   kill: {n: 'Defeat # monsters', a: 40, i: 'mon/red'}, win: {n: 'Win # levels', a: 3, i: 'ui/hud_trophy'}, pop: {n: 'Shoot down # fireballs', a: 10, i: 'orb/red'},
   skill: {n: "Use Dani's skill # times", a: 4, i: 'ui/i_armory'}, fever: {n: 'Start FEVER # times', a: 3, i: 'ui/power_bomb'}, combo: {n: 'Reach a combo of #', a: 15, i: 'ui/power_multi', max: 1}, saved: {n: 'Free # kittens', a: 5, i: 'ui/kitten'}, three: {n: 'Win # levels with 3 stars', a: 2, i: 'ui/emblem_victory'},
@@ -110,4 +122,4 @@ const TROPHIES = [
   {k: 'stars', n: 'Star Collector', d: 'Own # stars', t: [30, 120, 300, 600], i: 'ui/emblem_victory'},
 ];
 const TIPS = ['Match the colour: a right hit does five times the damage.', 'Bounce a stone off the side for a BANK SHOT bonus.', 'Fourteen right hits in a row start FEVER.', 'Fireballs can be shot out of the air.', 'Pull two slingshots at once with two fingers!', 'Tap Dani when his bar is full.', 'Six right hits make a boss stagger.', 'Ice first, then storm: SHATTER! It works on every colour.', 'Fire first, then nature: WILDFIRE spreads to all neighbours.', 'Crowned monsters drop a gift. Shoot it!', 'Every rank makes Dani himself hit harder and faster.'];
-if (typeof module !== 'undefined') module.exports = {EL, MON, ORDER, FIRST, WORLDS, LEVELS, PER, worldOf, typeOf, bossOf, BOONS, HERO, COST, TOP, look, chainN, slingDmg, slingCd, heroHp, heroDmg, heroAtk, heroEvery, heroHits, POW, prize};
+if (typeof module !== 'undefined') module.exports = {EL, MON, ORDER, FIRST, WORLDS, LEVELS, PER, worldOf, typeOf, bossOf, BOONS, HERO, COST, TOP, look, chainN, slingDmg, slingCd, heroHp, heroDmg, heroAtk, heroEvery, heroHits, POW, prize, PACKS, ADS, GEMS, PIG, CHEST, heap, DAILY};

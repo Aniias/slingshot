@@ -88,7 +88,7 @@ for f in glob.glob(CUT + 'ui/*.png'):
     n = os.path.basename(f)[:-4]
     if n in ('btn_orange', 'sling_pouch', 'modal_panel', 'hud_level_frame', 'hud_hp_frame', 'hud_currency_frame', 'btn_green', 'btn_red', 'hud_shield_badge') or n.startswith(('icon_', 'upg_')) or n in ('power_crit', 'power_strike'): continue
     a = np.array(load(f))
-    if n.startswith(('hud', 'emblem')): a = unhalo(a, 120, 30, 30)
+    if n.startswith(('hud', 'emblem')): a = unhalo(a, 62, 16, 30) if n == 'emblem_shop' else unhalo(a, 120, 30, 30)
     if n == 'hud_coin': h, w = a.shape[:2]; y, x = np.mgrid[0:h, 0:w]; a[..., 3] = a[..., 3] * np.clip((1.0 - np.hypot((x - w * .5) / (w * .5), (y - h * .505) / (h * .5))) / .02, 0, 1)
     elif n.startswith(('upg', 'power')):   # round medals: cut on the circle
         h, w = a.shape[:2]; y, x = np.mgrid[0:h, 0:w]; r = np.hypot(x - w / 2, y - h / 2) / (w / 2)

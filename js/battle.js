@@ -31,7 +31,7 @@ class Battle {
   constructor(o) {   // o: level, slings [4 levels], hero, H, endless
     Object.assign(this, {L: o.level, sl: o.slings, hero: o.hero, H: o.H, endless: !!o.endless, t: 0, on: 'play', mon: [], shots: [], bolts: [], items: [], kits: [], darts: [], ev: [], id: 0, boon: {}, saved: 0, chests: 0});
     const seed = o.seed ?? this.L * 7919 + 13; this.R = rngOf(seed); this.wallY = Math.round(Math.min(this.H * .79, this.H - 178)); this.slingY = this.H - 100; this.type = this.endless ? 'waves' : typeOf(this.L);
-    this.maxHp = heroHp(this.hero); this.hp = this.maxHp; this.cd = [0, 0, 0, 0]; this.jam = [0, 0, 0, 0]; this.combo = 0; this.best = 0; this.fever = 0; this.feverN = 0; this.charge = 0; this.score = 0; this.coins = 0; this.kills = 0; this.shotN = 0; this.hitN = 0;
+    this.aid = o.aid || 0; this.maxHp = Math.round(heroHp(this.hero) * (1 + this.aid)); this.hp = this.maxHp; this.cd = [0, 0, 0, 0]; this.jam = [0, 0, 0, 0]; this.combo = 0; this.best = 0; this.fever = 0; this.feverN = 0; this.charge = 0; this.score = 0; this.coins = 0; this.kills = 0; this.shotN = 0; this.hitN = 0;
     this.triple = 0; this.boost = 0; this.shield = this.hero >= 3 ? 1 : 0; this.skill = null; this.wave = 0; this.boss = []; this.dt = 1.5; this.wind = 0; this.dealt = 0;
     const T = this.type, L = this.L; this.bossKeys = this.endless ? null : bossOf(L); this.waves = this.endless ? 9999 : T === 'rush' || T === 'treasure' ? 1 : T === 'horde' ? 2 : T === 'rescue' ? 99 : L < 3 ? 2 : L < 12 ? 3 : 4;
     this.goal = T === 'rescue' ? 5 + Math.min(4, Math.floor(L / 40)) : 0; this.left = T === 'rush' ? 36 : T === 'treasure' ? 28 : 0; this.kt = 2; this.have = this.endless ? 4 : slingsAt(L);
@@ -114,7 +114,7 @@ class Battle {
   near(m, r, n) {return this.mon.filter(q => q !== m && q.y > -30 && Math.hypot(q.x - m.x, q.y - m.y) < r + q.r * .6).sort((a, b) => Math.hypot(a.x - m.x, a.y - m.y) - Math.hypot(b.x - m.x, b.y - m.y)).slice(0, n || 99)}
   strike(s, m) {   // a stone meets a monster
     const l = this.sl[s.el], shatter = s.el === 3 && (m.slow > 0 || m.frz > 0) && !m.boss, wild = s.el === 2 && m.burn > 0 && !m.boss, right = this.fever > 0 || m.any || shatter || wild || (m.need ? m.need.includes(s.el) : m.el === s.el), crit = right && this.R() < (.08 + Math.min(this.hero, 10) * .012) * (this.boon.lucky ? 4 : 1);
-    let d = slingDmg(l) * s.pow * (this.boost > 0 ? 2 : 1) * (crit ? 1.8 : 1) * (this.boon.heavy ? 1.3 : 1); const ll = Math.min(l, 15);
+    let d = slingDmg(l) * s.pow * (this.boost > 0 ? 2 : 1) * (crit ? 1.8 : 1) * (this.boon.heavy ? 1.3 : 1) * (1 + this.aid); const ll = Math.min(l, 15);
     if (s.el === 1) for (const q of [m, ...this.near(m, 44)]) {q.slow = Math.max(q.slow, (1.8 + ll * .15) * (right ? 1 : .7)); if (right && l >= 5 && !q.boss && this.R() < .35 + ll * .03) {q.frz = Math.max(q.frz, 1.1); this.say('freeze', {m: q})}}
     if (s.el === 0) m.burn = Math.max(m.burn, right ? 3 : 2);
     if (right) {

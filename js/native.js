@@ -7,7 +7,7 @@ const Native = (() => {
     const p = PACKS.find(q => q.id === id), d = Save.d; if (!p) return false; if (token && d.tok.includes(token)) return true;
     if (p.once && d.own[id]) {if (token) d.tok.push(token); return Save.put()}
     if (token) {d.tok.push(token); if (d.tok.length > 200) d.tok.shift()} if (p.once) d.own[id] = 1;
-    Save.give(old && p.once ? {noAds: p.give.noAds} : p.give); return Save.put();   // bought on another phone: the lasting part comes back
+    Save.give(old && p.once ? {noAds: p.give.noAds, dbl: p.give.dbl} : p.give); return Save.put();   // bought on another phone: the lasting part comes back
   };
   window.appPaid = (id, token, old) => {if (deliver(id, token, old)) {App.finish(token, !lasting(id)); UI.refresh?.()}};
   window.appPrices = o => {for (const p of PACKS) if (o[p.id]) {p.p = o[p.id]; p.live = true} UI.refresh?.()};
